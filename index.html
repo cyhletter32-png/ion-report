@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>/*STU-PRE*/if(/[?&]s=/.test(location.search))document.documentElement.className+=" stu-pre";</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
@@ -1775,7 +1776,7 @@
   .stu-sub em{font-style:normal;font-weight:400;color:#B2BAC8;margin-left:4px;}
   .stu-row{display:grid;grid-template-columns:clamp(86px,8vw,130px) 64px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:clamp(6px,1.25vh,12px) 6px;border-bottom:1px solid #F1F3F7;cursor:pointer;border-radius:8px;}
   .stu-row:hover{background:#F8FAFC;}
-  .stu-row b{font-weight:600;font-size:clamp(14.5px,1.1vw,17px);color:#16233A;}
+  .stu-row b{font-weight:600;font-size:clamp(14px,1.05vw,16px);color:#16233A;}
   .stu-row .g,.stu-row .en,.stu-row .rc{font-size:13px;color:#8A94A6;}
   .stu-row .rs{font-size:12px;padding:2px 10px;border-radius:999px;}
   .stu-row .rs.ok{background:#E4F4EA;color:#2F7D4A;}
@@ -2047,6 +2048,168 @@ body.study-open{overflow:hidden}
 @media(max-width:820px){.nt-blk:focus-within .nt-dt.empty{opacity:.7}.nt-blk:hover .nt-dt.empty{opacity:0}.nt-blk:focus-within:hover .nt-dt.empty{opacity:.7}}
 .nt-list.fold .nt-lh{justify-content:center}.nt-list.fold .nt-lhb{display:inline-flex}
 
+/* ===== ASSIGN css ===== */
+#view-assign .as-tabs{display:flex;gap:6px;margin:0 0 14px}
+#view-assign .as-tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;font-weight:700;font-size:13px;color:var(--ink-soft);background:#fff;border:1px solid var(--line)}
+#view-assign .as-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#view-assign .as-loc{margin-left:auto;align-self:center;font-size:12px;font-weight:700;color:var(--ink-soft);display:flex;gap:6px;align-items:center;cursor:pointer}#view-assign .as-loc small{font-weight:500;color:var(--muted)}
+#view-assign .card{margin-bottom:14px}
+#view-assign h3{margin:0 0 12px;font-size:16px}#view-assign h3 small{font-weight:600;color:var(--muted);margin-left:6px}
+.as-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.as-grid label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:var(--ink-soft)}
+.as-grid select,.as-fil select,.as-dt input{font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.as-lab{margin:14px 0 6px;font-size:12px;font-weight:700;color:var(--ink-soft)}.as-lab small{font-weight:500;color:var(--muted)}
+.as-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:170px;overflow:auto}
+.as-chip{all:unset;cursor:pointer;min-width:46px;text-align:center;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:var(--ink)}
+.as-chip small{display:block;font-size:10px;font-weight:600;color:var(--muted)}
+.as-chip.on{background:var(--gold);border-color:var(--gold);color:#fff}.as-chip.on small{color:#ffffffcc}
+.as-per{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.as-r{display:flex;gap:6px;align-items:center;font-size:14px}
+.as-hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+.as-scroll{overflow:auto}.as-tb{width:100%;border-collapse:collapse;font-size:13px}
+.as-tb th{text-align:left;font-size:11px;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.as-tb td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.as-tb td small{display:block;color:var(--muted);font-size:11px}
+.as-act{white-space:nowrap;text-align:right}.as-act .btn{padding:6px 12px;margin-left:4px}
+.as-slug{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--ink-soft);word-break:break-all}
+.as-wr{max-width:260px;color:var(--plum);font-size:12px}
+.as-st{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800}
+.as-st.open{background:var(--sage-soft);color:var(--sage)}.as-st.soon{background:var(--amber-soft);color:var(--amber)}.as-st.closed,.as-st.off{background:#EEF1F5;color:var(--muted)}
+.as-empty{color:var(--muted);font-size:13px}.as-fil{display:flex;gap:8px;margin-bottom:10px}
+.as-err{border:1px solid var(--plum)!important}
+.as-ti{font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.as-grid label small{font-weight:500;color:var(--muted)}
+.as-tg{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:var(--ink-soft)}
+.as-combo{position:relative}.as-combo input{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.as-dd{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:300px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px #17283d2e;z-index:20;padding:4px}
+.as-pills{display:flex;flex-wrap:wrap;gap:6px;min-height:6px}.as-pill{display:inline-flex;align-items:center;gap:6px;background:var(--gold-soft);color:var(--ink);border-radius:99px;padding:5px 6px 5px 12px;font-size:13px;font-weight:700}.as-pill button{all:unset;cursor:pointer;width:18px;height:18px;border-radius:50%;text-align:center;line-height:18px;background:#fff;color:var(--muted);font-size:12px}
+.as-chip.bk{min-width:0;padding:7px 14px;font-size:13px}
+.as-srow{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.as-srow>b{flex:none;width:90px;padding-top:8px;font-size:14px}.as-srow .as-chips{max-height:none}
+.as-allb{font-weight:500;color:var(--muted);margin-left:6px;cursor:pointer}.as-allb input{vertical-align:-2px}
+.as-dh{font-size:11px;font-weight:800;color:var(--muted);padding:8px 10px 4px}
+.as-opt{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--ink)}
+.as-opt small{color:var(--muted);font-size:12px;font-weight:600}.as-opt:hover{background:var(--gold-soft)}
+/* ----- 학생 포털 (단어장 Archive와 같은 톤) ----- */
+#stuPortal{display:none;position:fixed;inset:0;overflow:auto;background:#F6F7FB;z-index:10;font-family:-apple-system,"Pretendard","Malgun Gothic",sans-serif;color:#2E3856}
+.sp-bar{background:#fff;border-bottom:1px solid #D9DDEE;padding:14px 26px;position:sticky;top:0;z-index:2}
+.sp-sm{font-size:12px;font-weight:800;color:#4255FF;letter-spacing:.04em}.sp-ttl{font-size:20px;font-weight:800;color:#2E3856;margin-top:2px}
+.sp-wrap{max-width:740px;margin:0 auto;padding:22px 16px 80px}
+.sp-hero{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.sp-av{width:48px;height:48px;border-radius:16px;background:#EDEFFF;color:#4255FF;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none}
+.sp-who b{font-size:16px}.sp-who small{display:block;color:#939BB4}
+.sp-sc{margin-left:auto;display:flex;gap:8px}.sp-sc div{background:#fff;border-radius:14px;padding:6px 14px;text-align:center;font-size:11px;color:#939BB4;box-shadow:0 1px 3px #2e38560d}.sp-sc b{display:block;font-size:18px;color:#2E3856}
+.sp-path{position:relative;padding-left:50px;margin-top:22px}
+.sp-path:before{content:"";position:absolute;left:21px;top:12px;bottom:12px;width:4px;background:repeating-linear-gradient(#C9CFEA 0 8px,transparent 8px 14px);border-radius:4px}
+.sp-nd{position:relative;margin-bottom:14px}
+.sp-dot{position:absolute;left:-50px;top:7px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;background:#fff;border:3px solid #C9CFEA;color:#939BB4}
+.sp-nd.on .sp-dot{background:#4255FF;border-color:#C9D0FF;color:#fff;box-shadow:0 0 0 5px #4255ff22}
+.sp-nd.dn .sp-dot{background:#18AE79;border-color:#BDEBD7;color:#fff}
+.sp-card{background:#fff;border-radius:16px;padding:13px 16px;box-shadow:0 2px 8px #2e385612;display:flex;align-items:center;gap:12px}
+.sp-card>div{flex:1;min-width:0}.sp-card b{display:block;font:700 17px Georgia,"Times New Roman",serif;color:#2E3856}.sp-card small{display:block;margin-top:3px;color:#939BB4;font-size:12.5px}
+.sp-nd.off .sp-card{opacity:.6}
+.sp-chip{flex:none;font-size:12px;font-weight:800;padding:4px 11px;border-radius:99px;background:#EDEFFF;color:#4255FF}.sp-chip.closed{background:#EEF0F7;color:#939BB4}.sp-chip.soon{background:#FFF2DB;color:#B7791F}.sp-chip.done{background:#E3F6EE;color:#18AE79}
+.sp-go{all:unset;cursor:pointer;flex:none;background:#4255FF;color:#fff;font-weight:800;font-size:14px;padding:10px 20px;border-radius:999px}
+.sp-go:hover{background:#3445E8}.sp-go.re{background:#E3F6EE;color:#18AE79}.sp-go.re:hover{background:#D3EFE3}
+.sp-none{text-align:center;background:#fff;border-radius:16px;padding:46px 20px;font-weight:800;font-size:17px;box-shadow:0 1px 3px #2e38560d;margin-top:18px}.sp-none small{display:block;margin-top:6px;font-weight:500;color:#939BB4;font-size:14px}
+.sp-msg{background:#fff;color:#2E3856;border-radius:16px;padding:30px;text-align:center;max-width:520px;margin:60px auto 0}.sp-msg b{font-size:19px}.sp-msg p{color:#586380}.sp-msg small{color:#939BB4}.sp-load{padding:90px;text-align:center;color:#939BB4}
+@media(max-width:560px){.sp-bar{padding:12px 16px}.sp-sc{margin-left:0;width:100%}.sp-sc div{flex:1}.sp-card{flex-wrap:wrap}}
+body.sp-mode{background:#F6F7FB}
+
+.as-split{display:flex;gap:16px;align-items:flex-start}
+.as-side{flex:none;width:190px;background:#fff;border:1px solid #E3E8F0;border-radius:14px;padding:6px;position:sticky;top:8px;max-height:calc(100vh - 40px);overflow:auto}
+.as-sideit{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:9px;width:100%;padding:9px 11px;border-radius:10px;cursor:pointer;font-size:13.5px;color:#4A5A72}
+.as-sideit i{width:8px;height:8px;border-radius:50%;flex:none}
+.as-sideit span{flex:1;min-width:0}
+.as-sideit small{font-size:11px;color:#8A94A6}
+.as-sideit:hover{background:#F4F6FA}
+.as-sideit.on{background:#EEF2F8;color:#16233A;font-weight:700}
+.as-main{flex:1;min-width:0}
+@media (max-width:820px){.as-split{flex-direction:column}.as-side{width:100%;position:static;max-height:none;display:flex;overflow-x:auto;gap:2px}.as-sideit{width:auto;flex:none;white-space:nowrap}}
+
+.as-modal{position:fixed;inset:0;background:rgba(16,24,40,.45);z-index:1500;display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow:auto}
+.as-mbox{position:relative;width:min(980px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:14px;box-shadow:0 20px 60px rgba(16,24,40,.3)}
+.as-mbox>.card{margin:0;box-shadow:none}
+.as-mx{position:absolute;top:18px;right:18px;z-index:2}
+.as-side{background:#F6F8FB;border-color:#E6EBF3}
+.as-main .card{background:#fff}
+.as-sideit.on{background:#fff;box-shadow:0 0 0 1px #E3E8F0}
+.as-sideit:hover{background:#EEF2F8}
+/* 학생 관리 화면과 같은 분할 레이아웃 */
+#view-assign .as-split{display:grid;grid-template-columns:clamp(160px,13vw,210px) minmax(0,1fr);gap:0;border:1px solid #E6EBF3;border-radius:14px;overflow:hidden;align-items:stretch;margin-top:clamp(8px,1.4vh,14px)}
+#view-assign .as-side{background:#F8FAFC;padding:10px 8px;display:flex;flex-direction:column;gap:2px;border:0;border-right:1px solid #EDF0F5;border-radius:0;width:auto;position:static;max-height:none;overflow:visible}
+#view-assign .as-sideit{padding:clamp(5px,1vh,9px) 12px;border-radius:9px;font-size:clamp(13px,.95vw,15px);color:#6B7A90;gap:8px}
+#view-assign .as-sideit i{width:8px;height:8px}
+#view-assign .as-sideit span{flex:none}
+#view-assign .as-sideit small{margin-left:auto;font-size:12px;color:#9AA3B2;font-weight:400}
+#view-assign .as-sideit:hover{background:#F1F4F9;color:#16233A}
+#view-assign .as-sideit.on{background:#fff;color:#16233A;font-weight:600;box-shadow:0 0 0 .5px #DCE2EC}
+#view-assign .as-main{background:#fff;padding:clamp(10px,1.8vh,18px) clamp(14px,1.6vw,26px);min-width:0}
+#view-assign .as-main>.card{background:transparent;border:0;box-shadow:none;padding:0;margin:0 0 14px;border-radius:0}
+@media (max-width:820px){#view-assign .as-split{display:block}#view-assign .as-side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #EDF0F5}#view-assign .as-sideit{flex:none;white-space:nowrap}}
+
+#view-assign .as-lrow{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:10px 4px;border-bottom:1px solid #F1F3F7}
+#view-assign .as-lrow .as-ln{flex:0 0 clamp(90px,9vw,130px);font-size:clamp(14px,1.05vw,16px);color:#16233A}
+#view-assign .as-lrow .as-slug{flex:1 1 160px;min-width:0;overflow-wrap:anywhere;font-size:13px;color:#4A5A72}
+#view-assign .as-lrow .as-lact{display:flex;gap:6px;flex:none;margin-left:auto}
+#view-assign .as-list>h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#view-assign .as-list>h3>button:last-child:not(:first-child){margin-left:auto;float:none!important}
+#view-assign .as-list>h3>button#as_addopen:first-child,#view-assign .as-list>h3>button#av_bulk:first-child{margin-left:auto;float:none!important}
+
+#view-assign .as-tb.as-big th{font-size:12px;padding:8px 8px}
+#view-assign .as-tb.as-big td{font-size:13px;padding:10px 8px;border-bottom:1px solid #F1F3F7}
+#view-assign .as-tb.as-big td:first-child,#view-assign .as-tb.as-big td:first-child b{font-size:clamp(14px,1.05vw,16px);color:#16233A}
+#view-assign .as-tb.as-big td small{font-size:12px}
+#view-assign .as-tb.as-big.as-date td:first-child{font-size:13px;font-weight:400}
+#view-assign .as-lrow .as-ln,#view-assign .as-tb.as-big td:first-child b{font-weight:600}
+
+#view-assign .as-subh{display:flex;align-items:center;gap:7px;font-size:15px;padding:14px 0 4px}
+#view-assign .as-subh i{width:8px;height:8px;border-radius:50%}
+#view-assign .as-subh b{font-weight:800}
+#view-assign .as-subh em{font-style:normal;color:#B2BAC8;font-size:13px}
+
+html.stu-pre #authScreen,html.stu-pre #appRoot{display:none!important}html.stu-pre body{background:#F6F7FB}
+
+@keyframes spSpin{to{transform:rotate(360deg)}}
+html.stu-pre body:not(.sp-mode)::before{content:'';position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #D9DEEA;border-top-color:#4A63D8;border-radius:50%;animation:spSpin .8s linear infinite}
+html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;background:#F6F7FB;z-index:-1}
+#spCover{position:fixed;inset:0;z-index:100001;background:#F6F7FB;display:flex;align-items:center;justify-content:center;padding-top:84px;box-sizing:border-box;color:#586380;font:600 14px/1 inherit;transition:opacity .25s;opacity:1}
+#spCover.off{opacity:0;pointer-events:none}
+.sp-load{text-align:center;padding:90px 0;color:#586380}
+/* ===== /ASSIGN css ===== */
+
+/* ===== HW-UI ===== */
+.hw-day-modal{max-width:880px;width:94vw;max-height:88vh;overflow:auto;text-align:left}
+.hw-day-modal .card{background:transparent;border:0;box-shadow:none;padding:0;margin:0 0 18px;border-radius:0}
+.hw-mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding-right:34px}
+.hw-mhead h3{margin:0;font-size:18px;font-weight:700;color:#16233A}
+.hw-day-modal .hw-word-row{display:grid;grid-template-columns:64px minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr) auto auto;gap:8px;align-items:center}
+@media (max-width:760px){.hw-day-modal .hw-word-row{grid-template-columns:1fr 1fr}.hw-day-modal .hw-word-name{grid-column:1/-1}}
+.hw-datenav{display:flex;gap:6px;align-items:center}
+.hw-two{display:grid;grid-template-columns:minmax(300px,2fr) minmax(0,3fr);gap:28px;align-items:stretch;margin-top:14px}
+@media (max-width:900px){.hw-two{grid-template-columns:1fr}}
+.hw-two .card{margin:0;padding:16px 18px}
+.hw-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.hw-ph h3{margin:0;font-size:15px;font-weight:700;color:#16233A}
+.hw-ph h3 small{font-size:12px;font-weight:500;color:#8A94A6;margin-left:6px}
+.hw-ltable td,.hw-rtable td{font-size:12.5px;color:#2E3856}
+.hw-ltable td{padding:9px 6px;cursor:pointer}
+.hw-ltable tr[data-hwdate]:hover td{background:#F4F7FD}
+.hw-etc{text-align:left!important;word-break:keep-all}
+.hw-cell{cursor:pointer;font-weight:600}
+.hw-cell:hover{background:#EEF2FB}
+.hw-cell.hw-low{color:#C0392B}
+.hw-cur{color:#4255FF!important}
+.hw-avgline{margin-top:10px;font-size:12.5px;color:#6B7A90;text-align:right}
+.hw-avgline b{color:#16233A;font-size:14px}
+.hw-wdchk{display:flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px}
+.hw-left{display:flex;flex-direction:column}
+.hw-lwrap{flex:1;display:flex;align-items:stretch}
+.hw-lwrap .hw-ltable{align-self:stretch;width:100%}
+.hw-ltable tr:first-child{height:1px}
+.hw-ltable td{vertical-align:middle}
+.hw-two .cm-table td{background:#fff}
+.hw-two .cm-table th{background:#F6F8FB}
+.hw-two .cm-table td.cm-sum-col{background:#FAFBFD}
+.hw-ltable tr[data-hwdate]:hover td,.hw-cell:hover{background:#EEF2FB!important}
+/* ===== /HW-UI ===== */
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -2111,6 +2274,7 @@ body.study-open{overflow:hidden}
       <button data-view="tuition" title="원비 수납"><svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="16" height="11" rx="2"/><line x1="2" y1="8.5" x2="18" y2="8.5"/><line x1="5" y1="12.5" x2="8.5" y2="12.5"/></svg><span class="nav-label">원비 수납</span></button>
       <button data-view="attendance" title="출석부 (인쇄)"><svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="12" height="14" rx="2"/><rect x="7" y="2" width="6" height="3" rx="1"/><path d="M7 10.5l1.8 1.8L13.5 8.5"/></svg><span class="nav-label">출석부 (인쇄)</span></button>
       <button data-view="study" title="단어장 Archive"><svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 15.5L6.5 4.5l4 11M4.1 11.6h4.8"/><circle cx="14.6" cy="12.4" r="2.7"/><path d="M17.3 9.7v5.8"/></svg><span class="nav-label">단어장 Archive</span></button>
+                                                                                                                                                                                                                                                                                                                                                                  <!-- ASSIGN-NAV --><button data-view="assign" title="학습 과제"><svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-.9.9"/><path d="M12 8.5a3 3 0 0 0-4.2 0L5.2 11.1a3 3 0 0 0 4.2 4.2l.9-.9"/></svg><span class="nav-label">학습 과제</span></button><!-- /ASSIGN-NAV -->
       <div class="nav-group">계정</div>
       <button data-view="settings" title="설정"><svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.5v2.1M10 15.4v2.1M17.5 10h-2.1M4.6 10H2.5M15.1 4.9l-1.5 1.5M6.4 13.6l-1.5 1.5M15.1 15.1l-1.5-1.5M6.4 6.4L4.9 4.9"/></svg><span class="nav-label">설정</span></button>
     </nav>
@@ -2314,10 +2478,6 @@ body.study-open{overflow:hidden}
             <button type="button" data-level="elem">초등</button>
             <button type="button" data-level="mid">중등</button>
           </div>
-          <div class="level-seg" id="roster_viewSeg">
-            <button type="button" data-view="card" title="카드형"><svg style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px" viewBox="0 0 20 20"><rect x="2.5" y="3" width="15" height="14" rx="2.5"/><line x1="2.5" y1="8" x2="17.5" y2="8"/><line x1="10" y1="8" x2="10" y2="17"/></svg>카드</button>
-            <button type="button" data-view="list" title="리스트형"><svg style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px" viewBox="0 0 20 20"><line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/></svg>리스트</button>
-          </div>
         </div>
         <div style="display:flex;gap:8px;">
           <button class="btn ghost" id="roster_addStudentBtn">+ 학생 추가</button>
@@ -2375,23 +2535,20 @@ body.study-open{overflow:hidden}
       </div>
       <div class="toolbar">
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-          <select id="hw_class" style="width:auto;max-width:170px;"></select>
-          <input type="date" id="hw_date" style="width:auto;">
+          <div class="hw-datenav"><button type="button" class="btn ghost sm" id="hw_prev">◀</button><input type="date" id="hw_day" style="width:auto;"><button type="button" class="btn ghost sm" id="hw_next">▶</button><button type="button" class="btn ghost sm" id="hw_today">오늘</button></div>
+          <span class="scope-toggle"></span>
+          <span id="hw_teacherLabel" style="font-size:12.5px;color:var(--muted);"></span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button class="btn ghost" id="hw_msgBtn">카톡 문구 설정</button>
           <button class="btn ghost" id="hw_typeSettingsBtn">숙제 종류 설정</button>
         </div>
       </div>
-
-      <div class="card" style="margin-top:14px;">
-        <div class="hw-section-title">오늘의 숙제 (반 전체)</div>
-        <div id="hw_itemsWrap"></div>
-      </div>
-
-      <div class="card" style="margin-top:14px;">
-        <div class="hw-section-title">학생별 단어 숙제 · 시험 결과</div>
-        <div id="hw_wordWrap"></div>
+      <select id="hw_class" hidden></select>
+      <div class="cm-class-tabs" id="hw_classTabs"></div>
+      <div class="hw-two">
+        <div class="card hw-left" id="hw_left"></div>
+        <div class="card hw-right" id="hw_right"></div>
       </div>
     </section>
 
@@ -2400,6 +2557,12 @@ body.study-open{overflow:hidden}
       <div class="page-head"><h1>노트</h1><p>Lesson Plan, Homework, Memo, 캘린더를 자유롭게 적어두는 내 메모장이에요. 내 계정에 저장돼요.</p></div>
       <div class="nt-wrap" id="nt_wrap"></div>
     </section>
+                                                                                                                                                                                                                                            <!-- ASSIGN-VIEW --><section id="view-assign">
+      <div class="page-head"><h1>학습 과제</h1><p>학생별 개별 링크로 단어 과제를 내주고, 학습 기간과 결과를 관리해요.</p></div>
+      <div style="margin:0 0 12px"><span class="scope-toggle"></span></div>
+      <div class="as-tabs" id="as_tabs"><button data-t="asg" class="on">과제 현황</button><button data-t="auto">자동 할당</button><button data-t="link">학생 링크</button><button data-t="log">학습 기록</button><button type="button" id="as_cfgbtn" style="margin-left:auto">⚙ 단어장 설정</button><label class="as-loc" style="margin-left:14px"><input type="checkbox" id="as_local"> 로컬 테스트 모드 <small>(서버 없이 이 브라우저에서만 동작)</small></label></div>
+      <div id="as_body"></div>
+    </section><!-- /ASSIGN-VIEW -->
     <section id="view-vehicle">
       <div class="page-head">
         <h1>차량 관리</h1>
@@ -3236,8 +3399,8 @@ body.study-open{overflow:hidden}
 <div class="modal-backdrop no-print" id="hwMsgModalBackdrop" style="display:none;">
   <div class="modal-card" style="width:560px;">
     <button class="modal-close" id="closeHwMsgModal">✕</button>
-    <h3>숙제 카톡 문구 설정</h3>
-    <p style="font-size:12.5px;color:var(--muted);margin:-8px 0 12px;">학생마다 바뀌는 부분은 아래 버튼으로 넣으세요. 시험 결과나 숙제가 없는 날은 그 부분이 자동으로 빠집니다.</p>
+    <h3 id="hwMsgTitle">숙제 카톡 문구 설정</h3>
+    <p id="hwMsgHint" style="font-size:12.5px;color:var(--muted);margin:-8px 0 12px;">학생마다 바뀌는 부분은 아래 버튼으로 넣으세요. 시험 결과나 숙제가 없는 날은 그 부분이 자동으로 빠집니다.</p>
     <div class="tt-quick" id="hwMsgVars" style="flex-wrap:wrap;margin:0 0 8px;">
       <button type="button" data-v="{월}">월</button>
       <button type="button" data-v="{일}">일</button>
@@ -3245,13 +3408,19 @@ body.study-open{overflow:hidden}
       <button type="button" data-v="{학생}">학생 이름</button>
       <button type="button" data-v="{시험결과}">시험 결과 묶음</button>
       <button type="button" data-v="{숙제}">오늘의 숙제 묶음</button>
+      <button type="button" data-v="{단어}">단어 숙제 줄</button>
+      <button type="button" data-v="{리딩}">리딩 숙제 줄</button>
+      <button type="button" data-v="{문법}">문법 숙제 줄</button>
     </div>
     <textarea id="hwMsgText" rows="9" style="width:100%;box-sizing:border-box;font-family:var(--sans);font-size:14px;line-height:1.6;padding:12px 14px;border:1px solid var(--line);border-radius:12px;resize:vertical;"></textarea>
-    <div style="font-size:12px;font-weight:700;color:var(--ink-soft);margin:12px 0 6px;">미리보기 <span style="font-weight:500;color:var(--muted);">· 예시 학생</span></div>
+    <div style="font-size:12px;font-weight:700;color:var(--ink-soft);margin:12px 0 6px;">미리보기 <span id="hwMsgSample" style="font-weight:500;color:var(--muted);">· 예시 학생</span></div>
     <pre id="hwMsgPreview" style="margin:0;background:#FFF8C4;border-radius:12px;padding:12px 14px;font-family:var(--sans);font-size:13.5px;line-height:1.6;white-space:pre-wrap;max-height:220px;overflow:auto;"></pre>
     <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px;">
       <button class="btn ghost" id="hwMsgResetBtn">기본 문구로</button>
-      <button class="btn gold" id="hwMsgSaveBtn">저장</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn ghost" id="hwMsgAllBtn">모든 반에 적용</button>
+        <button class="btn gold" id="hwMsgSaveBtn">저장</button>
+      </div>
     </div>
   </div>
 </div>
@@ -3352,6 +3521,25 @@ body.study-open{overflow:hidden}
       <button class="tc-calc-btn" data-key=".">.</button>
       <button class="tc-calc-btn tc-calc-eq" data-key="=">=</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-backdrop no-print" id="hwDayModalBackdrop" style="display:none;">
+  <div class="modal-card hw-day-modal">
+    <button class="modal-close" id="closeHwDayModal">✕</button>
+    <div class="hw-mhead"><h3 id="hw_dayTitle">숙제</h3><input type="date" id="hw_date" style="width:auto;"></div>
+    <div class="card"><div class="hw-section-title">오늘의 숙제 (반 전체)</div><div id="hw_itemsWrap"></div></div>
+    <div class="card"><div class="hw-section-title">학생별 단어 숙제 · 시험 결과</div><div id="hw_wordWrap"></div></div>
+  </div>
+</div>
+
+<div class="modal-backdrop no-print" id="hwTestModalBackdrop" style="display:none;">
+  <div class="modal-card" style="max-width:420px">
+    <button class="modal-close" id="closeHwTestModal">✕</button>
+    <h3 id="hw_testTitle">단어 시험 요일</h3>
+    <p style="font-size:12px;color:var(--muted);margin-top:-10px;margin-bottom:14px;">이 반이 단어 시험을 보는 요일을 고르세요. 시험 결과 표는 이 요일 기준으로 최근 2주가 나와요.</p>
+    <div id="hw_testDays" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px;"><button class="btn gold" id="hw_testSave">저장</button></div>
   </div>
 </div>
 
@@ -3583,6 +3771,11 @@ body.study-open{overflow:hidden}
   const HW_MSG_DEFAULT = '{월}월 {일}일 {요일}요일 [{학생}]\n\n{시험결과}\n\n{숙제}';
   let hwMsgTemplate = localStorage.getItem('ionReport_hwMsgTpl') || HW_MSG_DEFAULT;
   function saveHwMsgTemplate(){ localStorage.setItem('ionReport_hwMsgTpl', hwMsgTemplate); syncBlob('hwMsgTemplate', hwMsgTemplate); }
+  // 반별 숙제 카톡 문구: { '반이름': '문구' } — 반에 따로 저장한 문구가 없으면 공통 문구(hwMsgTemplate)를 씀
+  let hwMsgByClass = {};
+  try{ hwMsgByClass = JSON.parse(localStorage.getItem('ionReport_hwMsgByClass') || '{}') || {}; }catch(e){ hwMsgByClass = {}; }
+  function hwMsgTplFor(cls){ return (cls && hwMsgByClass[cls]) || hwMsgTemplate; }
+  function saveHwMsgByClass(){ localStorage.setItem('ionReport_hwMsgByClass', JSON.stringify(hwMsgByClass)); syncBlob('hwMsgByClass', hwMsgByClass); }
   // 원비 열람 권한: 원장 + 원장이 지정한 선생님만 (서버 RLS와 동일 규칙, 화면은 기본 숨김)
   // 아이디가 등록된 선생님 이름 목록 (교재 주문 '신청교사' 드롭다운용) — 원장이 선생님 관리를 열 때 갱신
   let teacherRoster = JSON.parse(localStorage.getItem('ionReport_teacherRoster') || '[]');
@@ -3767,6 +3960,8 @@ body.study-open{overflow:hidden}
     try{ renderMToday(); renderTimetable(); }catch(e){}
     if(document.getElementById('view-classmgmt').classList.contains('active')) renderClassMgmt();
     if(document.getElementById('view-attendance').classList.contains('active')) renderAttendance();
+    try{ if(document.getElementById('view-homework').classList.contains('active')) renderHomeworkTab(); }catch(e){}
+    /*AS-SCOPE*/ try{ const va=document.getElementById('view-assign'); if(va && va.classList.contains('active')) asRender(); }catch(e){}
   }
   function getAllGroupNames(){
     const fromStudents = students.map(s=>s.group).filter(Boolean);
@@ -4028,7 +4223,7 @@ body.study-open{overflow:hidden}
   let rosterLevel = 'all';
   let rosterEdit = false; // 수정 모드: 켜져 있을 때만 학생 정보 수정·반 이동·삭제 가능
   let rosterView = 'card';
-  try{ rosterView = localStorage.getItem('ionReport_rosterView') || 'card'; }catch(e){}
+  rosterView = 'card'; /* 카드형 고정 (리스트 보기 토글 제거) */
   const rosterExpanded = new Set(); // 리스트형에서 학생 목록을 펼친 반
   try{ rosterLevel = localStorage.getItem('ionReport_rosterLevel') || 'all'; }catch(e){}
   const CLASS_MAX_STUDENTS = 9; // 반 정원 (최대, 기본)
@@ -5004,6 +5199,7 @@ body.study-open{overflow:hidden}
     if(name==='home'){ renderHome(); fitCalCells(); }
     if(name==='dashboard') renderDashboard();
     if(name==='classmgmt') renderClassMgmt();
+    if(name==='assign'){ asRender(); asAutoRun().then(()=>asLoad()); }
     if(name==='roster') renderRoster();
     if(name==='timetable') renderTimetable();
     if(name==='homework') renderHomeworkTab();
@@ -8019,22 +8215,150 @@ body.study-open{overflow:hidden}
     const d = new Date();
     return ymd(d.getFullYear(), d.getMonth(), d.getDate());
   }
+  let hwSelClass = '';
   function renderHomeworkTab(){
+    renderScopeToggles();
     populateHwClassSelect();
-    if(!document.getElementById('hw_date').value) document.getElementById('hw_date').value = todayYmd();
-    renderHwItems();
-    renderHwWordList();
+    renderHwTabs();
+    buildHwTable();
   }
   function populateHwClassSelect(){
     const sel = document.getElementById('hw_class');
-    const cur = sel.value;
-    const names = getAllGroupNames();
+    const names = visibleGroupNames();
     sel.innerHTML = names.map(g=>`<option value="${escapeAttr(g)}">${escapeHtml(g)}</option>`).join('');
-    if(names.includes(cur)) sel.value = cur;
-    else if(names.length) sel.value = names[0];
+    if(!names.includes(hwSelClass)) hwSelClass = names.length ? names[0] : '';
+    sel.value = hwSelClass;
   }
-  document.getElementById('hw_class').addEventListener('change', ()=>{ renderHwItems(); renderHwWordList(); });
-  document.getElementById('hw_date').addEventListener('change', ()=>{ renderHwItems(); renderHwWordList(); });
+  function renderHwTabs(){
+    const wrap = document.getElementById('hw_classTabs');
+    const names = visibleGroupNames();
+    wrap.innerHTML = names.map(g=>{
+      const col = ttColorFor(g);
+      return `<button type="button" class="cm-class-tab ${g===hwSelClass?'active':''}" data-class="${escapeAttr(g)}" style="--cc:${col.fg};background:${col.bg};color:${col.fg};">${escapeHtml(g)}</button>`;
+    }).join('');
+    wrap.querySelectorAll('.cm-class-tab').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        hwSelClass = btn.dataset.class;
+        document.getElementById('hw_class').value = hwSelClass;
+        renderHwTabs(); buildHwTable();
+      });
+    });
+  }
+  function hwScoreRatio(sc){
+    const m = String(sc||'').match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+    if(m && +m[2]>0) return +m[1]/+m[2];
+    const n = String(sc||'').match(/^\s*(\d+(?:\.\d+)?)\s*%?\s*$/);
+    return n ? +n[1]/100 : null;
+  }
+  function hwHasClassHw(className, dateStr){
+    const hw = homework[className+'::'+dateStr]; if(!hw) return false;
+    return ['word','reading','grammar'].some(k=>{ const d=hw[k]; return d && (d.book||d.workbook||d.wrongFix||(d.etc&&d.etc.length)); });
+  }
+  const HW_WD = ['일','월','화','수','목','금','토'];
+  function hwTestDaysOf(cls){
+    const t = (hwSettings.testDays||{})[cls];
+    return (t && t.length) ? t.slice().sort((a,b)=>a-b) : getClassWeekdays(cls).slice().sort((a,b)=>a-b);
+  }
+  function hwFmtDate(ds){ const [y,m,d]=ds.split('-').map(Number); return m+'/'+d+' ('+HW_WD[new Date(y,m-1,d).getDay()]+')'; }
+  function hwShift(ds, n){ const [y,m,d]=ds.split('-').map(Number); const dt=new Date(y,m-1,d+n); return ymd(dt.getFullYear(), dt.getMonth(), dt.getDate()); }
+  function hwRecentTestDates(cls, refDate){
+    const days = hwTestDaysOf(cls), out = [];
+    for(let i=0;i<14;i++){
+      const ds = hwShift(refDate, -i);
+      const [y,m,d]=ds.split('-').map(Number);
+      if(days.includes(new Date(y,m-1,d).getDay())) out.push(ds);
+    }
+    return out.reverse();
+  }
+  function buildHwTable(){
+    const dayEl = document.getElementById('hw_day');
+    if(!dayEl.value) dayEl.value = todayYmd();
+    const dateStr = dayEl.value;
+    const className = hwSelClass;
+    const left = document.getElementById('hw_left'), right = document.getElementById('hw_right');
+    const tl = document.getElementById('hw_teacherLabel');
+    if(!className){
+      left.innerHTML = right.innerHTML = `<div class="empty" style="padding:20px 0;color:var(--muted);">표시할 반이 없습니다.</div>`;
+      if(tl) tl.textContent = '';
+      return;
+    }
+    if(tl) tl.textContent = classTeachers[className] ? `담당: ${classTeachers[className]}` : '';
+    const etcL = hwSettings.etcLabel || '기타';
+    const hw = homework[className+'::'+dateStr] || {};
+    // ---- left: that day's homework only
+    const rows = [['word','단어'],['reading','리딩'],['grammar','문법']].map(([k,lab])=>{
+      const d = hw[k] || {};
+      const etc = (d.etc||[]).map(x=>escapeHtml(x.content)).join(', ');
+      return `<tr data-hwdate="${dateStr}"><td class="cm-name-col">${lab}</td><td>${escapeHtml(d.book||'')}</td><td>${escapeHtml(d.workbook||'')}</td><td class="hw-etc">${etc}</td><td>${d.wrongFix?'✓':''}</td></tr>`;
+    }).join('');
+    left.innerHTML = `<div class="hw-ph"><h3>숙제 <small>${hwFmtDate(dateStr)}</small></h3><button class="btn ghost sm" data-hwdate="${dateStr}">입력 · 수정</button></div>
+      <div class="hw-lwrap"><table class="cm-table hw-ltable"><tr><th class="cm-name-col"></th><th>책</th><th>워크북</th><th>${escapeHtml(etcL)}</th><th>오답</th></tr>${rows}</table></div><div class="hw-avgline">&nbsp;</div>`;
+    // ---- right: recent 2 weeks word test results
+    const dates = hwRecentTestDates(className, dateStr);
+    const list = students.filter(s=>s.group===className).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+    const dnames = hwTestDaysOf(className).map(x=>HW_WD[x]).join('·');
+    let head = `<tr><th class="cm-name-col">이름</th>` + dates.map(ds=>{ const [,m,d]=ds.split('-').map(Number); const wd=HW_WD[new Date(...ds.split('-').map((v,i)=>i==1?v-1:+v)).getDay()]; return `<th class="cm-day-col cm-day-col-clickable${ds===dateStr?' hw-cur':''}" data-hwdate="${ds}">${m}/${d}<span class="cm-wd">${wd}</span></th>`; }).join('') + `<th class="cm-sum-col">평균</th></tr>`;
+    let body = '';
+    let rsT=0, rnT=0;
+    if(!list.length) body = `<tr><td colspan="${dates.length+2}" style="text-align:center;color:var(--muted);padding:24px 0;">이 반에 등록된 학생이 없습니다.</td></tr>`;
+    list.forEach(st=>{
+      let rs=0, rn=0;
+      let row = `<tr><td class="cm-name-col">${escapeHtml(st.name)}</td>`;
+      dates.forEach(ds=>{
+        const w = wordHomework[st.id+'::'+ds] || {};
+        const r = hwScoreRatio(w.score); if(r!=null){ rs+=r; rn++; }
+        const any = !!(w.score||w.bookName||w.range);
+        const lo = r!=null && r<0.7 ? ' hw-low' : '';
+        row += `<td class="cm-day-col hw-cell${lo}" data-hwdate="${ds}" data-student="${escapeAttr(st.id)}" title="${escapeAttr([w.bookName,w.score,w.range&&('다음 '+w.range)].filter(Boolean).join(' · '))}">${w.score?escapeHtml(w.score):(any?'•':'')}</td>`;
+      });
+      rsT+=rs; rnT+=rn;
+      row += `<td class="cm-sum-col">${rn?Math.round(rs/rn*100)+'%':'-'}</td></tr>`;
+      body += row;
+    });
+    right.innerHTML = `<div class="hw-ph"><h3>단어 시험 결과 <small>최근 2주 · ${dnames||'요일 미설정'}</small></h3><button class="btn ghost sm" id="hw_testBtn">시험 요일 설정</button></div>
+      <div style="overflow-x:auto"><table class="cm-table hw-rtable">${head}${body}</table></div>
+      <div class="hw-avgline">반 평균 <b>${rnT?Math.round(rsT/rnT*100)+'%':'-'}</b></div>`;
+  }
+  document.getElementById('hw_day').addEventListener('change', buildHwTable);
+  document.getElementById('hw_prev').addEventListener('click', ()=>{ const e=document.getElementById('hw_day'); e.value = hwShift(e.value||todayYmd(), -1); buildHwTable(); });
+  document.getElementById('hw_next').addEventListener('click', ()=>{ const e=document.getElementById('hw_day'); e.value = hwShift(e.value||todayYmd(), 1); buildHwTable(); });
+  document.getElementById('hw_today').addEventListener('click', ()=>{ document.getElementById('hw_day').value = todayYmd(); buildHwTable(); });
+  document.getElementById('view-homework').addEventListener('click', e=>{
+    if(e.target.closest('#hw_testBtn')){ openHwTestModal(); return; }
+    const c = e.target.closest('[data-hwdate]'); if(!c) return;
+    hwModalLeft = !!c.closest('#hw_left');
+    openHwDayModal(c.dataset.hwdate);
+  });
+  let hwModalLeft = false;
+  function openHwTestModal(){
+    const days = hwTestDaysOf(hwSelClass);
+    document.getElementById('hw_testTitle').textContent = hwSelClass+' · 단어 시험 요일';
+    document.getElementById('hw_testDays').innerHTML = [1,2,3,4,5,6,0].map(d=>`<label class="hw-wdchk"><input type="checkbox" value="${d}" ${days.includes(d)?'checked':''}><span>${HW_WD[d]}</span></label>`).join('');
+    document.getElementById('hwTestModalBackdrop').style.display='flex';
+  }
+  function closeHwTestModal(){ document.getElementById('hwTestModalBackdrop').style.display='none'; }
+  document.getElementById('closeHwTestModal').addEventListener('click', closeHwTestModal);
+  document.getElementById('hwTestModalBackdrop').addEventListener('click', e=>{ if(e.target.id==='hwTestModalBackdrop') closeHwTestModal(); });
+  document.getElementById('hw_testSave').addEventListener('click', ()=>{
+    const v = [...document.querySelectorAll('#hw_testDays input:checked')].map(x=>+x.value);
+    if(!v.length){ toast('요일을 하나 이상 골라주세요.'); return; }
+    if(!hwSettings.testDays) hwSettings.testDays = {};
+    hwSettings.testDays[hwSelClass] = v;
+    saveHwSettings(); closeHwTestModal(); buildHwTable();
+  });
+  function openHwDayModal(dateStr){
+    document.getElementById('hw_date').value = dateStr;
+    refreshHwDay();
+    document.getElementById('hwDayModalBackdrop').style.display = 'flex';
+  }
+  function refreshHwDay(){
+    document.getElementById('hw_dayTitle').textContent = hwSelClass || '숙제';
+    renderHwItems(); renderHwWordList();
+  }
+  function closeHwDayModal(){ document.getElementById('hwDayModalBackdrop').style.display='none'; const dv=document.getElementById('hw_date').value; if(dv && hwModalLeft) document.getElementById('hw_day').value = dv; buildHwTable(); }
+  document.getElementById('closeHwDayModal').addEventListener('click', closeHwDayModal);
+  document.getElementById('hwDayModalBackdrop').addEventListener('click', e=>{ if(e.target.id==='hwDayModalBackdrop') closeHwDayModal(); });
+  document.getElementById('hw_date').addEventListener('change', refreshHwDay);
 
   function hwKey(){
     const className = document.getElementById('hw_class').value;
@@ -8089,8 +8413,8 @@ body.study-open{overflow:hidden}
           <label class="hw-wrongfix-check"><input type="checkbox" class="hw-wrongfix" ${data.wrongFix? 'checked':''}> 오답고치기</label>
         </div>
         <div class="hw-area-fields">
-          <label>책 <input type="text" class="hw-book${bookSet?'':' hw-inherited'}" placeholder="숫자만 입력 (예: 30)" value="${escapeAttr(bookShown)}"></label>
-          <label>워크북 <input type="text" class="hw-workbook${workbookSet?'':' hw-inherited'}" placeholder="숫자만 입력 (예: 50)" value="${escapeAttr(workbookShown)}"></label>
+          <label>책 <input type="text" class="hw-book${bookSet?'':' hw-inherited'}" placeholder="${areaKey==='word'?'숫자만 입력 (예: 2 → 2과)':'숫자만 입력 (예: 30)'}" value="${escapeAttr(bookShown)}"></label>
+          <label>워크북 <input type="text" class="hw-workbook${workbookSet?'':' hw-inherited'}" placeholder="${areaKey==='word'?'숫자만 입력 (예: 2 → 2과)':'숫자만 입력 (예: 50)'}" value="${escapeAttr(workbookShown)}"></label>
         </div>
         <div class="hw-etc-list" data-area="${areaKey}">${etcItems.map(item=>`
           <div class="hw-etc-item" data-id="${escapeAttr(item.id)}">
@@ -8259,38 +8583,85 @@ body.study-open{overflow:hidden}
       else testLines.push(`-${w.score}`);
     }
 
-    const assignLines = [];
-    const areaLine = (areaKey, label, extraPart)=>{
-      const data = hw[areaKey] || {};
-      const parts = [];
+    // 영역별 한 줄: 값이 하나도 없으면 '' (→ 그 줄은 문구에서 빠짐). 새로 추가한 기타 항목도 같은 줄에 같은 형식으로 붙음.
+    const wordLine = hwAreaLine('단어', hw.word, w.range);
+    const readingLine = hwAreaLine('리딩', hw.reading);
+    const grammarLine = hwAreaLine('문법', hw.grammar);
+    return hwRenderMsg(hwMsgTplFor(className),
+      {'{월}': String(m), '{일}': String(d), '{요일}': wd, '{학생}': name, '{시험결과}': testLines.join('\n')},
+      {'단어': wordLine, '리딩': readingLine, '문법': grammarLine});
+  }
+  // 문구에 예시를 그대로 적어도(예: "10월 2일 금요일 [김아인]", "[리딩] 책 35p까지…") 학생·날짜·숙제에 맞게 자동으로 바뀌도록
+  // 변수({월}{일}{요일}{학생}{시험결과}{숙제:단어,리딩…})로 바꿔 줌. 예시에 적힌 영역([단어]/[리딩]/[문법])만 그 반 문구에 나옴.
+  const HW_AREA_NAMES = ['단어','리딩','문법'];
+  function hwNormalizeTpl(tpl){
+    // 붙여넣기로 딸려 온 줄바꿈 종류·보이지 않는 공백·줄 끝 공백을 정리
+    const src = String(tpl||'').replace(/\r\n?|\u2028|\u2029/g,'\n').replace(/[\u00a0\u200b\ufeff]/g,' ').split('\n').map(x=>x.replace(/[ \t]+$/,'')), out = [];
+    let mode = '', labels = [];
+    const flush = ()=>{ if(mode==='assign'){ out.push(labels.length ? '{숙제:'+labels.join(',')+'}' : ''); labels = []; } mode = ''; };
+    for(let i=0;i<src.length;i++){
+      const l = src[i], t = l.trim();
+      if(mode==='assign' && !t){
+        // 숙제 줄 사이에 빈 줄이 끼어 붙여넣어져도 같은 숙제 묶음으로 봄
+        let j = i+1; while(j<src.length && !src[j].trim()) j++;
+        if(j<src.length && /^\[(단어|리딩|문법)\]/.test(src[j].trim())) continue;
+      }
+      if(mode && !t){ flush(); out.push(l); continue; }
+      if(mode==='test') continue;
+      if(mode==='assign'){
+        const mm = t.match(/^\[([^\]]+)\]/);
+        if(mm && HW_AREA_NAMES.includes(mm[1].trim()) && !labels.includes(mm[1].trim())) labels.push(mm[1].trim());
+        continue;
+      }
+      if(/^\**\s*test\s*result\s*\**$/i.test(t)){ out.push('{시험결과}'); mode = 'test'; continue; }
+      if(/^\**\s*today'?s\s*assignment\s*\**$/i.test(t)){ mode = 'assign'; continue; }
+      const lm = t.match(/^\[(단어|리딩|문법)\]/);
+      if(lm){ out.push('{'+lm[1]+'}'); continue; }
+      let line = l;
+      const dateRe = /\d{1,2}\s*월\s*\d{1,2}\s*일\s*[월화수목금토일]\s*요일/;
+      if(dateRe.test(line)){
+        line = line.replace(dateRe, '{월}월 {일}일 {요일}요일').replace(/\[[^\[\]{}]+\]/, '[{학생}]');
+      }
+      out.push(line);
+    }
+    flush();
+    return out.join('\n').replace(/\n{3,}/g,'\n\n').replace(/^\n+/,'').replace(/\n+$/,'');
+  }
+  function hwRenderMsg(tpl, base, lineMap){
+    const t = hwNormalizeTpl(tpl);
+    const vars = Object.assign({}, base, {'{단어}': lineMap['단어']||'', '{리딩}': lineMap['리딩']||'', '{문법}': lineMap['문법']||''});
+    const block = labs => { const ls = labs.map(x=>lineMap[x]).filter(Boolean); return ls.length ? ["***Today's Assignment***", ...ls].join('\n') : ''; };
+    vars['{숙제}'] = block(HW_AREA_NAMES);
+    (t.match(/\{숙제:[^}]+\}/g)||[]).forEach(tok=>{ vars[tok] = block(tok.slice(4,-1).split(',').map(x=>x.trim())); });
+    return fillHwMessage(t, vars);
+  }
+  function hwAreaLine(label, data, extraPart){
+    data = data || {};
+    const parts = [];
+    if(label==='단어'){
+      // 단어는 페이지가 아니라 '과' 기준: 숫자만 적으면 "2과". 학생별 범위가 있으면 그것을, 없으면 반 숙제 값(책/워크북 중복 제거)을 씀
+      const lesson = v => { v = String(v||'').trim(); return /^\d+$/.test(v) ? v+'과' : v; };
+      if(extraPart) parts.push(lesson(extraPart));
+      else [data.book, data.workbook].map(lesson).filter(Boolean).forEach(v=>{ if(!parts.includes(v)) parts.push(v); });
+    } else {
       if(data.book) parts.push(`책 ${formatHwAmount(data.book)}`);
       if(data.workbook) parts.push(`워크북 ${formatHwAmount(data.workbook)}`);
-      (data.etc||[]).forEach(item=>{
-        if(item.content) parts.push(item.content);
-      });
-      if(extraPart) parts.push(extraPart);
-      if(data.wrongFix || parts.length>0){
-        const prefix = data.wrongFix ? '오답고치기, ' : '';
-        const suffix = parts.length>0 ? ' 풀어오기' : '';
-        assignLines.push(`[${label}] ${prefix}${parts.join(', ')}${suffix}`);
-      }
-    };
-    areaLine('word','단어', w.range);
-    areaLine('reading','리딩');
-    areaLine('grammar','문법');
-
-    const assignBlock = assignLines.length>0 ? ["***Today's Assignment***", ...assignLines].join('\n') : '';
-    return fillHwMessage(hwMsgTemplate, {
-      '{월}': String(m), '{일}': String(d), '{요일}': wd, '{학생}': name,
-      '{시험결과}': testLines.join('\n'), '{숙제}': assignBlock
-    });
+    }
+    (data.etc||[]).forEach(item=>{ if(item.content) parts.push(item.content); });
+    if(extraPart && label!=='단어') parts.push(extraPart);
+    if(!data.wrongFix && parts.length===0) return '';
+    const items = (data.wrongFix ? ['오답고치기'] : []).concat(parts);
+    return `[${label}] ${items.join(', ')}${parts.length>0 ? ' 풀어오기' : ''}`;
   }
+  const HW_ALWAYS_KEYS = ['{월}','{일}','{요일}','{학생}'];
   function fillHwMessage(tpl, vars){
-    // 시험결과·숙제가 비어 있으면 그 줄을 통째로 없앰
-    let lines = tpl.split('\n').filter(l=> !(['{시험결과}','{숙제}'].includes(l.trim()) && !vars[l.trim()]));
+    // 값이 비어 있는 변수({시험결과}·{숙제}·{단어}·{리딩}·{문법})가 든 줄은 통째로 없앰
+    const keys = Object.keys(vars);
+    const lines = tpl.split('\n').filter(l=> !keys.some(k=> !HW_ALWAYS_KEYS.includes(k) && l.includes(k) && !vars[k]));
     let out = lines.join('\n');
-    Object.keys(vars).forEach(k=>{ out = out.split(k).join(vars[k]); });
-    return out.replace(/\n{3,}/g,'\n\n').replace(/\n+$/,'');
+    keys.forEach(k=>{ out = out.split(k).join(vars[k]); });
+    out = out.split('\n').map(x=>x.replace(/[ \t\u00a0]+$/,'')).join('\n');
+    return out.replace(/\n{3,}/g,'\n\n').replace(/^\n+/,'').replace(/\n+$/,'');
   }
   // Opens the KakaoTalk share picker with today's homework message pre-filled. Requires
   // Kakao.init() to have succeeded (see top of file) and this page's origin to be registered
@@ -8779,16 +9150,28 @@ body.study-open{overflow:hidden}
     toast('원비 설정이 저장되었습니다.');
   });
 
-  /* ---------- 숙제 카톡 문구 설정 ---------- */
+  /* ---------- 숙제 카톡 문구 설정 (반별) ---------- */
+  let hwMsgEditClass = '';
+  // 미리보기용 예시 값: 반마다 숫자만 다르게(형식은 실제 문구와 동일)
+  function hwMsgSampleVars(cls){
+    let seed = 0; for(const ch of String(cls||'')) seed += ch.charCodeAt(0);
+    const lesson = 1 + seed % 9, bk = 10 + (seed % 7) * 5, wb = 20 + (seed % 9) * 5, gb = 15 + (seed % 5) * 5, sc = 20 + seed % 11;
+    return {
+      base: {'{월}':'10', '{일}':'2', '{요일}':'금', '{학생}':'김아인', '{시험결과}':`***Test Result***\n들어먹는 영단어 1 : -${sc}/30`},
+      lines: {'단어':`[단어] ${lesson}과 풀어오기`, '리딩':`[리딩] 책 ${bk}p까지, 워크북 ${wb}p까지 풀어오기`, '문법':`[문법] 책 ${gb}p까지 풀어오기`}
+    };
+  }
   function hwMsgRefreshPreview(){
-    document.getElementById('hwMsgPreview').textContent = fillHwMessage(document.getElementById('hwMsgText').value, {
-      '{월}':'10', '{일}':'2', '{요일}':'금', '{학생}':'김아인',
-      '{시험결과}':'***Test Result***\n들어먹는 영단어 1 : -26/30',
-      '{숙제}':"***Today's Assignment***\n[단어] 2과 풀어오기\n[리딩] 책 30p까지, 워크북 50p까지 풀어오기"
-    });
+    const sv = hwMsgSampleVars(hwMsgEditClass);
+    document.getElementById('hwMsgPreview').textContent = hwRenderMsg(document.getElementById('hwMsgText').value, sv.base, sv.lines);
   }
   document.getElementById('hw_msgBtn').addEventListener('click', ()=>{
-    document.getElementById('hwMsgText').value = hwMsgTemplate;
+    hwMsgEditClass = hwSelClass || '';
+    document.getElementById('hwMsgTitle').textContent = '숙제 카톡 문구 설정' + (hwMsgEditClass ? ' · '+hwMsgEditClass : '');
+    document.getElementById('hwMsgHint').textContent = (hwMsgEditClass ? hwMsgEditClass+' 반에만 적용돼요. ' : '') +
+      '예시 문구를 그대로 적으면 학생·날짜·숙제에 맞게 숫자와 내용이 자동으로 바뀌어요. 예시에 없는 영역은 안 나오고, 값이 없는 날은 그 줄이 빠집니다. (아래 버튼으로 변수를 직접 넣어도 돼요)';
+    document.getElementById('hwMsgSample').textContent = '· 예시 학생' + (hwMsgEditClass ? ' · 숫자는 예시' : '');
+    document.getElementById('hwMsgText').value = hwMsgTplFor(hwMsgEditClass);
     hwMsgRefreshPreview();
     document.getElementById('hwMsgModalBackdrop').style.display = 'flex';
   });
@@ -8806,8 +9189,17 @@ body.study-open{overflow:hidden}
   });
   document.getElementById('hwMsgResetBtn').addEventListener('click', ()=>{ document.getElementById('hwMsgText').value = HW_MSG_DEFAULT; hwMsgRefreshPreview(); });
   document.getElementById('hwMsgSaveBtn').addEventListener('click', ()=>{
-    hwMsgTemplate = document.getElementById('hwMsgText').value.trim() || HW_MSG_DEFAULT;
-    saveHwMsgTemplate(); closeHwMsg(); toast('숙제 카톡 문구가 저장되었습니다.');
+    const val = hwNormalizeTpl(document.getElementById('hwMsgText').value.trim()) || HW_MSG_DEFAULT;
+    if(hwMsgEditClass){ hwMsgByClass[hwMsgEditClass] = val; saveHwMsgByClass(); }
+    else { hwMsgTemplate = val; saveHwMsgTemplate(); }
+    closeHwMsg();
+    toast(hwMsgEditClass ? `${hwMsgEditClass} 반 카톡 문구가 저장되었습니다.` : '숙제 카톡 문구가 저장되었습니다.');
+  });
+  document.getElementById('hwMsgAllBtn').addEventListener('click', ()=>{
+    hwMsgTemplate = hwNormalizeTpl(document.getElementById('hwMsgText').value.trim()) || HW_MSG_DEFAULT;
+    hwMsgByClass = {};
+    saveHwMsgTemplate(); saveHwMsgByClass();
+    closeHwMsg(); toast('모든 반에 같은 카톡 문구가 적용되었습니다.');
   });
 
   /* ---------- 카톡 문구 설정 ---------- */
@@ -9384,7 +9776,9 @@ body.study-open{overflow:hidden}
   }
 
   // 세션 토큰이 만료됐거나 곧 만료되면 먼저 갱신 (JWT expired 오류 방지)
+  let jwtClockSkew = false;
   async function ensureFreshSession(force){
+    if(jwtClockSkew){ jwtClockSkew = false; await new Promise(r=>setTimeout(r, 2500)); } // 서버 시계 어긋남: 잠시 기다린 뒤 갱신
     try{
       const {data} = await sb.auth.getSession();
       const ss = data && data.session;
@@ -9394,7 +9788,7 @@ body.study-open{overflow:hidden}
       return true;
     }catch(e){ return false; }
   }
-  const isJwtErr = e => /jwt|token.*expired|expired.*token/i.test((e && (e.message||e.error_description||e.code)) || String(e||''));
+  const isJwtErr = e => { const m = (e && (e.message||e.error_description||e.code)) || String(e||''); jwtClockSkew = /issued at future/i.test(m); return /jwt|token.*expired|expired.*token/i.test(m); };
 
   // ----- 로그인 후 서버에서 전체 데이터 불러오기 -----
   let pullBlocked = new Set(), pullErrText = '';
@@ -9406,7 +9800,16 @@ body.study-open{overflow:hidden}
         let q = sb.from(table).select('*');
         if(filt) q = filt(q);
         orders.forEach(o=>{ q = q.order(o, {ascending:true}); });
-        const {data, error} = await q.range(from, from+PAGE-1);
+        let res = await q.range(from, from+PAGE-1);
+        // 'JWT issued at future' = 서버끼리 시계가 1~2초 어긋난 일시적 오류 → 잠시 기다렸다가 같은 요청을 다시 보냄
+        for(let t=0; t<4 && res.error && /issued at future/i.test(res.error.message||''); t++){
+          await new Promise(r=>setTimeout(r, 1500*(t+1)));
+          let q2 = sb.from(table).select('*');
+          if(filt) q2 = filt(q2);
+          orders.forEach(o=>{ q2 = q2.order(o, {ascending:true}); });
+          res = await q2.range(from, from+PAGE-1);
+        }
+        const {data, error} = res;
         if(error) return {data:null, error};
         out.push(...(data||[]));
         if(!data || data.length < PAGE) break;
@@ -9455,10 +9858,12 @@ body.study-open{overflow:hidden}
     if(blobMap.attLessonNotes) attLessonNotes = blobMap.attLessonNotes;
     if(blobMap.attTimeOverrides) attTimeOverrides = blobMap.attTimeOverrides;
     if(typeof blobMap.hwMsgTemplate === 'string' && blobMap.hwMsgTemplate) hwMsgTemplate = blobMap.hwMsgTemplate;
+    if(blobMap.hwMsgByClass && typeof blobMap.hwMsgByClass === 'object'){ hwMsgByClass = blobMap.hwMsgByClass; localStorage.setItem('ionReport_hwMsgByClass', JSON.stringify(hwMsgByClass)); }
     if(typeof blobMap.tuitionMsgTemplate === 'string' && blobMap.tuitionMsgTemplate) tuitionMsgTemplate = blobMap.tuitionMsgTemplate;
     if(Array.isArray(blobMap.teacherRoster)) teacherRoster = blobMap.teacherRoster;
     if(Array.isArray(blobMap.teacherAccounts)){ teacherAccounts = blobMap.teacherAccounts; localStorage.setItem('ionReport_teacherAccounts', JSON.stringify(teacherAccounts)); }
     if(blobMap.classOrder) classOrder = blobMap.classOrder;
+    if(blobMap.assignCfg && typeof blobMap.assignCfg==='object'){ try{ assignCfg = Object.assign({classBooks:{}, studentBooks:{}}, blobMap.assignCfg); localStorage.setItem('ionReport_assignCfg', JSON.stringify(assignCfg)); }catch(e){} } /*AS-CFG*/
     if(blobMap.studentEnNames){
       students.forEach(s=>{ if(blobMap.studentEnNames[s.id]) s.enName = blobMap.studentEnNames[s.id]; });
       lastEnNamesJson = JSON.stringify(blobMap.studentEnNames);
@@ -9519,6 +9924,7 @@ body.study-open{overflow:hidden}
     if(!pulled){ pullErrText = (lastPullErr&&(lastPullErr.message||lastPullErr.code))||'알 수 없는 오류'; showSyncErr('불러오기', {message:pullErrText}); }
     renderDashboard();
     renderHome();
+    /*AS-AUTO*/ try{ asAutoRun(); }catch(e){}
     try{
       const {data:{user}} = await sb.auth.getUser();
       if(user){
@@ -9771,8 +10177,754 @@ body.study-open{overflow:hidden}
     if(e.key==='Enter') document.getElementById('auth_loginBtn').click();
   });
 
+  /* ===== ASSIGN: 학습 과제 · 학생 개별 링크 · 학생 포털 ===== */
+  const AS = {artargets:[], rules:[], abook:'', awd:[2,5], target:'', local: localStorage.getItem('ionPortalLocal')==='1', tab:'asg', asg:[], links:{}, logs:[], loaded:false, units:[], busy:false, book:'', logCls:''};
+  /* ----- 로컬 테스트 모드: 서버 없이 이 브라우저(localStorage)에만 저장 ----- */
+  const ASL_KEY = 'ionPortalLocal_db';
+  function aslDB(){ try{ const d = JSON.parse(localStorage.getItem(ASL_KEY)||'null'); if(d) return d; }catch(e){} return {assignments:[], student_links:[], study_logs:[], assign_rules:[]}; }
+  function aslSave(d){ localStorage.setItem(ASL_KEY, JSON.stringify(d)); }
+  function aslFrom(table){
+    let op='select', payload=null; const filters=[];
+    const q = {select(){return q}, order(){return q}, limit(){return q}, insert(p){op='insert';payload=p;return q}, upsert(p){op='upsert';payload=p;return q}, update(p){op='update';payload=p;return q}, delete(){op='delete';return q}, eq(k,v){filters.push([k,v]);return q},
+      then(res,rej){ return Promise.resolve(run()).then(res,rej); }};
+    function run(){
+      const D = aslDB(); let T = D[table] = D[table] || []; const m = r=>filters.every(([k,v])=>r[k]===v);
+      if(op==='select'){ const out = T.filter(m).map(r=>({...r})); if(table!=='student_links') out.sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))); return {data:out, error:null}; }
+      if(op==='insert'){ [].concat(payload).forEach(p=>T.push({created_at:new Date().toISOString(), ...p})); }
+      else if(op==='upsert'){ const k = table==='student_links'?'student_id':'id'; if(table==='student_links' && [].concat(payload).some(p=>T.some(r=>r.slug===p.slug && r.student_id!==p.student_id))) return {data:null, error:{message:'duplicate key value violates unique constraint'}}; [].concat(payload).forEach(p=>{ if(table==='student_links' && T.some(r=>r.slug===p.slug && r.student_id!==p.student_id)) return; const i = T.findIndex(r=>r[k]===p[k]); if(i>=0) T[i] = {...T[i], ...p}; else T.push({created_at:new Date().toISOString(), ...p}); }); }
+      else if(op==='update'){ T.filter(m).forEach(r=>Object.assign(r,payload)); }
+      else if(op==='delete'){ D[table] = T.filter(r=>!m(r)); }
+      aslSave(D); return {error:null};
+    }
+    return q;
+  }
+  function aslWin(a, now){ return (!a.opens_at || new Date(a.opens_at)<=now) && (!a.closes_at || new Date(a.closes_at)>=now); }
+  const ASL = {
+    from: aslFrom,
+    async rpc(fn, a){
+      const D = aslDB(), now = new Date();
+      const l = D.student_links.find(x=>x.slug===a.p_slug);
+      const s = l && students.find(x=>x.id===l.student_id);
+      if(fn==='portal_get'){
+        if(!s) return {data:null, error:null};
+        const mine = D.assignments.filter(x=>x.active && (x.student_id===s.id || (!x.student_id && x.class_name && x.class_name===s.group)));
+        return {data:{student:{id:s.id, name:s.name, class:s.group||''}, now:now.toISOString(), assignments: mine.map(x=>{
+          const gl = D.study_logs.filter(g=>g.student_id===s.id && g.assignment_id===x.id);
+          const sc = gl.filter(g=>g.total>0).map(g=>Math.round(100*g.score/g.total));
+          return {id:x.id, kind:x.kind, title:x.title, payload:x.payload, opens_at:x.opens_at, closes_at:x.closes_at, open:aslWin(x,now), done:gl.filter(g=>g.kind==='quiz'||g.kind==='test').length, best:sc.length?Math.max(...sc):null};
+        })}, error:null};
+      }
+      if(fn==='portal_log'){
+        const as = D.assignments.find(x=>x.id===a.p_assignment);
+        if(!s || !as || !as.active || !aslWin(as, now)) return {data:false, error:null};
+        D.study_logs.push({id:Date.now(), student_id:s.id, assignment_id:as.id, kind:a.p_kind, score:a.p_score, total:a.p_total, seconds:a.p_seconds, detail:a.p_detail||{}, created_at:now.toISOString()});
+        aslSave(D); return {data:true, error:null};
+      }
+      return {data:null, error:{message:'unknown rpc'}};
+    }
+  };
+  function asLocalOn(){ return !!(AS.local || (typeof SP!=='undefined' && SP.local)); }
+  function asSb(){ return asLocalOn() ? ASL : sb; }
+  /* ----- 단어장 설정: 반/학생별로 쓰는 교재를 지정 ----- */
+  let assignCfg = {classBooks:{}, studentBooks:{}};
+  try{ const c = JSON.parse(localStorage.getItem('ionReport_assignCfg')||'null'); if(c) assignCfg = Object.assign({classBooks:{}, studentBooks:{}}, c); }catch(e){}
+  function asSaveCfg(){ localStorage.setItem('ionReport_assignCfg', JSON.stringify(assignCfg)); try{ if(!asLocalOn()) syncBlob('assignCfg', assignCfg); }catch(e){} }
+  function asEffBooks(targets){
+    const all = asBooks(); if(AS.allBooks) return all;
+    const ids = new Set();
+    (targets||[]).forEach(t=>{
+      if(!t) return;
+      let list = [];
+      if(t.startsWith('s:')){ const s = students.find(x=>x.id===t.slice(2)); list = s ? (assignCfg.classBooks[s.group]||[]) : []; }
+      else if(t.startsWith('c:')) list = assignCfg.classBooks[t.slice(2)]||[];
+      list.forEach(x=>ids.add(x));
+    });
+    const out = all.filter(b=>ids.has(b.id));
+    return out.length ? out : all;
+  }
+  function asCfgModal(){
+    const books = asBooks(); const g = asGroupsOf(); const names = asClassNames(g);
+    if(!names.includes(AS.mcls)) AS.mcls = names.includes(AS.cls) ? AS.cls : (names[0]||'');
+    const n = AS.mcls; const sel = assignCfg.classBooks[n]||[];
+    const item = (v,cnt)=>'<button type="button" class="as-sideit'+(v===n?' on':'')+'" data-cfm-cls="'+asEsc(v)+'"><i style="background:'+ttColorFor(v).fg+'"></i><span>'+asEsc(v)+'</span><small>'+((assignCfg.classBooks[v]||[]).length||'')+'</small></button>';
+    return '<div class="as-modal" id="cf_modal"><div class="as-mbox" style="max-width:860px"><button class="btn ghost as-mx" id="cf_close">닫기 ✕</button>'
+      +'<div class="card as-form"><h3>단어장 설정</h3><p class="as-hint" style="margin:0 0 12px">반마다 쓰는 단어장을 지정해 두면, 과제와 자동 할당에서 그 반 학생의 교재 목록에 <b>그 단어장만</b> 나와요. 아무것도 지정하지 않으면 전체 교재가 나와요. 학생마다 다른 교재는 자동 할당의 학생 편집 화면에서 고르면 돼요.</p>'
+      +'<label style="display:block;max-width:260px">반<select id="cf_cls">'+names.map(v=>'<option value="'+asEsc(v)+'"'+(v===n?' selected':'')+'>'+asEsc(v)+((assignCfg.classBooks[v]||[]).length?' · '+(assignCfg.classBooks[v]||[]).length+'개 지정':'')+'</option>').join('')+'</select></label>'
+      +'<div class="as-lab" style="margin-top:14px">'+asEsc(n)+' 반 단어장 <small>(여러 개 선택 가능)</small></div><div class="as-chips">'+books.map(b=>'<button type="button" class="as-chip bk'+(sel.includes(b.id)?' on':'')+'" data-cfg-cb="'+asEsc(n+'||'+b.id)+'">'+asEsc(b.short||b.name)+'</button>').join('')+'</div></div></div></div>';
+  }
+  function asCfgHTML(){
+    const books = asBooks();
+    const chip = (on, attr, val, label)=>'<button type="button" class="as-chip bk'+(on?' on':'')+'" '+attr+'="'+asEsc(val)+'">'+asEsc(label)+'</button>';
+    const groups = {}; students.forEach(s=>{ (groups[s.group||'반 미배정'] = groups[s.group||'반 미배정']||[]).push(s); });
+    const names = asClassNames(groups);
+    return '<div class="card as-form"><h3>단어장 설정</h3><p class="as-hint" style="margin:0">반마다 쓰는 단어장을 지정해 두면, 과제나 자동 할당에서 그 반 학생의 교재 목록에 <b>그 단어장만</b> 나와요. 아무것도 지정하지 않으면 전체 교재가 나와요. 학생마다 다른 교재는 자동 할당의 학생 편집 화면에서 고르면 돼요.</p></div>'
+      + names.filter(n=>n===(names.includes(AS.cls)?AS.cls:names[0])).map(n=>'<div class="card as-list"><h3>'+asEsc(n)+' <small>'+groups[n].length+'명</small></h3>'
+        +'<div class="as-lab" style="margin-top:0">반 기본 단어장</div><div class="as-chips">'+books.map(b=>chip((assignCfg.classBooks[n]||[]).includes(b.id),'data-cfg-cb',n+'||'+b.id,b.short||b.name)).join('')+'</div>'
+        +'</div>').join('');
+  }
+  function asToggleCfg(map, key, id){
+    const list = map[key] = map[key]||[]; const i = list.indexOf(id); if(i>=0) list.splice(i,1); else list.push(id); if(!list.length) delete map[key];
+    asSaveCfg(); AS.brow = {};
+  }
+  let asBookCache = null;
+  function asBooks(){
+    if(asBookCache) return asBookCache;
+    try{
+      const src = document.getElementById('studySrc').textContent.replace(/<\\\/script/g,'</script');
+      const m = src.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/);
+      asBookCache = JSON.parse(m[1]).books.map(b=>({id:b.id, name:b.name, short:b.short||'', units:b.units.map(u=>({n:u.n, t:u.t||'', cnt:(u.words||[]).length}))}));
+    }catch(e){ console.error('book parse', e); asBookCache = []; }
+    return asBookCache;
+  }
+  function asBook(id){ return asBooks().find(b=>b.id===id); }
+  function asTitle(a){
+    if(a.title) return a.title;
+    const b = asBook(a.payload && a.payload.book); const n = a.payload && a.payload.unit;
+    return b ? b.name+' · UNIT '+String(n).padStart(2,'0') : '단어 학습';
+  }
+  function asEsc(s){ return String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  function asFmt(iso){
+    if(!iso) return '';
+    const d = new Date(iso); const p = n=>String(n).padStart(2,'0');
+    return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }
+  function asPeriod(a){
+    if(!a.opens_at && !a.closes_at) return '기간 제한 없음';
+    return (a.opens_at?asFmt(a.opens_at):'바로')+' ~ '+(a.closes_at?asFmt(a.closes_at):'제한 없음');
+  }
+  function asState(a, now){
+    now = now || Date.now();
+    if(a.opens_at && new Date(a.opens_at).getTime() > now) return 'soon';
+    if(a.closes_at && new Date(a.closes_at).getTime() < now) return 'closed';
+    return 'open';
+  }
+  function asLinkUrl(slug){ return location.href.split('#')[0].split('?')[0] + '?s=' + encodeURIComponent(slug) + (AS.local?'&l=1':''); }
+  function asTargetLabel(a){
+    if(a.student_id){ const s = students.find(x=>x.id===a.student_id); return s ? s.name : '(삭제된 학생)'; }
+    return (a.class_name||'') + ' 반 전체';
+  }
+  async function asLoad(){
+    if(AS.busy) return; AS.busy = true;
+    try{
+      const [a, l, g, ru] = await Promise.all([
+        asSb().from('assignments').select('*').order('created_at',{ascending:false}),
+        asSb().from('student_links').select('*'),
+        asSb().from('study_logs').select('*').order('created_at',{ascending:false}).limit(400),
+        asSb().from('assign_rules').select('*').order('created_at',{ascending:false})
+      ]);
+      const err = a.error||l.error||g.error||ru.error;
+      if(err){ AS.err = err.message||String(err); }
+      else { AS.err=''; AS.asg=a.data||[]; AS.links={}; (l.data||[]).forEach(r=>AS.links[r.student_id]=r.slug); AS.logs=g.data||[]; AS.rules=ru.data||[]; AS.loaded=true; }
+    }catch(e){ AS.err = e.message||String(e); }
+    AS.busy = false; asRender();
+  }
+  function asMakeSlug(st, withNum){
+    const clean = v=>String(v||'').replace(/[\s\/?#&%]+/g,'');
+    let b = clean(st.name); const en = clean(st.enName); if(en) b += '-'+en;
+    return withNum ? b+'-'+String(Math.floor(10000+Math.random()*90000)) : b;
+  }
+  async function asEnsureLink(sid, force){
+    const s = students.find(x=>x.id===sid); if(!s) return null;
+    if(AS.links[sid] && !force) return AS.links[sid];
+    for(let i=0;i<5;i++){
+      const slug = asMakeSlug(s, i>0 || (force && AS.links[sid]===asMakeSlug(s,false)));
+      const {error} = await asSb().from('student_links').upsert({student_id:sid, slug:slug});
+      if(!error){ AS.links[sid]=slug; return slug; }
+      if(!/duplicate|unique/i.test(error.message||'')){ toast('링크 저장 실패: '+error.message); return null; }
+    }
+    return null;
+  }
+  async function asCopy(text){
+    try{ await navigator.clipboard.writeText(text); toast('링크를 복사했어요'); }
+    catch(e){ prompt('아래 링크를 복사하세요', text); }
+  }
+  function asSideHTML(){
+    const g = asGroupsOf(); const names = asClassNames(g);
+    const item = (val,label,cnt,col)=>'<button type="button" class="as-sideit'+(AS.cls===val?' on':'')+'" data-side-cls="'+asEsc(val)+'"><i style="background:'+(col||'#C5CEDD')+'"></i><span>'+asEsc(label)+'</span><small>'+cnt+'</small></button>';
+    return item('', '전체 반', names.reduce((n,x)=>n+g[x].length,0)) + names.map(n=>item(n,n,g[n].length,ttColorFor(n).fg)).join('');
+  }
+  function asRender(){
+    const el = document.getElementById('as_body'); if(!el) return;
+    try{ renderScopeToggles(); }catch(e){}
+    document.querySelectorAll('#as_tabs button').forEach(b=>b.classList.toggle('on', b.dataset.t===AS.tab));
+    const lb = document.getElementById('as_local'); if(lb) lb.checked = AS.local;
+    if(AS.err){ el.innerHTML = '<div class="card as-err"><b>서버에서 불러오지 못했어요</b><p>'+asEsc(AS.err)+'</p><p>Supabase SQL Editor에서 <b>portal.sql</b>을 먼저 실행했는지 확인해 주세요. 서버 없이 먼저 써 보려면 위의 <b>로컬 테스트 모드</b>를 켜세요.</p></div>'; return; }
+    if(!AS.loaded){ el.innerHTML = '<div class="card">불러오는 중…</div>'; return; }
+    let body;
+    if(AS.tab==='auto') body = asAutoHTML();
+    else if(AS.tab==='asg') body = asAsgHTML();
+    else if(AS.tab==='link') body = asLinkHTML();
+    else body = asLogHTML();
+    const mb = el.querySelector('.as-mbox'); const mtop = mb ? mb.scrollTop : 0;
+    el.innerHTML = '<div class="as-split"><div class="as-side">'+asSideHTML()+'</div><div class="as-main">'+body+'</div></div>' + (AS.cfgOpen ? asCfgModal() : '');
+    if(mtop){ const m2 = el.querySelector('.as-mbox'); if(m2) m2.scrollTop = mtop; }
+  }
+
+  /*STATUS*/
+  AS.cls = AS.cls || ''; AS.cls = AS.cls || ''; AS.vstu = AS.vstu || '';
+  function asMine(st){ return AS.asg.filter(a=>a.student_id===st.id || (!a.student_id && a.class_name===st.group)).sort((a,b)=>String(a.closes_at||a.opens_at||'9').localeCompare(String(b.closes_at||b.opens_at||'9'))); }
+  function asDoneSet(st){ return new Set(AS.logs.filter(g=>g.student_id===st.id && (g.kind==='quiz'||g.kind==='test')).map(g=>g.assignment_id)); }
+  function asShort(a){ const b = a.payload && asBook(a.payload.book); return (b?(b.short||b.name):'')+' '+(a.payload&&a.payload.unit!=null?'UNIT '+String(a.payload.unit).padStart(2,'0'):asTitle(a)); }
+  function asStatusHTML(){
+    const groups = {}; students.forEach(s=>{ (groups[s.group||'반 미배정'] = groups[s.group||'반 미배정']||[]).push(s); });
+    const names = asClassNames(groups);
+    const addBtn = (extra)=>'<button class="btn ghost" id="as_addopen" '+(extra||'')+' style="float:right">+ 직접 추가</button>';
+    const stu = AS.vstu && students.find(x=>x.id===AS.vstu);
+    if(stu){
+      const mine = asMine(stu), ds = asDoneSet(stu);
+      const rows = mine.map(a=>{ const st = asState(a); const stLab = !a.active?'꺼짐':st==='open'?'진행 중':st==='soon'?'시작 전':'마감'; const cls = !a.active?'off':st;
+        const dn = ds.has(a.id) ? '<b style="color:#16a34a">✓ 완료</b>' : (st==='soon'?'—':'<span style="color:var(--muted)">미완료</span>');
+        return '<tr><td><b>'+asEsc(asShort(a))+'</b>'+((a.payload&&a.payload.auto)?' <span class="as-st open" style="font-size:10px">자동</span>':'')+(a.student_id?'':'<small>반 전체 과제</small>')+'</td><td>'+asEsc(asPeriod(a))+'</td><td><span class="as-st '+cls+'">'+stLab+'</span></td><td>'+dn+'</td><td class="as-act"><button class="btn ghost" data-as-edit="'+asEsc(a.id)+'">기간</button><button class="btn ghost" data-as-toggle="'+asEsc(a.id)+'">'+(a.active?'끄기':'켜기')+'</button><button class="btn danger" data-as-del="'+asEsc(a.id)+'">삭제</button></td></tr>'; }).join('');
+      const rl = AS.rules.filter(x=>x.student_id===stu.id && x.active).map(r=>{ const bk = asBook(r.book); return asEsc((bk?bk.name:r.book)+' · UNIT '+r.start_unit+'~'+r.end_unit+' · 매주 '+(r.weekdays||[]).map(d=>AS_WD[d]).join('·')+' '+r.time); }).join(' / ');
+      return '<div class="card as-list"><h3><button class="btn ghost" data-sv-back="1">← '+asEsc(stu.group||'')+' 반</button> '+asEsc(stu.name)+' <small>학습 계획 '+mine.length+'개</small>'+addBtn('data-sv-add="'+asEsc(stu.id)+'"')+'</h3>'
+        +(rl?'<p class="as-hint" style="margin:0 0 10px">자동 할당 규칙: '+rl+'</p>':'')
+        +(rows?'<div class="as-scroll"><table class="as-tb as-big"><thead><tr><th>과제</th><th>학습 기간</th><th>상태</th><th>학습</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="as-empty">이 학생에게 할당된 과제가 없어요.</p>')+'</div>';
+    }
+    const rowFn = st=>{
+      const mine = asMine(st).filter(a=>a.active), ds = asDoneSet(st);
+      const cur = mine.filter(a=>asState(a)==='open'); const nxt = mine.filter(a=>asState(a)==='soon')[0];
+      const past = mine.filter(a=>asState(a)!=='soon'); const dn = past.filter(a=>ds.has(a.id)).length;
+      const c0 = cur[0];
+      return '<tr data-sv-stu="'+asEsc(st.id)+'" style="cursor:pointer"><td><b>'+asEsc(st.name)+'</b></td>'
+        +'<td>'+(c0?'<b>'+asEsc(asShort(c0))+'</b>'+(cur.length>1?' 외 '+(cur.length-1):'')+'<small>~ '+(c0.closes_at?asEsc(asFmt(c0.closes_at)):'제한 없음')+(ds.has(c0.id)?' · <span style="color:#16a34a">완료</span>':'')+'</small>':'<span style="color:var(--muted)">진행 중인 과제 없음</span>')+'</td>'
+        +'<td>'+(nxt?asEsc(asShort(nxt)):'—')+'</td><td>'+(past.length?dn+' / '+past.length:'—')+'</td><td class="as-act"><span style="color:var(--muted)">계획 보기 ›</span></td></tr>';
+    };
+    return '<div class="card as-list"><h3>과제 현황 '+addBtn()+'</h3>'
+      +asSections(names, groups, '<thead><tr><th>학생</th><th>지금 과제</th><th>다음 과제</th><th>지난 과제 완료</th><th></th></tr></thead>', rowFn)+'</div>';
+  }
+  function asSubHead(n,cnt){ const col = ttColorFor(n); return '<div class="as-subh"><i style="background:'+col.fg+'"></i><b style="color:'+col.fg+'">'+asEsc(n)+'</b><em>'+cnt+'명</em></div>'; }
+  function asSections(names, groups, thead, rowFn){
+    const all = AS.cls==='' ; const tg = all ? names : names.filter(n=>n===AS.cls);
+    return tg.map(n=>(all?asSubHead(n,groups[n].length):'') + (groups[n].length ? '<div class="as-scroll"><table class="as-tb as-big">'+thead+'<tbody>'+groups[n].map(rowFn).join('')+'</tbody></table></div>' : (all?'':'<p class="as-empty">이 반에 학생이 없어요.</p>'))).join('');
+  }
+  function asClassNames(groups){ let vis = []; try{ vis = visibleGroupNames(); }catch(e){} const out = vis.filter(n=>groups[n]); if(!scopeActive()) Object.keys(groups).sort((a,b)=>{ const ia=classOrder.indexOf(a), ib=classOrder.indexOf(b); return (ia<0?999:ia)-(ib<0?999:ib) || a.localeCompare(b,'ko'); }).forEach(n=>{ if(!out.includes(n)) out.push(n); }); return out; }
+  function asGroupsOf(){ const g = {}; students.forEach(x=>{ (g[x.group||'반 미배정'] = g[x.group||'반 미배정']||[]).push(x); }); return g; }
+  function asClassTabs(names, cur, attr, allLabel){
+    let h = '<div class="cm-class-tabs">';
+    if(allLabel) h += '<button type="button" class="cm-class-tab cm-class-tab-neutral'+(cur===''?' active':'')+'" '+attr+'="">'+allLabel+'</button>';
+    names.forEach(n=>{ const col = ttColorFor(n); h += '<button type="button" class="cm-class-tab'+(n===cur?' active':'')+'" '+attr+'="'+asEsc(n)+'" style="--cc:'+col.fg+';background:'+col.bg+';color:'+col.fg+';">'+asEsc(n)+'</button>'; });
+    return h+'</div>';
+  }
+  function asAsgHTML(){
+    const books = asEffBooks([AS.target]);
+    if(!AS.book || !books.some(x=>x.id===AS.book)) AS.book = (books[0]||{}).id || '';
+    const b = asBook(AS.book);
+        const chips = b ? b.units.map(u=>'<button type="button" class="as-chip'+(AS.units.includes(u.n)?' on':'')+'" data-as-unit="'+u.n+'">'+String(u.n).padStart(2,'0')+'<small>'+u.cnt+'</small></button>').join('') : '';
+    const rows = AS.asg.map(a=>{
+      const st = asState(a); const stLab = !a.active?'꺼짐':st==='open'?'진행 중':st==='soon'?'시작 전':'마감';
+      const cls = !a.active?'off':st;
+      const target = a.student_id ? [a.student_id] : students.filter(s=>s.group===a.class_name).map(s=>s.id);
+      const doneSet = new Set(AS.logs.filter(g=>g.assignment_id===a.id && (g.kind==='quiz'||g.kind==='test')).map(g=>g.student_id));
+      const done = target.filter(id=>doneSet.has(id)).length;
+      return '<tr><td><b>'+asEsc(asTitle(a))+'</b>'+((a.payload&&a.payload.auto)?' <span class="as-st open" style="font-size:10px">자동</span>':'')+'<small>'+asEsc(asTargetLabel(a))+'</small></td><td>'+asEsc(asPeriod(a))+'</td><td><span class="as-st '+cls+'">'+stLab+'</span></td><td>'+done+' / '+target.length+'</td><td class="as-act"><button class="btn ghost" data-as-edit="'+asEsc(a.id)+'">기간</button><button class="btn ghost" data-as-toggle="'+asEsc(a.id)+'">'+(a.active?'끄기':'켜기')+'</button><button class="btn danger" data-as-del="'+asEsc(a.id)+'">삭제</button></td></tr>';
+    }).join('');
+    const formHTML = '<div class="card as-form"><h3>직접 과제 추가 <button class="btn ghost" id="as_addclose" style="float:right">닫기</button></h3>'
+      +'<div class="as-grid"><div class="as-tg"><span>대상</span><div class="as-combo"><input id="as_tin" type="text" placeholder="반 또는 학생 이름 검색" autocomplete="off" value="'+asEsc(asTargetText())+'"><div class="as-dd" id="as_dd"></div></div></div>'
+      +'<label>교재 <span class="as-allb"><input type="checkbox" id="as_allb"'+(AS.allBooks?' checked':'')+'> 전체 보기</span><select id="as_book">'+books.map(x=>'<option value="'+asEsc(x.id)+'"'+(x.id===AS.book?' selected':'')+'>'+asEsc(x.name)+'</option>').join('')+'</select></label></div>'
+      +'<div class="as-lab">UNIT <small>(여러 개 선택하면 UNIT마다 과제가 하나씩 만들어져요)</small></div><div class="as-chips" id="as_chips">'+chips+'</div>'
+      +'<div class="as-lab">학습 기간</div><div class="as-per"><label class="as-r"><input type="radio" name="as_per" value="none" checked> 제한 없음</label><label class="as-r"><input type="radio" name="as_per" value="set"> 기간 설정</label>'
+      +'<span class="as-dt" id="as_dt" style="display:none"><input type="datetime-local" id="as_open"> ~ <input type="datetime-local" id="as_close"></span></div>'
+      +'<div class="as-hint">기간 설정 시 시작을 비우면 바로 시작, 마감을 비우면 마감 없이 진행돼요. 마감이 지나면 학생 링크에서 학습이 막혀요.</div>'
+      +'<div style="margin-top:14px"><button class="btn gold" id="as_make">과제 만들기</button></div></div>';
+    return (AS.addOpen ? formHTML : '') + asStatusHTML();
+  }
+  function asTargetText(){
+    const t = AS.target||''; if(t.startsWith('c:')) return t.slice(2)+' 반 전체';
+    if(t.startsWith('s:')){ const s = students.find(x=>x.id===t.slice(2)); return s ? s.name+(s.group?' · '+s.group:'') : ''; }
+    return '';
+  }
+  function asDropdown(q, attr){
+    attr = attr || 'data-as-pick';
+    q = (q||'').trim().toLowerCase();
+    const hit = x=>!q || String(x).toLowerCase().includes(q);
+    const cl = classes.filter(c=>hit(c)).map(c=>'<button type="button" class="as-opt" '+attr+'="c:'+asEsc(c)+'"><b>'+asEsc(c)+' 반 전체</b><small>'+students.filter(s=>s.group===c).length+'명</small></button>');
+    const st = students.slice().sort((x,y)=>(x.name||'').localeCompare(y.name||'','ko')).filter(s=>hit(s.name)||hit(s.enName||'')||hit(s.group||'')).slice(0,60).map(s=>'<button type="button" class="as-opt" '+attr+'="s:'+asEsc(s.id)+'"><b>'+asEsc(s.name)+'</b><small>'+asEsc(s.group||'반 미배정')+'</small></button>');
+    return (cl.length?'<div class="as-dh">반</div>'+cl.join(''):'')+(st.length?'<div class="as-dh">학생</div>'+st.join(''):'')||'<div class="as-dh">검색 결과가 없어요</div>';
+  }
+  /* ----- 자동 할당 (시험 요일 규칙) ----- */
+  const AS_WD = ['일','월','화','수','목','금','토'];
+  function asTestDates(r, until){
+    const out = []; const wd = r.weekdays || []; const tm = (r.time||'17:00').split(':').map(Number);
+    const f = new Date(r.first_test);
+    let d = new Date(f.getFullYear(), f.getMonth(), f.getDate(), tm[0]||0, tm[1]||0);
+    for(let i=0; i<500 && d<=until; i++){
+      if(wd.includes(d.getDay()) && d>=f) out.push(new Date(d));
+      d = new Date(d.getFullYear(), d.getMonth(), d.getDate()+1, tm[0]||0, tm[1]||0);
+    }
+    return out;
+  }
+  function asFirstTest(wd, time){
+    const tm = time.split(':').map(Number); const now = new Date();
+    for(let i=0;i<9;i++){ const d = new Date(now.getFullYear(), now.getMonth(), now.getDate()+i, tm[0], tm[1]); if(wd.includes(d.getDay()) && d>now) return d; }
+    return null;
+  }
+  async function asAutoRun(){
+    try{
+      const ru = await asSb().from('assign_rules').select('*');
+      if(ru.error || !ru.data) return 0;
+      const horizon = new Date(Date.now() + 35*86400000); let made = 0;
+      for(const r of ru.data){
+        if(!r.active) continue;
+        const tests = asTestDates(r, horizon); let gen = r.gen_k==null ? -1 : r.gen_k; const rows = [];
+        for(let k=gen+1; k<tests.length; k++){
+          const unit = r.start_unit + k; if(unit > r.end_unit) break;
+          rows.push({id:uid()+k, kind:'word', title:'', class_name:r.student_id?null:r.class_name, student_id:r.student_id||null, payload:{book:r.book, unit:unit, rule:r.id, auto:true},
+            opens_at: (k===0 ? new Date(r.created_at||Date.now()) : tests[k-1]).toISOString(), closes_at: tests[k].toISOString(), active:true});
+          gen = k;
+        }
+        if(rows.length){
+          const ins = await asSb().from('assignments').insert(rows); if(ins.error) continue;
+          await asSb().from('assign_rules').update({gen_k:gen}).eq('id', r.id); made += rows.length;
+        }
+      }
+      return made;
+    }catch(e){ console.warn('auto assign', e); return 0; }
+  }
+  function arPills(){
+    return AS.artargets.map(t=>{ const lab = t.startsWith('c:') ? t.slice(2)+' 반 전체' : ((students.find(x=>x.id===t.slice(2))||{}).name||'?'); return '<span class="as-pill">'+asEsc(lab)+'<button type="button" data-ar-rm="'+asEsc(t)+'">×</button></span>'; }).join('');
+  }
+  function asArSync(){
+    // 대상이 바뀌면 교재 선택지를 해당 학생/반의 단어장으로 좁힌다
+    const books = asEffBooks(AS.artargets); const sel = document.getElementById('ar_book'); if(!sel) return;
+    const cur = AS.abook; if(!books.some(b=>b.id===cur)) { AS.abook = (books[0]||{}).id||''; AS.astart = AS.aend = null; }
+    AS.atime = (document.getElementById('ar_time')||{}).value || AS.atime;
+    const tin = document.getElementById('ar_tin'); const keepTargets = AS.artargets.slice();
+    asRender(); const ni = document.getElementById('ar_tin'); if(ni){ ni.focus(); }
+  }
+  function asAsSync(){
+    const books = asEffBooks([AS.target]); if(!books.some(b=>b.id===AS.book)){ AS.book = (books[0]||{}).id||''; AS.units = []; }
+    const sel = document.getElementById('as_book'); if(sel) sel.innerHTML = books.map(x=>'<option value="'+asEsc(x.id)+'"'+(x.id===AS.book?' selected':'')+'>'+asEsc(x.name)+'</option>').join('');
+    const b = asBook(AS.book); const ch = document.getElementById('as_chips');
+    if(ch) ch.innerHTML = b ? b.units.map(u=>'<button type="button" class="as-chip'+(AS.units.includes(u.n)?' on':'')+'" data-as-unit="'+u.n+'">'+String(u.n).padStart(2,'0')+'<small>'+u.cnt+'</small></button>').join('') : '';
+  }
+  function asRuleNext(r){
+    const tests = asTestDates(r, new Date(Date.now()+120*86400000)); const now = new Date();
+    const k = tests.findIndex(d=>d>now); if(k<0) return '';
+    const u = r.start_unit + k; if(u > r.end_unit) return '모든 단원 완료';
+    return 'UNIT '+String(u).padStart(2,'0')+' · '+asFmt(tests[k].toISOString())+' 시험';
+  }
+
+  /*BULK*/
+  AS.bcls = AS.bcls || ''; AS.bwd = AS.bwd || [2,5]; AS.btime = AS.btime || '17:00'; AS.brow = AS.brow || {};
+  function asBRow(st){
+    let r = AS.brow[st.id];
+    if(!r){
+      const bs = asEffBooks(['s:'+st.id]); let bk = bs[0]; let us = bk ? bk.units : [];
+      const rl = AS.rules.filter(x=>x.student_id===st.id).sort((a,b)=>(b.active?1:0)-(a.active?1:0) || String(b.first_test).localeCompare(String(a.first_test)))[0];
+      const has = !!(rl && rl.active);
+      let book = bk?bk.id:'', s0 = us.length?us[0].n:1, e0 = us.length?us[us.length-1].n:1;
+      /* 지난번에 쓴 교재·진도를 기본값으로: 규칙 > 최근 과제 */
+      if(rl && asBook(rl.book)){
+        book = rl.book; us = asBook(book).units; const tests = asTestDates(rl, new Date(Date.now()+120*86400000)); const k = tests.findIndex(d=>d>new Date());
+        const nx = k<0 ? rl.end_unit : Math.min(rl.start_unit+k, rl.end_unit);
+        s0 = us.some(u=>u.n===nx)?nx:us[0].n; e0 = us.length?us[us.length-1].n:rl.end_unit;
+      } else {
+        const la = AS.asg.filter(a=>a.student_id===st.id && a.payload && a.payload.book && asBook(a.payload.book)).sort((a,b)=>String(b.created_at||b.closes_at||'').localeCompare(String(a.created_at||a.closes_at||'')))[0];
+        if(la){ book = la.payload.book; us = asBook(book).units; const mx = Math.max.apply(null, AS.asg.filter(a=>a.student_id===st.id && a.payload && a.payload.book===book).map(a=>a.payload.unit||0)); s0 = us.some(u=>u.n===mx+1)?mx+1:(us.some(u=>u.n===mx)?mx:us[0].n); e0 = us[us.length-1].n; }
+      }
+      r = AS.brow[st.id] = {on:!has, book:book, s:s0, e:e0};
+    }
+    return r;
+  }
+  function asBulkHTML(){
+    const sel = AS.bcls; const list = students.filter(x=>(x.group||'')===sel);
+    const opt = (n,cur)=>'<option value="'+n+'"'+(n===cur?' selected':'')+'>UNIT '+String(n).padStart(2,'0')+'</option>';
+    const rows = list.map(st=>{
+      const r = asBRow(st); const bs = asEffBooks(['s:'+st.id]); if(r.book && !bs.some(b=>b.id===r.book)) bs.push(asBook(r.book)||{id:r.book,name:r.book});
+      const bk = asBook(r.book); const us = bk ? bk.units : [];
+      const has = AS.rules.find(x=>x.student_id===st.id && x.active);
+      return '<tr><td><input type="checkbox" data-bc="'+asEsc(st.id)+'|on"'+(r.on?' checked':'')+'></td><td><b>'+asEsc(st.name)+'</b>'+(has?'<small>이미 규칙 있음 (켜면 새 규칙으로 교체)</small>':'')+'</td>'
+        +'<td><select data-bc="'+asEsc(st.id)+'|book">'+bs.map(b=>'<option value="'+asEsc(b.id)+'"'+(b.id===r.book?' selected':'')+'>'+asEsc(b.name)+'</option>').join('')+'</select></td>'
+        +'<td><select data-bc="'+asEsc(st.id)+'|s">'+us.map(u=>opt(u.n,r.s)).join('')+'</select></td><td><select data-bc="'+asEsc(st.id)+'|e">'+us.map(u=>opt(u.n,r.e)).join('')+'</select></td></tr>';
+    }).join('');
+    const nOn = list.filter(st=>asBRow(st).on).length;
+    return '<div class="card as-form"><h3>반 일괄 설정</h3><p class="as-hint" style="margin:0 0 10px">반을 고르면 학생이 한 줄씩 나와요. <b>시험 요일·시간은 반 전체에 한 번</b>만 정하고, <b>단어장과 단원은 학생마다</b> 고르세요. 단어장은 [설정] 탭에서 지정한 걸로 미리 채워져요.</p>'
+      +'<div class="as-grid"><label>반 <small>규칙을 만들 반을 고르세요</small><select id="bc_cls" style="height:41px"><option value="">반 선택</option>'+classes.map(c=>'<option'+(c===sel?' selected':'')+'>'+asEsc(c)+'</option>').join('')+'</select></label>'
+      +'<label>수업(시험) 시작 시각 <small>이 시각이 학습 마감이에요</small><input type="time" id="bc_time" value="'+asEsc(AS.btime)+'" class="as-ti"></label></div>'
+      +'<div class="as-lab">시험 요일</div><div class="as-chips">'+[1,2,3,4,5,6,0].map(d=>'<button type="button" class="as-chip'+(AS.bwd.includes(d)?' on':'')+'" data-bc-wd="'+d+'" style="min-width:52px">'+AS_WD[d]+'</button>').join('')+'</div>'
+      +(sel?(list.length?'<div class="as-scroll" style="margin-top:12px"><table class="as-tb"><thead><tr><th></th><th>학생</th><th>단어장</th><th>다음 시험 단원</th><th>마지막 단원</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+        +'<div style="margin-top:14px"><button class="btn gold" id="bc_make">선택한 '+nOn+'명 규칙 저장하고 5주치 만들기</button></div>':'<p class="as-empty">이 반에 학생이 없어요.</p>'):'')
+      +'</div>';
+  }
+  async function asBulkCreate(){
+    const list = students.filter(x=>(x.group||'')===AS.bcls).filter(st=>asBRow(st).on);
+    if(!list.length){ toast('규칙을 만들 학생을 선택하세요'); return; }
+    if(!AS.bwd.length){ toast('시험 요일을 하나 이상 선택하세요'); return; }
+    const time = AS.btime || '17:00'; const first = asFirstTest(AS.bwd, time); if(!first){ toast('시험 일정을 계산할 수 없어요'); return; }
+    for(const st of list){ const r = AS.brow[st.id]; if(!r.book){ toast(st.name+': 단어장을 고르세요'); return; } if(r.e<r.s){ toast(st.name+': 마지막 단원이 시작 단원보다 앞이에요'); return; } }
+    const now = new Date();
+    for(const st of list){
+      const old = AS.rules.filter(x=>x.student_id===st.id);
+      for(const o of old){
+        for(const a of AS.asg.filter(a=>a.payload && a.payload.rule===o.id && a.closes_at && new Date(a.closes_at)>now)) await asSb().from('assignments').delete().eq('id', a.id);
+        await asSb().from('assign_rules').delete().eq('id', o.id);
+      }
+    }
+    const rules = list.map(st=>{ const r = AS.brow[st.id]; return {id:uid()+Math.random().toString(36).slice(2,4), class_name:null, student_id:st.id, book:r.book, start_unit:r.s, end_unit:r.e, weekdays:AS.bwd.slice().sort(), time:time, first_test:first.toISOString(), gen_k:-1, active:true}; });
+    const {error} = await asSb().from('assign_rules').insert(rules);
+    if(error){ toast('규칙 저장 실패: '+error.message); return; }
+    list.forEach(st=>{ delete AS.brow[st.id]; }); AS.bulkOpen = false;
+    const n = await asAutoRun(); toast(rules.length+'명 규칙을 저장하고 과제 '+n+'개를 만들었어요'); await asLoad();
+  }
+  function asAutoHTMLOld(){
+    const books = asEffBooks(AS.artargets); if(!AS.abook || !books.some(x=>x.id===AS.abook)) AS.abook = (books[0]||{}).id || '';
+    const b = asBook(AS.abook); const units = b ? b.units : [];
+    const uopt = (sel)=>units.map(u=>'<option value="'+u.n+'"'+(u.n===sel?' selected':'')+'>UNIT '+String(u.n).padStart(2,'0')+'</option>').join('');
+    const lastU = units.length ? units[units.length-1].n : 1;
+    const rows = AS.rules.map(r=>{ const bk = asBook(r.book);
+      return '<tr><td><b>'+asEsc(r.student_id ? ((students.find(x=>x.id===r.student_id)||{}).name||'(삭제된 학생)') : (r.class_name+' 반 전체'))+'</b><small>'+asEsc(bk?bk.name:r.book)+' · UNIT '+r.start_unit+'~'+r.end_unit+'</small></td><td>매주 '+(r.weekdays||[]).map(d=>AS_WD[d]).join('·')+' '+asEsc(r.time)+'</td><td>'+(r.active?asEsc(asRuleNext(r)):'<span class="as-st off">멈춤</span>')+'</td><td class="as-act"><button class="btn ghost" data-as-radj="'+asEsc(r.id)+'">단원 조정</button><button class="btn ghost" data-as-rtoggle="'+asEsc(r.id)+'">'+(r.active?'멈춤':'다시 켜기')+'</button><button class="btn danger" data-as-rdel="'+asEsc(r.id)+'">규칙 삭제</button></td></tr>'; }).join('');
+    return asBulkHTML()+'<div class="card as-form"><h3>시험 일정에 맞춰 자동 할당 <small>(개별 추가)</small></h3><p class="as-hint" style="margin:0 0 10px"><b>학생 개인별</b>(또는 반 전체)로, 시험 요일마다 <b>다음 시험에 볼 단원</b>을 과제로 자동으로 내줘요. 학생마다 진도가 다르면 규칙의 [단원 조정]으로 맞출 수 있어요. 예) 화·금 시험이면, 화요일 수업부터 금요일 수업 시작 전까지 금요일 시험 단원을 학습해요. 앱을 열 때마다 앞으로 5주치가 자동으로 채워져서 다음 달도 같은 규칙으로 이어져요.</p>'
+      +'<div class="as-grid"><div class="as-tg"><span>대상 <small style="font-weight:500;color:var(--muted)">(학생을 여러 명 추가하면 학생마다 규칙이 하나씩 만들어져요)</small></span><div class="as-combo"><input id="ar_tin" type="text" placeholder="학생 이름 또는 반 검색해서 추가" autocomplete="off"><div class="as-dd" id="ar_dd"></div></div><div class="as-pills" id="ar_pills">'+arPills()+'</div></div>'
+      +'<label>교재 <span class="as-allb"><input type="checkbox" id="as_allb"'+(AS.allBooks?' checked':'')+'> 전체 보기</span><select id="ar_book">'+books.map(x=>'<option value="'+asEsc(x.id)+'"'+(x.id===AS.abook?' selected':'')+'>'+asEsc(x.name)+'</option>').join('')+'</select></label></div>'
+      +'<div class="as-lab">시험 요일</div><div class="as-chips">'+[1,2,3,4,5,6,0].map(d=>'<button type="button" class="as-chip'+(AS.awd.includes(d)?' on':'')+'" data-as-wd="'+d+'" style="min-width:52px">'+AS_WD[d]+'</button>').join('')+'</div>'
+      +'<div class="as-grid" style="margin-top:12px"><label>수업(시험) 시작 시각 <small>이 시각이 학습 마감이에요</small><input type="time" id="ar_time" value="'+(AS.atime||'17:00')+'" class="as-ti"></label>'
+      +'<label>다음 시험에 볼 단원<select id="ar_start">'+uopt(AS.astart||(units[0]&&units[0].n))+'</select></label></div>'
+      +'<div class="as-grid" style="margin-top:12px"><label>마지막 단원<select id="ar_end">'+units.map(u=>'<option value="'+u.n+'"'+(u.n===(AS.aend||lastU)?' selected':'')+'>UNIT '+String(u.n).padStart(2,'0')+'</option>').join('')+'</select></label><div></div></div>'
+      +'<div style="margin-top:14px"><button class="btn gold" id="ar_make">규칙 저장하고 5주치 만들기</button></div></div>'
+      +'<div class="card as-list"><h3>자동 할당 규칙 <small>'+AS.rules.length+'</small></h3>'+(rows?'<div class="as-scroll"><table class="as-tb"><thead><tr><th>반 · 교재</th><th>시험 일정</th><th>다음 시험</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="as-empty">아직 규칙이 없어요.</p>')+'</div>';
+  }
+
+  /*AUTOV*/
+  AS.cls = AS.cls || ''; AS.av = AS.av || ''; AS.aed = null; AS.bulkOpen = false;
+  function asRuleOf(st){ return AS.rules.filter(x=>x.student_id===st.id).sort((a,b)=>(b.active?1:0)-(a.active?1:0))[0]; }
+  function asRuleSig(st){ const r = asRuleOf(st); return r ? [r.id,r.book,r.start_unit,r.end_unit,r.gen_k,r.active].join('|') : 'none'; }
+  function asEdInit(st){
+    delete AS.brow[st.id]; const d = asBRow(st); const r = asRuleOf(st);
+    AS.aed = {sid:st.id, sig:asRuleSig(st), book:d.book, s:d.s, e:d.e, wd:(r&&r.weekdays?r.weekdays.slice():AS.bwd.slice()), time:(r&&r.time)||AS.btime||'17:00'};
+  }
+  function asEditHTML(st){
+    if(!AS.aed || AS.aed.sid!==st.id || AS.aed.sig!==asRuleSig(st)) asEdInit(st);
+    const d = AS.aed, r = asRuleOf(st);
+    const bs = asEffBooks(['s:'+st.id]); if(d.book && !bs.some(b=>b.id===d.book)){ const x = asBook(d.book); if(x) bs.push(x); }
+    const bk = asBook(d.book); const us = bk ? bk.units : [];
+    const opt = (n,cur)=>'<option value="'+n+'"'+(n===cur?' selected':'')+'>UNIT '+String(n).padStart(2,'0')+'</option>';
+    return '<div class="card as-form"><h3><button class="btn ghost" data-av-back="1">← '+asEsc(st.group||'')+' 반</button> '+asEsc(st.name)+' <small>'+(r?(r.active?'자동 할당 중':'멈춤'):'규칙 없음')+'</small></h3>'
+      +(r?'<p class="as-hint" style="margin:0 0 10px">다음 시험: '+asEsc(asRuleNext(r)||'—')+'</p>':'<p class="as-hint" style="margin:0 0 10px">아직 자동 할당 규칙이 없어요. 아래를 채우고 저장하면 시험 일정에 맞춰 과제가 자동으로 만들어져요.</p>')
+      +'<div class="as-grid"><label>단어장 <span class="as-allb"><input type="checkbox" id="as_allb"'+(AS.allBooks?' checked':'')+'> 전체 보기</span><select data-ae="book">'+bs.map(b=>'<option value="'+asEsc(b.id)+'"'+(b.id===d.book?' selected':'')+'>'+asEsc(b.name)+'</option>').join('')+'</select></label>'
+      +'<label>수업(시험) 시작 시각 <small>이 시각이 학습 마감이에요</small><input type="time" data-ae="time" value="'+asEsc(d.time)+'" class="as-ti"></label></div>'
+      +'<div class="as-lab">시험 요일</div><div class="as-chips">'+[1,2,3,4,5,6,0].map(w=>'<button type="button" class="as-chip'+(d.wd.includes(w)?' on':'')+'" data-ae-wd="'+w+'" style="min-width:52px">'+AS_WD[w]+'</button>').join('')+'</div>'
+      +'<div class="as-grid" style="margin-top:12px"><label>다음 시험에 볼 단원<select data-ae="s">'+us.map(u=>opt(u.n,d.s)).join('')+'</select></label><label>마지막 단원<select data-ae="e">'+us.map(u=>opt(u.n,d.e)).join('')+'</select></label></div>'
+      +'<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" id="ae_save">'+(r?'변경 저장하고 다시 만들기':'규칙 저장하고 5주치 만들기')+'</button>'
+      +(r?'<button class="btn ghost" data-as-radj="'+asEsc(r.id)+'">단원 조정</button><button class="btn ghost" data-as-rtoggle="'+asEsc(r.id)+'">'+(r.active?'멈춤':'다시 켜기')+'</button><button class="btn danger" data-as-rdel="'+asEsc(r.id)+'">규칙 삭제</button>':'')+'</div></div>';
+  }
+  async function asEditSave(){
+    const d = AS.aed; const st = d && students.find(x=>x.id===d.sid); if(!st) return;
+    if(!d.book){ toast('단어장을 고르세요'); return; } if(!d.wd.length){ toast('시험 요일을 하나 이상 선택하세요'); return; } if(d.e<d.s){ toast('마지막 단원이 시작 단원보다 앞이에요'); return; }
+    const first = asFirstTest(d.wd, d.time||'17:00'); if(!first){ toast('시험 일정을 계산할 수 없어요'); return; }
+    const now = new Date();
+    for(const o of AS.rules.filter(x=>x.student_id===st.id)){
+      for(const a of AS.asg.filter(a=>a.payload && a.payload.rule===o.id && a.closes_at && new Date(a.closes_at)>now)) await asSb().from('assignments').delete().eq('id', a.id);
+      await asSb().from('assign_rules').delete().eq('id', o.id);
+    }
+    const rule = {id:uid()+Math.random().toString(36).slice(2,4), class_name:null, student_id:st.id, book:d.book, start_unit:d.s, end_unit:d.e, weekdays:d.wd.slice().sort(), time:d.time||'17:00', first_test:first.toISOString(), gen_k:-1, active:true};
+    const {error} = await asSb().from('assign_rules').insert([rule]); if(error){ toast('규칙 저장 실패: '+error.message); return; }
+    AS.aed = null; delete AS.brow[st.id]; const n = await asAutoRun(); toast(st.name+': 규칙 저장, 과제 '+n+'개 생성'); AS.av = ''; await asLoad();
+  }
+  function asAutoHTML(){
+    const groups = {}; students.forEach(s=>{ (groups[s.group||'반 미배정'] = groups[s.group||'반 미배정']||[]).push(s); });
+    const names = asClassNames(groups);
+    const stu = AS.av && students.find(x=>x.id===AS.av);
+    if(stu) return asEditHTML(stu);
+    const rowFn = st=>{ const r = asRuleOf(st); const bk = r && asBook(r.book);
+      return '<tr data-av-stu="'+asEsc(st.id)+'" style="cursor:pointer"><td><b>'+asEsc(st.name)+'</b></td>'
+        +(r?'<td>'+asEsc(bk?(bk.short||bk.name):r.book)+'<small>UNIT '+r.start_unit+'~'+r.end_unit+'</small></td><td>'+(r.weekdays||[]).map(d=>AS_WD[d]).join('·')+' '+asEsc(r.time)+'</td><td>'+(r.active?asEsc(asRuleNext(r)):'<span class="as-st off">멈춤</span>')+'</td>'
+          :'<td colspan="3"><span style="color:var(--muted)">규칙 없음 — 눌러서 만들기</span></td>')
+        +'<td class="as-act"><span style="color:var(--muted)">'+(r?'편집':'만들기')+' ›</span></td></tr>'; };
+    const bulk = AS.bulkOpen ? (AS.bcls = AS.cls || names[0] || '', '<div class="as-modal" id="av_modal"><div class="as-mbox"><button class="btn ghost as-mx" id="av_bulk">닫기 ✕</button>'+asBulkHTML()+'</div></div>') : '';
+    return '<div class="card as-list"><h3>자동 할당 <button class="btn ghost" id="av_bulk" style="float:right">'+'반 전체 한 번에 만들기'+'</button></h3>'
+      +'<p class="as-hint" style="margin:0 0 10px">학생마다 단어장·단원을 정해 두면 시험 요일마다 다음 시험에 볼 단원이 과제로 자동 생겨요. 학생을 누르면 편집해요.</p>'
+      +asSections(names, groups, '<thead><tr><th>학생</th><th>단어장</th><th>시험 일정</th><th>다음 시험</th><th></th></tr></thead>', rowFn)+'</div>'+bulk;
+  }
+  async function asRuleCreate(){
+    if(!AS.artargets.length){ toast('대상(학생 또는 반)을 추가하세요'); return; }
+    if(!AS.awd.length){ toast('시험 요일을 하나 이상 선택하세요'); return; }
+    const time = document.getElementById('ar_time').value || '17:00';
+    const su = +document.getElementById('ar_start').value, eu = +document.getElementById('ar_end').value;
+    if(eu < su){ toast('마지막 단원이 시작 단원보다 앞이에요'); return; }
+    const first = asFirstTest(AS.awd, time); if(!first){ toast('시험 일정을 계산할 수 없어요'); return; }
+    const rules = AS.artargets.map(t=>({id:uid()+Math.random().toString(36).slice(2,4), class_name:t.startsWith('c:')?t.slice(2):null, student_id:t.startsWith('s:')?t.slice(2):null, book:AS.abook, start_unit:su, end_unit:eu, weekdays:AS.awd.slice().sort(), time:time, first_test:first.toISOString(), gen_k:-1, active:true}));
+    const {error} = await asSb().from('assign_rules').insert(rules);
+    if(error){ toast('규칙 저장 실패: '+error.message); return; }
+    AS.artargets = [];
+    const n = await asAutoRun(); toast('규칙 '+rules.length+'개를 저장하고 과제 '+n+'개를 만들었어요'); await asLoad();
+  }
+  async function asRuleAdjust(id){
+    const r = AS.rules.find(x=>x.id===id); if(!r) return;
+    const tests = asTestDates(r, new Date(Date.now()+120*86400000)); const now = new Date();
+    const k = tests.findIndex(d=>d>now); if(k<0){ toast('다음 시험이 없어요'); return; }
+    const cur = r.start_unit + k;
+    const v = prompt('다음 시험('+asFmt(tests[k].toISOString())+')에 볼 단원 번호를 입력하세요', cur); if(v===null) return;
+    const n = parseInt(v,10); if(!n || n<1){ toast('단원 번호가 올바르지 않아요'); return; }
+    // 아직 마감 전인 이 규칙의 자동 과제를 지우고, 새 단원 기준으로 다시 만든다
+    const mine = AS.asg.filter(a=>a.payload && a.payload.rule===r.id && a.closes_at && new Date(a.closes_at)>now);
+    for(const a of mine){ await asSb().from('assignments').delete().eq('id', a.id); }
+    const end = Math.max(r.end_unit, n);
+    const upd = await asSb().from('assign_rules').update({start_unit:n-k, end_unit:end, gen_k:k-1}).eq('id', r.id);
+    if(upd.error){ toast('실패: '+upd.error.message); return; }
+    const made = await asAutoRun(); toast('UNIT '+n+'부터 다시 맞췄어요 (과제 '+made+'개 생성)'); await asLoad();
+  }
+  function asLinkHTML(){
+    const groups = {};
+    students.forEach(s=>{ (groups[s.group||'반 미배정'] = groups[s.group||'반 미배정']||[]).push(s); });
+    const names = asClassNames(groups);
+    const miss = students.filter(s=>!AS.links[s.id]).length;
+    const modal = AS.lkOpen ? '<div class="as-modal" id="lk_modal"><div class="as-mbox" style="max-width:560px"><button class="btn ghost as-mx" id="lk_close">닫기 ✕</button><div class="card as-form"><h3>학생 개별 링크 만들기</h3><p class="as-hint" style="margin:0 0 10px">학생마다 <b>한글이름-영어이름</b> 형태의 개별 링크가 생겨요. 영어 이름이 없으면 한글 이름만 써요. 링크를 받은 학생은 로그인 없이 자기에게 할당된 과제만 볼 수 있어요. 링크를 바꾸고 싶으면 [수동 설정]으로 원하는 이름을 직접 입력하세요.</p><button class="btn gold" id="as_allLinks"'+(miss?'':' disabled')+'>링크 없는 학생 '+miss+'명 한 번에 만들기</button></div></div></div>' : '';
+    return ''
+      + '<div class="card as-list"><h3>'+(AS.cls===''?'전체 반 <small>'+students.length+'명</small>':asEsc(AS.cls)+' <small>'+(groups[AS.cls]||[]).length+'명</small>')+'<button class="btn ghost" id="lk_open" style="float:right">링크 한 번에 만들기'+(miss?' ('+miss+'명 없음)':'')+'</button></h3>'
+      + (AS.cls===''?names:names.filter(n=>n===AS.cls)).map(n=>(AS.cls===''?asSubHead(n,groups[n].length):'')+'<div class="as-lk">'+groups[n].map(s=>{ const sl = AS.links[s.id];
+          return '<div class="as-lrow"><b class="as-ln">'+asEsc(s.name)+'</b><span class="as-slug">'+(sl?asEsc(sl):'<span class="as-empty">링크 없음</span>')+'</span><span class="as-lact">'
+          + (sl?'<button class="btn gold" data-as-copy="'+asEsc(s.id)+'">복사</button><a class="btn ghost" href="'+asEsc(asLinkUrl(sl))+'" target="_blank" rel="noopener">열기</a><button class="btn ghost" data-as-regen="'+asEsc(s.id)+'">수동 설정</button>':'<button class="btn gold" data-as-make="'+asEsc(s.id)+'">링크 만들기</button>')
+          +'</span></div>'; }).join('')+'</div>').join('')
+      + '</div>' + modal;
+  }
+  function asDur(sec){ sec = sec||0; return sec>=3600 ? Math.floor(sec/3600)+'시간 '+Math.floor(sec%3600/60)+'분' : sec>=60 ? Math.floor(sec/60)+'분 '+(sec%60)+'초' : (sec? sec+'초':'—'); }
+  AS.lstu = AS.lstu || '';
+  function asLogHTML(){
+    const reload = '<button class="btn ghost" id="as_reload" style="margin-left:auto">새로고침</button>';
+    const stu = AS.lstu && students.find(x=>x.id===AS.lstu);
+    if(stu){
+      const logs = AS.logs.filter(g=>g.student_id===stu.id);
+      const rows = logs.map(g=>{
+        const a = AS.asg.find(x=>x.id===g.assignment_id); const wrong = (g.detail&&g.detail.wrong)||[];
+        const kind = g.kind==='test'?'시험':g.kind==='quiz'?'퀴즈':'학습';
+        const sc = g.total ? g.score+' / '+g.total+' ('+Math.round(100*g.score/g.total)+'점)' : '—';
+        return '<tr><td>'+asEsc(asFmt(g.created_at))+'</td><td>'+asEsc(a?asShort(a):'—')+'</td><td>'+kind+'</td><td>'+sc+'</td><td>'+asDur(g.seconds)+'</td><td class="as-wr">'+asEsc(wrong.join(', '))+'</td></tr>';
+      }).join('');
+      return '<div class="card as-list"><h3><button class="btn ghost" data-lg-back="1">← '+asEsc(stu.group||'')+' 반</button> '+asEsc(stu.name)+' <small>학습 기록 '+logs.length+'건</small>'+reload+'</h3>'
+        +(rows?'<div class="as-scroll"><table class="as-tb as-big as-date"><thead><tr><th>일시</th><th>과제</th><th>종류</th><th>점수</th><th>시간</th><th>틀린 단어</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="as-empty">아직 학습 기록이 없어요.</p>')+'</div>';
+    }
+    const g = asGroupsOf(); const names = asClassNames(g);
+    const rowFn = st=>{
+      const lg = AS.logs.filter(x=>x.student_id===st.id).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+      const last = lg[0]; const la = last && AS.asg.find(x=>x.id===last.assignment_id);
+      const nS = lg.filter(x=>x.kind==='study').length, nQ = lg.filter(x=>x.kind==='quiz').length, nT = lg.filter(x=>x.kind==='test').length;
+      const scored = lg.filter(x=>(x.kind==='quiz'||x.kind==='test') && x.total);
+      const best = scored.length ? Math.max.apply(null, scored.map(x=>Math.round(100*x.score/x.total))) : null;
+      const secs = lg.reduce((n,x)=>n+(x.seconds||0),0);
+      return '<tr data-lg-stu="'+asEsc(st.id)+'" style="cursor:pointer"><td><b>'+asEsc(st.name)+'</b></td>'
+        +'<td>'+(last?asEsc(asFmt(last.created_at))+'<small>'+asEsc(la?asShort(la):'')+'</small>':'<span style="color:var(--muted)">기록 없음</span>')+'</td>'
+        +'<td>'+(lg.length?'학습 '+nS+' · 퀴즈 '+nQ+' · 시험 '+nT:'—')+'</td><td>'+(best==null?'—':best+'점')+'</td><td>'+asDur(secs)+'</td>'
+        +'<td class="as-act"><span style="color:var(--muted)">기록 보기 ›</span></td></tr>';
+    };
+    return '<div class="card as-list"><h3>학습 기록 '+reload+'</h3>'
+      +asSections(names, g, '<thead><tr><th>학생</th><th>최근 학습</th><th>횟수</th><th>최고 점수</th><th>총 학습 시간</th><th></th></tr></thead>', rowFn)+'</div>';
+  }
+  function asToLocal(v){ if(!v) return null; return new Date(v).toISOString(); }
+  function asIsoInput(iso){ if(!iso) return ''; const d=new Date(iso), p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes()); }
+  async function asCreate(){
+    const t = AS.target;
+    if(!t){ toast('대상(반 또는 학생)을 선택하세요'); return; }
+    if(!AS.units.length){ toast('UNIT을 하나 이상 선택하세요'); return; }
+    const per = (document.querySelector('input[name=as_per]:checked')||{}).value;
+    let op = null, cl = null;
+    if(per==='set'){ op = asToLocal(document.getElementById('as_open').value); cl = asToLocal(document.getElementById('as_close').value); if(op && cl && new Date(cl)<=new Date(op)){ toast('마감이 시작보다 빨라요'); return; } if(!op && !cl){ toast('기간을 입력하거나 "제한 없음"을 선택하세요'); return; } }
+    const rows = AS.units.slice().sort((a,b)=>a-b).map(n=>({id:uid(), kind:'word', title:'', class_name:t.startsWith('c:')?t.slice(2):null, student_id:t.startsWith('s:')?t.slice(2):null, payload:{book:AS.book, unit:n}, opens_at:op, closes_at:cl, active:true}));
+    const {error} = await asSb().from('assignments').insert(rows);
+    if(error){ toast('과제 저장 실패: '+error.message); return; }
+    toast(rows.length+'개 과제를 만들었어요'); AS.units = []; await asLoad();
+  }
+  document.addEventListener('click', async e=>{
+    const v = document.getElementById('view-assign'); if(!v || !v.contains(e.target)) return;
+    const trs = e.target.closest('tr[data-sv-stu]'); if(trs && !e.target.closest('button,a')){ AS.vstu = trs.dataset.svStu; asRender(); return; }
+    if(e.target.id==='cf_modal'){ AS.cfgOpen = false; asRender(); return; }
+    if(e.target.id==='lk_modal'){ AS.lkOpen = false; asRender(); return; }
+    if(e.target.id==='av_modal'){ AS.bulkOpen = false; asRender(); return; }
+    const trl = e.target.closest('tr[data-lg-stu]'); if(trl && !e.target.closest('button,a')){ AS.lstu = trl.dataset.lgStu; asRender(); return; }
+    const tra = e.target.closest('tr[data-av-stu]'); if(tra && !e.target.closest('button,a')){ AS.av = tra.dataset.avStu; AS.aed = null; asRender(); return; }
+    const t = e.target.closest('button,a'); if(!t) return;
+    if(t.dataset.sideCls!==undefined){ AS.cls = t.dataset.sideCls; AS.vstu = ''; AS.av = ''; AS.lstu = ''; AS.aed = null; asRender(); return; }
+    if(t.dataset.lgBack){ AS.lstu = ''; asRender(); return; }
+    if(t.dataset.avCls){ AS.cls = t.dataset.avCls; asRender(); return; }
+    if(t.dataset.avBack){ AS.av = ''; AS.aed = null; asRender(); return; }
+    if(t.id==='as_cfgbtn'){ AS.cfgOpen = true; asRender(); return; }
+    if(t.id==='cf_close'){ AS.cfgOpen = false; asRender(); return; }
+    if(t.dataset.cfmCls){ AS.mcls = t.dataset.cfmCls; asRender(); return; }
+    if(t.id==='lk_open'){ AS.lkOpen = true; asRender(); return; }
+    if(t.id==='lk_close'){ AS.lkOpen = false; asRender(); return; }
+    if(t.id==='av_bulk'){ AS.bulkOpen = !AS.bulkOpen; asRender(); return; }
+    if(t.id==='ae_save'){ asEditSave(); return; }
+    if(t.dataset.aeWd && AS.aed){ const w=+t.dataset.aeWd; AS.aed.wd = AS.aed.wd.includes(w)?AS.aed.wd.filter(x=>x!==w):AS.aed.wd.concat(w); t.classList.toggle('on'); return; }
+    if(t.dataset.cfCls){ AS.cls = t.dataset.cfCls; asRender(); return; }
+    if(t.dataset.lkCls){ AS.cls = t.dataset.lkCls; asRender(); return; }
+    if(t.dataset.lgCls!==undefined){ AS.cls = t.dataset.lgCls; asRender(); return; }
+    if(t.dataset.svCls){ AS.cls = t.dataset.svCls; asRender(); return; }
+    if(t.dataset.svBack){ AS.vstu = ''; AS.addOpen = false; asRender(); return; }
+    if(t.dataset.t && t.closest('#as_tabs')){ AS.tab = t.dataset.t; asRender(); return; }
+    if(t.dataset.asUnit){ const n = +t.dataset.asUnit; AS.units = AS.units.includes(n)?AS.units.filter(x=>x!==n):AS.units.concat(n); asRender(); return; }
+    if(t.dataset.asPick){ AS.target = t.dataset.asPick; const i = document.getElementById('as_tin'); i.value = asTargetText(); document.getElementById('as_dd').style.display='none'; asAsSync(); return; }
+    if(t.dataset.asWd){ const w = +t.dataset.asWd; const keep = {t:document.getElementById('ar_time').value, s:document.getElementById('ar_start').value, e:document.getElementById('ar_end').value}; AS.awd = AS.awd.includes(w)?AS.awd.filter(x=>x!==w):AS.awd.concat(w); asRender(); document.getElementById('ar_time').value=keep.t; document.getElementById('ar_start').value=keep.s; document.getElementById('ar_end').value=keep.e; return; }
+    if(t.dataset.arPick){ if(!AS.artargets.includes(t.dataset.arPick)) AS.artargets.push(t.dataset.arPick); document.getElementById('ar_pills').innerHTML = arPills(); asArSync(); const i = document.getElementById('ar_tin'); i.value=''; document.getElementById('ar_dd').innerHTML = asDropdown('', 'data-ar-pick'); i.focus(); return; }
+    if(t.dataset.arRm){ AS.artargets = AS.artargets.filter(x=>x!==t.dataset.arRm); document.getElementById('ar_pills').innerHTML = arPills(); asArSync(); return; }
+    if(t.dataset.asRadj){ asRuleAdjust(t.dataset.asRadj); return; }
+    if(t.dataset.bcWd){ const w=+t.dataset.bcWd; AS.bwd = AS.bwd.includes(w)?AS.bwd.filter(x=>x!==w):AS.bwd.concat(w); t.classList.toggle('on'); return; }
+    if(t.id==='bc_make'){ asBulkCreate(); return; }
+    if(t.id==='ar_make'){ asRuleCreate(); return; }
+    if(t.dataset.asRtoggle){ const r = AS.rules.find(x=>x.id===t.dataset.asRtoggle); if(!r) return; const {error} = await asSb().from('assign_rules').update({active:!r.active}).eq('id', r.id); if(error) toast('실패: '+error.message); else { await asAutoRun(); await asLoad(); } return; }
+    if(t.dataset.asRdel){ if(!confirm('이 규칙을 삭제할까요? 이미 만들어진 과제는 그대로 남아요.')) return; const {error} = await asSb().from('assign_rules').delete().eq('id', t.dataset.asRdel); if(error) toast('실패: '+error.message); else await asLoad(); return; }
+    if(t.dataset.cfgCb){ const [c,b] = t.dataset.cfgCb.split('||'); asToggleCfg(assignCfg.classBooks, c, b); asRender(); return; }
+    if(t.dataset.cfgSb){ const [sid,b] = t.dataset.cfgSb.split('||'); asToggleCfg(assignCfg.studentBooks, sid, b); t.classList.toggle('on'); return; }
+    if(t.id==='as_addopen'){ AS.addOpen = true; if(t.dataset.svAdd){ AS.target = 's:'+t.dataset.svAdd; AS.units = []; } asRender(); return; }
+    if(t.id==='as_addclose'){ AS.addOpen = false; asRender(); return; }
+    if(t.id==='as_make'){ asCreate(); return; }
+    if(t.id==='as_reload'){ asLoad(); return; }
+    if(t.id==='as_allLinks'){ t.disabled = true; for(const s of students){ if(!AS.links[s.id]) await asEnsureLink(s.id); } AS.lkOpen = false; asRender(); toast('링크를 만들었어요'); return; }
+    if(t.dataset.asMake){ await asEnsureLink(t.dataset.asMake); asRender(); return; }
+    if(t.dataset.asRegen){ const st0 = students.find(x=>x.id===t.dataset.asRegen); if(!st0) return; const def0 = asMakeSlug(st0,false);
+      const v = prompt('링크 이름을 직접 입력하세요.\n(비우면 기본 이름 링크 "'+def0+'"로 바뀌어요. 이전 링크는 더 이상 열리지 않아요.)', AS.links[st0.id]||def0); if(v===null) return;
+      const slug = String(v).replace(/[\s\/?#&%]+/g,'') || def0;
+      if(slug===AS.links[st0.id]) return;
+      const {error} = await asSb().from('student_links').upsert({student_id:st0.id, slug:slug});
+      if(error){ toast(/duplicate|unique/i.test(error.message||'') ? '이미 다른 학생이 쓰는 링크예요. 다른 이름으로 해 주세요' : '링크 저장 실패: '+error.message); return; }
+      AS.links[st0.id] = slug; asRender(); toast('링크를 바꿨어요'); return; }
+    if(t.dataset.asCopy){ const sl = AS.links[t.dataset.asCopy]; const s = students.find(x=>x.id===t.dataset.asCopy); if(sl) asCopy(asLinkUrl(sl)); return; }
+    if(t.dataset.asToggle){ const a = AS.asg.find(x=>x.id===t.dataset.asToggle); if(!a) return; const {error} = await asSb().from('assignments').update({active:!a.active}).eq('id',a.id); if(error) toast('실패: '+error.message); else await asLoad(); return; }
+    if(t.dataset.asDel){ if(!confirm('이 과제를 삭제할까요? (학습 기록은 남아요)')) return; const {error} = await asSb().from('assignments').delete().eq('id',t.dataset.asDel); if(error) toast('실패: '+error.message); else await asLoad(); return; }
+    if(t.dataset.asEdit){ const a = AS.asg.find(x=>x.id===t.dataset.asEdit); if(!a) return;
+      const o = prompt('시작 일시 (예: 2026-11-21 18:00)\n비우면 바로 시작', asIsoInput(a.opens_at).replace('T',' ')); if(o===null) return;
+      const c = prompt('마감 일시 (예: 2026-11-22 22:00)\n비우면 마감 없음(제한 없음)', asIsoInput(a.closes_at).replace('T',' ')); if(c===null) return;
+      const pr = x=>{ x=x.trim(); if(!x) return null; const d = new Date(x.replace(' ','T')); return isNaN(d)?undefined:d.toISOString(); };
+      const po = pr(o), pc = pr(c); if(po===undefined||pc===undefined){ toast('날짜 형식이 올바르지 않아요'); return; }
+      const {error} = await asSb().from('assignments').update({opens_at:po, closes_at:pc}).eq('id',a.id); if(error) toast('실패: '+error.message); else await asLoad(); return; }
+  });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && (AS.bulkOpen||AS.lkOpen||AS.cfgOpen)){ AS.bulkOpen = false; AS.lkOpen = false; AS.cfgOpen = false; asRender(); } });
+  document.addEventListener('input', e=>{
+    if(e.target.id==='ar_tin'){ const d = document.getElementById('ar_dd'); d.innerHTML = asDropdown(e.target.value, 'data-ar-pick'); d.style.display='block'; }
+    if(e.target.id==='as_tin'){ AS.target=''; const d = document.getElementById('as_dd'); d.innerHTML = asDropdown(e.target.value); d.style.display='block'; }
+  });
+  document.addEventListener('focusin', e=>{
+    if(e.target.id==='ar_tin'){ const d = document.getElementById('ar_dd'); d.innerHTML = asDropdown('', 'data-ar-pick'); d.style.display='block'; }
+    if(e.target.id==='as_tin'){ const d = document.getElementById('as_dd'); d.innerHTML = asDropdown(AS.target?'':e.target.value); d.style.display='block'; e.target.select(); }
+  });
+  document.addEventListener('mousedown', e=>{ ['as_dd','ar_dd'].forEach(id=>{ const d = document.getElementById(id); if(d && !e.target.closest('.as-combo')) d.style.display='none'; }); });
+  document.addEventListener('change', e=>{
+    if(e.target.id==='as_local'){ AS.local = e.target.checked; localStorage.setItem('ionPortalLocal', AS.local?'1':'0'); AS.loaded = false; AS.err=''; asRender(); asLoad(); return; }
+    if(e.target.id==='as_allb'){ AS.allBooks = e.target.checked; if(AS.tab==='auto'){ AS.atime = (document.getElementById('ar_time')||{}).value||AS.atime; asRender(); } else asRender(); return; }
+    if(e.target.dataset.ae && AS.aed){ const f = e.target.dataset.ae; if(f==='time'){ AS.aed.time = e.target.value; return; } if(f==='book'){ AS.aed.book = e.target.value; const b = asBook(AS.aed.book); const us = b?b.units:[]; AS.aed.s = us.length?us[0].n:1; AS.aed.e = us.length?us[us.length-1].n:1; asRender(); return; } AS.aed[f] = +e.target.value; return; }
+    if(e.target.id==='cf_cls'){ AS.mcls = e.target.value; asRender(); return; }
+    if(e.target.id==='bc_cls'){ AS.bcls = e.target.value; if(e.target.value) AS.cls = e.target.value; AS.brow = {}; asRender(); return; }
+    if(e.target.id==='bc_time'){ AS.btime = e.target.value; return; }
+    if(e.target.dataset.bc){ const [sid,f] = e.target.dataset.bc.split('|'); const st = students.find(x=>x.id===sid); const r = st && asBRow(st); if(!r) return;
+      if(f==='on'){ r.on = e.target.checked; asRender(); return; }
+      if(f==='book'){ r.book = e.target.value; const b = asBook(r.book); const us = b?b.units:[]; r.s = us.length?us[0].n:1; r.e = us.length?us[us.length-1].n:1; asRender(); return; }
+      r[f] = +e.target.value; return; }
+    if(e.target.id==='ar_time'){ AS.atime = e.target.value; }
+    if(e.target.id==='ar_start'){ AS.astart = +e.target.value; }
+    if(e.target.id==='ar_end'){ AS.aend = +e.target.value; }
+    if(e.target.id==='ar_book'){ AS.abook = e.target.value; AS.astart = AS.aend = null; AS.atime = (document.getElementById('ar_time')||{}).value||AS.atime; asRender(); }
+    if(e.target.id==='as_book'){ AS.book = e.target.value; AS.units = []; asRender(); }
+    if(e.target.name==='as_per'){ document.getElementById('as_dt').style.display = e.target.value==='set'?'inline':'none'; }
+    if(e.target.id==='as_logcls'){ AS.cls = e.target.value; asRender(); }
+  });
+
+  /* ----- 학생 포털 (?s=이름-번호) ----- */
+  const SP = {local:false, slug:'', data:null, off:0, cur:null, t0:0, timer:null, sent:0};
+  function spNow(){ return Date.now() + SP.off; }
+  async function stuBoot(slug){
+    SP.slug = slug; SP.local = new URLSearchParams(location.search).get('l')==='1';
+    document.getElementById('authScreen').style.display = 'none';
+    document.getElementById('appRoot').style.display = 'none';
+    document.body.classList.add('sp-mode');
+    const el = document.getElementById('stuPortal'); el.style.display = 'block';
+    let hit=false;
+    try{ const c=JSON.parse(localStorage.getItem('ionSp_'+slug)||'null'); if(c && c.data){ SP.data=c.data; SP.off=c.off||0; hit=true; spRender(); } }catch(e){}
+    if(!hit) el.innerHTML = '<div class="sp-wrap"><div class="sp-load">불러오는 중…</div></div>';
+    await spLoad();
+  }
+  async function spLoad(){
+    const el = document.getElementById('stuPortal');
+    let res;
+    try{ res = await asSb().rpc('portal_get', {p_slug: SP.slug}); }catch(e){ res = {error:e}; }
+    if(res.error){ if(SP.data) return; el.innerHTML = '<div class="sp-wrap"><div class="sp-msg"><b>연결할 수 없어요</b><p>잠시 후 다시 시도해 주세요.</p><small>'+asEsc(res.error.message||'')+'</small></div></div>'; return; }
+    if(!res.data){ try{localStorage.removeItem('ionSp_'+SP.slug)}catch(e){} SP.data=null; el.innerHTML = '<div class="sp-wrap"><div class="sp-msg"><b>링크를 찾을 수 없어요</b><p>선생님께 새 링크를 받아 주세요.</p></div></div>'; return; }
+    SP.data = res.data; SP.off = Date.parse(res.data.now) - Date.now(); spRender();
+    try{ localStorage.setItem('ionSp_'+SP.slug, JSON.stringify({data:res.data, off:SP.off})); }catch(e){}
+    if(!SP.pre){ SP.pre = true; setTimeout(spPreload, 400); }
+  }
+  function spPreload(){
+    try{
+      const fr = document.getElementById('studyFrame'), src = document.getElementById('studySrc');
+      if(!fr || !src || studyLoaded) return;
+      fr.src = URL.createObjectURL(new Blob([src.textContent.replace(/<\\\/script/g,'</script')], {type:'text/html;charset=utf-8'}));
+      fr.addEventListener('load', ()=>{ SP.fr = 1; }, {once:true});
+      studyLoaded = true;
+    }catch(e){}
+  }
+  function spFirst(n){ n=String(n||'').trim(); if(/^[가-힣]+$/.test(n)){ if(n.length===3) return n.slice(1); if(n.length===4) return n.slice(2); } return n; }
+  function spGreet(name, nOpen, nDone){
+    const n = spFirst(name)+' 학생';
+    const L = [
+      n+', 오늘도 한 걸음씩 가볼까요?', n+', 어제보다 한 단어 더!', '반가워요, '+n+'! 오늘 목표를 달성해 봐요',
+      n+', 꾸준함이 실력이 돼요', '오늘도 힘내요, '+n+'!', n+', 작은 습관이 큰 차이를 만들어요',
+      n+', 오늘의 10분이 내일의 자신감이에요', '좋은 하루예요, '+n+'! 가볍게 시작해 봐요', n+', 틀려도 괜찮아요. 해보는 게 중요해요',
+      n+', 지금까지 정말 잘 해왔어요', '준비됐나요, '+n+'? 오늘도 파이팅!', n+', 오늘 학습도 멋지게 마무리해요'
+    ];
+    if(nDone>0) L.push(n+', 벌써 '+nDone+'개나 끝냈어요! 대단해요', n+', 이 기세 그대로 이어가요!');
+    if(nOpen===0) L.push(n+', 오늘 할 과제를 모두 마쳤어요. 수고했어요!');
+    const day = Math.floor(Date.now()/86400000); let h=0; const k=String(SP.slug||''); for(let i=0;i<k.length;i++) h=(h*31+k.charCodeAt(i))>>>0;
+    return L[(day+h)%L.length];
+  }
+  function spRender(){
+    const el = document.getElementById('stuPortal'); const d = SP.data; if(!d) return;
+    const now = spNow();
+    const all = d.assignments.filter(a=>a.kind==='word').slice().sort((x,y)=>String(x.created_at||'').localeCompare(String(y.created_at||'')) || ((x.payload&&x.payload.unit)||0)-((y.payload&&y.payload.unit)||0));
+    const nOpen = all.filter(a=>asState(a, now)==='open' && !a.done).length;
+    const nDone = all.filter(a=>a.done>0).length;
+    const best = all.reduce((m,a)=>a.best!=null?Math.max(m,a.best):m, -1);
+    const nodes = all.map(a=>{
+      const st = asState(a, now); const dn = a.done>0;
+      const cls = dn ? 'dn' : st==='open' ? 'on' : 'off';
+      const dot = dn ? '✓' : String(((a.payload&&a.payload.unit)||'')).padStart(2,'0');
+      const sub = dn ? '완료'+(a.best!=null?' · 최고 '+a.best+'점':'')+(a.done>1?' · '+a.done+'회':'') :
+        st==='open' ? (a.closes_at ? asFmt(a.closes_at)+'까지' : '기간 제한 없음') : st==='soon' ? asFmt(a.opens_at)+'부터' : asFmt(a.closes_at)+' 마감';
+      let right;
+      if(st==='open') right = '<button class="sp-go'+(dn?' re':'')+'" data-sp-go="'+asEsc(a.id)+'">'+(dn?'다시 학습':'학습하기')+'</button>';
+      else right = '<span class="sp-chip '+(dn?'done':st)+'">'+(dn?'완료':st==='soon'?'시작 전':'마감')+'</span>';
+      return '<div class="sp-nd '+cls+'"'+(cls==='on'?' data-cur="1"':'')+'><span class="sp-dot">'+dot+'</span><div class="sp-card"><div><b>'+asEsc(asTitle(a))+'</b><small>'+asEsc(sub)+'</small></div>'+right+'</div></div>';
+    }).join('');
+    const ini = asEsc((d.student.name||'?').slice(0,1));
+    el.innerHTML = '<div class="sp-bar"><div class="sp-sm">ION English</div><div class="sp-ttl">'+asEsc(spGreet(d.student.name, nOpen, nDone))+'</div></div>'
+      +'<div class="sp-wrap"><div class="sp-hero"><div class="sp-av">'+ini+'</div><div class="sp-who"><b>'+asEsc(d.student.name)+'</b><small>'+asEsc(d.student.class||'')+'</small></div>'
+      +'<div class="sp-sc"><div><b>'+nOpen+'</b>진행 중</div><div><b>'+nDone+'</b>완료</div><div><b>'+(best>=0?best:'-')+'</b>최고점</div></div></div>'
+      +(nodes?'<div class="sp-path">'+nodes+'</div>':'<div class="sp-none">아직 할당된 과제가 없어요<small>선생님이 과제를 내주면 여기에 나타나요.</small></div>')+'</div>';
+    const cur = el.querySelector('[data-cur]'); if(cur && !SP.scrolled){ SP.scrolled = true; setTimeout(()=>cur.scrollIntoView({block:'center'}), 50); }
+  }
+  function spOpen(id){
+    const a = SP.data.assignments.find(x=>x.id===id); if(!a) return;
+    if(asState(a, spNow())!=='open'){ toast('지금은 학습할 수 없어요'); spRender(); return; }
+    SP.cur = a; SP.t0 = Date.now(); SP.sent = 0;
+    const fr = document.getElementById('studyFrame'); const go = ()=>{ fr.contentWindow.postMessage({t:'ion-student', book:a.payload.book, unit:a.payload.unit, asg:a.id, name:SP.data.student.name}, '*'); };
+    let cv=document.getElementById('spCover'); if(!cv){ cv=document.createElement('div'); cv.id='spCover'; document.body.appendChild(cv); } cv.classList.remove('off');
+    const wasLoaded = studyLoaded; const reveal=()=>setTimeout(()=>{ cv.classList.add('off'); }, 2500); const go2=()=>{go(); reveal();}; openStudy();
+    if(wasLoaded && (SP.fr || !SP.pre)) go2(); else fr.addEventListener('load', ()=>setTimeout(go2,50), {once:true});
+    clearInterval(SP.timer);
+    SP.timer = setInterval(()=>{ if(SP.cur && asState(SP.cur, spNow())==='closed'){ spClose('학습 기간이 끝나서 학습을 마쳤어요'); } }, 10000);
+  }
+  async function spLog(kind, score, total, seconds, detail){
+    if(!SP.cur) return false;
+    try{ const r = await asSb().rpc('portal_log', {p_slug:SP.slug, p_assignment:SP.cur.id, p_kind:kind, p_score:score, p_total:total, p_seconds:seconds, p_detail:detail||{}}); return !r.error && r.data===true; }catch(e){ return false; }
+  }
+  async function spClose(msg){
+    clearInterval(SP.timer);
+    const sec = Math.round((Date.now()-SP.t0)/1000) - SP.sent;
+    const cur = SP.cur;
+    closeStudy();
+    if(cur && sec >= 10){ await spLog('study', null, null, sec, {}); }
+    SP.cur = null; if(msg) toast(msg);
+    await spLoad();
+  }
+  document.addEventListener('click', e=>{ const b = e.target.closest('[data-sp-go]'); if(b) spOpen(b.dataset.spGo); const f = e.target.closest('[data-sp-f]'); if(f){ SP.f = f.dataset.spF; spRender(); } });
+  window.addEventListener('message', async e=>{
+    const d = e.data; if(!d || !SP.slug) return;
+    if(d.t==='ion-stu-ready'){ const cv=document.getElementById('spCover'); if(cv) cv.classList.add('off'); }
+    if(d.t==='ion-stu-home') spClose();
+    if(d.t==='ion-stu-err'){ toast(d.msg||'오류'); spClose(); }
+    if(d.t==='ion-stu-result'){ const ok = await spLog(d.kind, d.score, d.total, d.seconds, d.detail); SP.sent += d.seconds||0; toast(ok?'결과가 저장됐어요':'기간이 지나 결과가 저장되지 않았어요'); }
+  });
+  /* ===== /ASSIGN */
   /* ---------- Init ---------- */
   (async function boot(){
+    const spParam = new URLSearchParams(location.search).get('s');
+    if(spParam){ if(document.readyState==='loading') await new Promise(r=>document.addEventListener('DOMContentLoaded',r)); await stuBoot(spParam); return; }
     const {data:{session}} = await sb.auth.getSession();
     if(session){
       await startAppAfterLogin();
@@ -9788,7 +10940,7 @@ body.study-open{overflow:hidden}
   const navBtn = v => document.querySelector('.nav button[data-view="'+v+'"]');
   const svgOf = v => navBtn(v).querySelector('svg').outerHTML;
   const labelOf = v => (navBtn(v).title || '').replace(' (인쇄)','');
-  const MORE = ['roster','classmgmt','notes','vehicle','homework','bookorder','tuition','attendance','study','settings'];
+  const MORE = ['roster','classmgmt','notes','vehicle','homework','bookorder','tuition','attendance','assign','study','settings'];
   const MAIN = ['home','dashboard','timetable'];
   const chart = '<svg viewBox="0 0 14 14" fill="currentColor"><rect x="1" y="7" width="3" height="6" rx=".6"/><rect x="5.5" y="3" width="3" height="10" rx=".6"/><rect x="10" y="5" width="3" height="8" rx=".6"/></svg>';
   const plus = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/></svg>';
@@ -9887,6 +11039,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){ naviga
   setTimeout(fit,300);
 })();
 </script>
+<!-- ASSIGN-PORTAL --><div id="stuPortal"></div><!-- /ASSIGN-PORTAL -->
 <div id="studyOverlay" role="dialog" aria-label="단어장 Archive">
   <iframe id="studyFrame" title="단어장 Archive" allow="fullscreen"></iframe>
 </div>
@@ -9965,6 +11118,43 @@ h1{margin:6px 0 14px;font-size:40px;letter-spacing:-.02em}
 .bar .un2 button{padding:6px 10px}
 .bar .lb{font-size:12.5px;color:#6b7280;margin-left:6px}
 .stage{flex:1;overflow:auto;padding:18px 12px 40px}
+.rvb{display:inline-flex;margin:4px 0 14px;border:1px solid var(--nv);border-radius:9px;overflow:hidden}
+.rvb button{font:inherit;font-size:13.5px;padding:8px 14px;border:0;background:#fff;color:var(--nv);font-weight:600;cursor:pointer}
+.rvb button+button{border-left:1px solid #cdd5e0}
+.rvb .rvm{background:var(--nv);color:#fff;display:inline-flex;align-items:center;padding:8px 14px;font-size:13.5px;font-weight:600}
+.rgp .rvb{margin:0;display:inline-flex;border:1px solid var(--nv);border-radius:9px;overflow:hidden}
+.rgp .rvb button{border:0;border-radius:0;background:#fff;color:var(--nv);font-weight:600;padding:6px 12px}
+.rgp .rvb button+.rvm,.rgp .rvb .rvm+button{border-left:1px solid #cdd5e0}
+.rgp .rvb .rvm{padding:6px 14px;font-size:13px}
+.rgp{flex:none;background:#f6f8fb;border-bottom:1px solid #d8dce3;display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap;padding:7px 14px;font-size:13px}
+.rgp .lb{font-size:12.5px;color:#6b7280}
+.rgp .rgc{display:inline-flex;flex-wrap:wrap;gap:4px;max-width:100%}
+.rgp .rgc button{min-width:32px;padding:4px 7px;font-size:12.5px}
+.rgp button,.rgp select{font:inherit;font-size:13px;padding:5px 11px;border:1px solid #cdd5e0;background:#fff;border-radius:7px;color:#1f3a5f;cursor:pointer}
+.rgp button.on{background:var(--nv);border-color:var(--nv);color:#fff;font-weight:600}
+.rgp .rgi{color:#6b7280;font-size:12.5px;margin-left:auto}
+#pk{display:none;position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.45);align-items:center;justify-content:center;padding:12px}
+#pk.on{display:flex}
+#pk .pkc{background:#fff;border-radius:14px;width:min(760px,100%);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+#pk .pkt,#pk .pkf{flex:none;display:flex;align-items:center;gap:8px;padding:12px 16px}
+#pk .pkt{border-bottom:1px solid #e3e6ea}#pk .pkf{border-top:1px solid #e3e6ea;justify-content:flex-end}
+#pk .pkt h3{margin:0;font-size:16px}#pk .pks{font-size:13px;color:var(--ac);font-weight:700}#pk .sp{flex:1}
+#pk .lb2{font-size:12.5px;color:#6b7280}
+#pk .dsg,.rgp .dsg{display:inline-flex;border:1px solid var(--nv);border-radius:8px;overflow:hidden}
+#pk .dsg button,.rgp .dsg button{border:0;border-radius:0;padding:5px 11px;background:#fff;color:#1f3a5f}
+#pk .dsg button+button,.rgp .dsg button+button{border-left:1px solid #cdd5e0}
+#pk .dsg button.on,.rgp .dsg button.on{background:var(--nv);color:#fff;font-weight:600}
+#pk .pkf #pkm{margin-right:auto;font-size:12.5px;color:#b45309}
+#pk button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #cdd5e0;background:#fff;border-radius:7px;color:#1f3a5f;cursor:pointer}
+#pk button.pri{background:var(--nv);border-color:var(--nv);color:#fff;font-weight:600}
+#pk .pkb{flex:1;overflow:auto;padding:6px 16px 12px}
+#pk .pkh{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px;font-size:14px}
+#pk .pkh label{display:flex;align-items:center;gap:8px;cursor:pointer}#pk .pkh span{font-size:12.5px;color:#6b7280}
+#pk .pkw{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px}
+#pk .pkr{display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid #e3e6ea;border-radius:8px;cursor:pointer;font-size:13px;min-width:0}
+#pk .pkr.on{background:#eef3fa;border-color:#9db4d8}
+#pk .pkr .e{font-weight:600;white-space:nowrap}#pk .pkr .k{color:#6b7280;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#pk input[type=checkbox]{width:16px;height:16px;flex:none;accent-color:var(--nv)}
 .page{width:210mm;height:297mm;margin:0 auto;background:#fff;box-shadow:0 2px 12px #0003;position:relative;overflow:hidden;color:#000}
 @media(max-width:780px){.bar h2{display:none}}
 
@@ -10027,7 +11217,7 @@ h1{margin:6px 0 14px;font-size:40px;letter-spacing:-.02em}
  @page{size:A4;margin:0}
  .xp .lnp{display:none!important}.xp .lnm{display:block!important}
  html,body{background:#fff!important;padding:0!important;margin:0!important;display:block!important;min-height:0!important}
- .app,.bar{display:none!important}
+ .app,.bar,.rgp,#pk{display:none!important}
  #host{position:static!important;display:block!important;background:#fff!important;inset:auto!important}
  .stage{overflow:visible!important;padding:0!important}
  .xp{--bt:1.4px!important;--bh:2px!important;--bm:2.6px!important}
@@ -10670,6 +11860,10 @@ h1{font-size:32.5px;margin:6px 0 12px}
 #mg .hmst .hl{color:#E21B3C;letter-spacing:1px}
 #mg .hmdone{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:700px;margin:0 0 18px}#mg .hmdone span{background:#ffffff26;color:#fff;border-radius:8px;padding:6px 12px;font:800 15px Georgia,serif}
 
+/* ===== v6: 학생 모드 */
+body.stu .stw .un2{display:none!important}
+body.stu #qz .xlab:has(+ .xrow select[data-qs=from]),body.stu #qz .xrow:has(select[data-qs=from]){display:none!important}
+
 </style></head><body>
 <div class="app">
 <aside>
@@ -10684,6 +11878,7 @@ h1{font-size:32.5px;margin:6px 0 12px}
 <div class="cd" id="cd"></div>
 <div class="cd" id="qz"></div>
 <div class="cd" id="mg"></div>
+<div id="pk"></div>
 <div id="host">
  <div class="bar">
   <button data-a="close">← 아카이브</button>
@@ -10694,6 +11889,7 @@ h1{font-size:32.5px;margin:6px 0 12px}
   <span class="sp"></span>
   <button data-a="xlsx">엑셀</button><button class="pri" data-a="print">인쇄</button>
  </div>
+ <div class="rgp" id="rg" style="display:none"></div>
  <div class="stage" id="stage"></div>
 </div>
 
@@ -11221,20 +12417,143 @@ function zipStore(files){
  return new Blob([...parts,...cen,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
 
+/* ---------- 출제 범위: 여러 과 균등 랜덤 / 단어 직접 선택 ---------- */
+V.dir=(()=>{try{return localStorage.getItem('ion_dir')||'mix'}catch(_){return 'mix'}})(); /* mix 섞어서 · mean 뜻 시험(영어 보고 뜻 쓰기) · spell 스펠링 시험(뜻 보고 영어 쓰기) */
+const DIRS=[['mix','섞어서','홀수는 영어·짝수는 뜻을 보여 줌'],['mean','뜻 시험','영어를 보고 뜻 쓰기'],['spell','스펠링 시험','뜻을 보고 영어 스펠링 쓰기']];
+const dirSeg=attr=>`<span class="dsg">${DIRS.map(([k,l,t])=>`<button type="button" ${attr}="d:${k}" title="${t}" class="${V.dir===k?'on':''}">${l}</button>`).join('')}</span>`;
+function dirList(n,cut){return V.dir==='mean'?Array(n).fill('en'):V.dir==='spell'?Array(n).fill('ko'):cut?shuffle([...Array(n)].map((_,i)=>i<n/2?'en':'ko')):[...Array(n)].map((_,i)=>i%2?'ko':'en')}
+function setDir(d){V.dir=d;try{localStorage.setItem('ion_dir',d)}catch(_){}if(V.ex&&V.m==='t'){const g=dirList(V.ex.length,book().fmt==='cut');V.ex.forEach((q,i)=>{q.g=g[i]})}draw()}
+V.rg=null;V.pk=null;V.rgLast=null; /* rg: 고른 과(index 배열, null이면 현재 과 하나) · pk: 직접 고른 단어 {과index:[단어index…]} */
+const rgUnits=()=>V.rg&&V.rg.length?V.rg:[V.u];
+const pkUnits=()=>V.pk?Object.keys(V.pk).filter(k=>V.pk[k].length).map(Number).sort((x,y)=>x-y):[];
+const pkCount=()=>pkUnits().reduce((t,k)=>t+V.pk[k].length,0);
+const scopeUnits=()=>V.m!=='t'?[V.u]:(pkUnits().length?pkUnits():rgUnits());
+const poolSize=()=>pkUnits().length?pkCount():rgUnits().reduce((t,i)=>t+book().units[i].words.length,0);
+function numLabel(idx){
+ const b=book(),ns=idx.map(i=>b.units[i].n),parts=[];let st=0;
+ for(let i=1;i<=idx.length;i++){
+  if(i<idx.length&&idx[i]===idx[i-1]+1)continue;
+  const a=ns[st],z=ns[i-1];parts.push(i-st===1?String(a):i-st===2?a+','+z:a+'~'+z);st=i;
+ }
+ const t=parts.join(',');return t.length>12?ns[0]+'~'+ns[ns.length-1]:t;
+}
+function exNo(){const us=scopeUnits();return us.length>1?numLabel(us):String(book().units[us[0]].n)}
+function exTitle(){const us=scopeUnits();return us.length>1?`${book().short} ${numLabel(us)}과 REVIEW`:`${book().short} ${book().units[us[0]].n}과`}
+/* 과마다 같은 개수씩 뽑기: 나누어떨어지지 않으면 남는 개수는 무작위 과에 하나씩, 단어가 모자란 과의 몫은 다른 과가 채움 */
+function evenPick(groups,n){
+ const k=groups.length;let q=groups.map(()=>Math.floor(n/k));
+ const rem=n-q.reduce((t,x)=>t+x,0);shuffle([...Array(k).keys()]).slice(0,rem).forEach(i=>q[i]++);
+ let over=0;q=q.map((x,i)=>{const c=Math.min(x,groups[i].length);over+=x-c;return c});
+ while(over>0){
+  const open=q.map((_,i)=>i).filter(i=>q[i]<groups[i].length);if(!open.length)break;
+  shuffle(open).forEach(i=>{if(over>0&&q[i]<groups[i].length){q[i]++;over--}});
+ }
+ return groups.flatMap((g,i)=>shuffle(g.slice()).slice(0,q[i]));
+}
 function newExam(){
  if(V.m==='e'){newExamE();return}
  if(V.m==='b'){newExamB();return}
- const w=shuffle(unit().words.slice()),n=Math.min(V.cnt,w.length);
- if(book().fmt==='cut'){const g=shuffle([...Array(n)].map((_,i)=>i<n/2?'en':'ko'));V.ex=w.slice(0,n).map((x,i)=>({en:x[0],ko:x[1],g:g[i]}))}else
- V.ex=w.slice(0,n).map((x,i)=>({en:x[0],ko:x[1],g:i%2?'ko':'en'}));
+ const b=book(),pu=pkUnits();
+ const groups=(pu.length?pu.map(i=>V.pk[i].map(j=>b.units[i].words[j])):rgUnits().map(i=>b.units[i].words)).filter(g=>g.length);
+ const total=groups.reduce((t,g)=>t+g.length,0),n=Math.min(V.cnt,total,60);
+ const w=groups.length===1?shuffle(groups[0].slice()).slice(0,n):shuffle(evenPick(groups,n));
+ const g=dirList(w.length,b.fmt==='cut');V.ex=w.map((x,i)=>({en:x[0],ko:x[1],g:g[i]}));
  V.key=false;
 }
 function cntOpts(){
- const n=unit().words.length,o=[10,20,30,40,50].filter(x=>x<n);o.push(n);
+ const n=Math.min(poolSize(),60),o=[5,10,15,20,25,30,40,50,60].filter(x=>x<n);o.push(n);
  return [...new Set(o)];
 }
+function rgDefaultCnt(){return rgUnits().length>1?Math.min(poolSize(),book().fmt==='cut'?10:30):unit().words.length}
+function rgSet(arr){
+ arr=[...new Set(arr)].sort((x,y)=>x-y);if(!arr.length)return;
+ V.pk=null;V.hl='';
+ if(arr.length===1){V.u=arr[0];V.rg=null}else{V.rg=arr;if(!arr.includes(V.u))V.u=arr[0]}
+ if(arr.length>1&&arr.every((x,i)=>!i||x===arr[i-1]+1))rvSave(book(),{start:arr[0],size:arr.length});
+ V.cnt=rgDefaultCnt();newExam();draw();
+}
+function rgDraw(){
+ const el=$('#rg');if(!el)return;
+ if(V.m!=='t'){el.style.display='none';el.innerHTML='';return}
+ const b=book(),sel=new Set(rgUnits()),pk=pkUnits().length>0;
+ const chips=b.units.map((x,i)=>`<button type="button" class="${sel.has(i)?'on':''}" data-rg="t:${i}" title="${esc(UL(b))} ${pad(x.n)}">${x.n}</button>`).join('');
+ const tot=poolSize(),n=Math.min(V.cnt,tot,60);
+ const info=pk?`직접 고른 ${pkCount()}단어${n<tot?' 중 '+n+'문항':''} · ${pkUnits().length}개 과`:(sel.size>1?`${sel.size}개 과 ${tot}단어 중 ${n}문항 · 과당 약 ${Math.round(n/sel.size)}개씩`:`${tot}단어 중 ${n}문항`);
+ const us=rgUnits(),eff=us.length>1?us.length:rvGet(b).size,sizes=[...new Set([2,3,4,5,6,8,10,eff])].sort((x,y)=>x-y);
+ const seg=`<span class="rvb"><button type="button" data-rg="bprev" title="이전 묶음">‹</button><span class="rvm">REVIEW · ${numLabel(us)}과 (${eff}과씩)</span><button type="button" data-rg="bnext" title="다음 묶음">›</button></span>`;
+ el.style.display='flex';
+ el.innerHTML=`${seg}<span class="lb">출제 범위</span><span class="rgc">${chips}</span><button type="button" data-rg="all">전체 과</button><button type="button" data-rg="one">현재 과만</button><span class="lb">묶음</span><select id="bsz" title="몇 과씩 묶어서 볼지">${sizes.map(x=>`<option value="${x}"${x===eff?' selected':''}>${x}과씩</option>`).join('')}</select><span class="lb">문항</span><select id="cnt">${cntOpts().map(x=>`<option${x===n?' selected':''}>${x}</option>`).join('')}</select><span class="lb">출제</span>${dirSeg('data-rg')}<button type="button" class="${pk?'on':''}" data-rg="pick">단어 직접 선택…</button>${pk?'<button type="button" data-rg="unpick">선택 해제</button>':''}<span class="rgi">${info}</span>`;
+}
+document.addEventListener('click',e=>{
+ const r=e.target.closest('#rg [data-rg]');if(!r||!V.open)return;
+ const a=r.dataset.rg;
+ if(a.startsWith('d:')){setDir(a.slice(2));return}
+ if(a.startsWith('t:')){
+  const i=+a.slice(2);let cur=rgUnits().slice();
+  if(e.shiftKey&&V.rgLast!=null){const lo=Math.min(V.rgLast,i),hi=Math.max(V.rgLast,i);for(let x=lo;x<=hi;x++)if(!cur.includes(x))cur.push(x)}
+  else if(cur.includes(i)){if(cur.length<2)return;cur=cur.filter(x=>x!==i)}else cur.push(i);
+  V.rgLast=i;rgSet(cur);return}
+ if(a==='bprev'||a==='bnext'){const b=book(),u=rgUnits(),sz=u.length>1?u.length:rvGet(b).size;rvApply(rvStep(b,u[0],sz,a==='bnext'?1:-1),sz);return}
+ if(a==='all'){rgSet(book().units.map((_,i)=>i));return}
+ if(a==='one'){rgSet([V.u]);return}
+ if(a==='pick'){pkOpen();return}
+ if(a==='unpick'){V.pk=null;V.cnt=rgDefaultCnt();newExam();draw();return}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id!=='bsz'||!V.open)return;
+ rvApply(rgUnits()[0],+e.target.value);
+});
+/* ---------- 묶음(REVIEW) 이어서 보기: 몇 과씩 묶을지·지금 묶음 위치를 단어장별로 기억 ---------- */
+const RVK='ion_rv_cfg';
+const rvAll=()=>{try{return JSON.parse(localStorage.getItem(RVK)||'{}')||{}}catch(_){return{}}};
+const rvGet=b=>Object.assign({size:3,start:0},rvAll()[b.id]||{});
+function rvSave(b,o){try{const a=rvAll();a[b.id]=Object.assign(rvGet(b),o);localStorage.setItem(RVK,JSON.stringify(a))}catch(_){}}
+function rvBundle(b,start,size){const n=b.units.length;start=Math.max(0,Math.min(start,n-1));const out=[];for(let i=start;i<Math.min(n,start+size);i++)out.push(i);return out}
+function rvStep(b,start,size,dir){ /* 다음/이전 묶음의 시작 위치 (끝까지 가면 처음으로) */
+ const n=b.units.length;let st=start+dir*size;
+ if(st>=n)st=0;else if(st<0)st=start<=0?Math.floor((n-1)/size)*size:0;
+ return st;
+}
+function rvApply(start,size){const b=book(),arr=rvBundle(b,start,size);rvSave(b,{start:arr[0],size});rgSet(arr)}
+/* 단어 직접 선택 창 */
+const PK={on:false,sel:{}};
+function pkOpen(){
+ PK.on=true;PK.sel={};
+ rgUnits().forEach(i=>{PK.sel[i]=new Set(V.pk&&V.pk[i]?V.pk[i]:[])});
+ pkDraw();$('#pk').classList.add('on');
+}
+function pkClose(){PK.on=false;$('#pk').classList.remove('on')}
+const pkTotal=()=>Object.keys(PK.sel).reduce((t,k)=>t+PK.sel[k].size,0);
+function pkDraw(){
+ const b=book(),us=Object.keys(PK.sel).map(Number).sort((x,y)=>x-y),old=$('#pk .pkb'),y=old?old.scrollTop:0,tot=pkTotal();
+ const body=us.map(i=>{const u=b.units[i],set=PK.sel[i];
+  return `<div class="pku"><div class="pkh"><label><input type="checkbox" data-pk="u:${i}"${set.size===u.words.length?' checked':''}><b>${UL(b)} ${pad(u.n)}${u.t?' '+esc(u.t):''}</b></label><span>${set.size}/${u.words.length}</span></div><div class="pkw">${u.words.map((w,j)=>`<label class="pkr${set.has(j)?' on':''}"><input type="checkbox" data-pk="w:${i}:${j}"${set.has(j)?' checked':''}><span class="e">${esc(w[0])}</span><span class="k">${esc(w[1])}</span></label>`).join('')}</div></div>`}).join('');
+ $('#pk').innerHTML=`<div class="pkc"><div class="pkt"><h3>단어 직접 선택</h3><span class="pks">${tot}개 선택</span><span class="sp"></span><button type="button" data-pk="all">전체 선택</button><button type="button" data-pk="none">전체 해제</button><button type="button" data-pk="x" aria-label="닫기">✕</button></div><div class="pkb">${body}</div><div class="pkf"><span class="lb2">출제</span>${dirSeg('data-pk')}<span id="pkm">${tot>60?'60개를 넘으면 60문항까지만 출제돼요.':''}</span><button type="button" data-pk="x">취소</button><button type="button" class="pri" data-pk="ok">이 단어로 시험지 만들기</button></div></div>`;
+ $('#pk .pkb').scrollTop=y;
+}
+document.addEventListener('click',e=>{
+ const bt=e.target.closest('#pk button[data-pk]');
+ if(!bt){if(e.target.id==='pk')pkClose();return}
+ const a=bt.dataset.pk;
+ if(a.startsWith('d:')){setDir(a.slice(2));pkDraw();return}
+ if(a==='x'){pkClose();return}
+ if(a==='all'){Object.keys(PK.sel).forEach(i=>{PK.sel[i]=new Set(book().units[i].words.map((_,j)=>j))});pkDraw();return}
+ if(a==='none'){Object.keys(PK.sel).forEach(i=>{PK.sel[i]=new Set()});pkDraw();return}
+ if(a==='ok'){
+  if(!pkTotal()){$('#pkm').textContent='단어를 하나 이상 고르세요.';return}
+  V.pk={};Object.keys(PK.sel).forEach(i=>{if(PK.sel[i].size)V.pk[i]=[...PK.sel[i]].sort((x,y)=>x-y)});
+  V.cnt=Math.min(pkCount(),60);pkClose();newExam();draw();
+ }
+});
+document.addEventListener('change',e=>{
+ const c=e.target.closest('#pk input[data-pk]');if(!c)return;
+ const p=c.dataset.pk.split(':');
+ if(p[0]==='u'){const i=+p[1];PK.sel[i]=c.checked?new Set(book().units[i].words.map((_,j)=>j)):new Set()}
+ else{const set=PK.sel[+p[1]];if(c.checked)set.add(+p[2]);else set.delete(+p[2])}
+ pkDraw();
+});
 function openV(b,u,m){
- V.b=b;V.u=u;V.m=m;V.key=false;
+ V.b=b;V.u=u;V.m=m;V.key=false;V.rg=null;V.pk=null;V.rgLast=null;
  V.cnt=unit().words.length;
  if(m==='t'||m==='e'||m==='b')newExam();
  if(!V.open){V.open=true;try{location.hash='v'}catch(_){}}
@@ -11246,13 +12565,13 @@ function closeV(){
  $('#host').classList.remove('on');document.body.style.overflow=(ST.on||CM.on)?'hidden':'';document.title='ION 단어장 Archive';
 }
 addEventListener('hashchange',()=>{if(!location.hash||location.hash==='#')closeV()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&V.open)act('close')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&V.open){if(PK.on){pkClose();return}act('close')}});
 function act(a){
  if(a==='close'){if(location.hash==='#v'){history.back()}else closeV();return}
  if(a==='print'){window.print();return}
  if(a==='xlsx'){exportXlsx();return}
  if(a==='prev'||a==='next'){
-  V.hl='';const n=book().units.length;V.u=(V.u+(a==='next'?1:n-1))%n;
+  V.hl='';V.rg=null;V.pk=null;const n=book().units.length;V.u=(V.u+(a==='next'?1:n-1))%n;
   V.cnt=unit().words.length;if(V.m==='t'||V.m==='e'||V.m==='b')newExam();draw();return}
  if(a.startsWith('mode:')){V.m=a.slice(5);if(V.m==='t'||V.m==='e'||V.m==='b')newExam();draw();return}
  if(a.startsWith('fe:')){V.fe=a.slice(3);try{localStorage.setItem('fe2',V.fe)}catch(_){}draw();return}
@@ -11263,7 +12582,7 @@ function act(a){
  if(a==='key'){V.key=!V.key;draw();return}
  if(a.startsWith('lf:')){const k=a.slice(3);V.lf=k==='0'?1:Math.min(1.5,Math.max(.6,Math.round((V.lf+(k==='+'?.1:-.1))*10)/10));try{localStorage.setItem('lf2',V.lf)}catch(_){}draw();return}
 }
-$('#us').addEventListener('change',e=>{V.hl='';V.u=+e.target.value;V.cnt=unit().words.length;if(V.m==='t'||V.m==='e'||V.m==='b')newExam();draw()});
+$('#us').addEventListener('change',e=>{V.hl='';V.rg=null;V.pk=null;V.u=+e.target.value;V.cnt=unit().words.length;if(V.m==='t'||V.m==='e'||V.m==='b')newExam();draw()});
 document.addEventListener('change',e=>{
  if(e.target.id==='cnt'){V.cnt=+e.target.value;newExam();draw()}
 });
@@ -11274,7 +12593,7 @@ function draw(){
  if(V.m==='e'&&!hasDef(u)){V.m='t';newExam()}
  if(V.m==='b'&&!hasSent(u)){V.m='t';newExam()}
  $('#be').style.display=hasDef(u)?'':'none';$('#bb').style.display=hasSent(u)?'':'none';$('#bb').classList.toggle('on',V.m==='b');
- $('#vt').textContent=`${b.name} · ${UL(b)} ${pad(u.n)}${u.t?' '+u.t:''}`;
+ $('#vt').textContent=(V.m==='t'&&scopeUnits().length>1)?`${b.name} · ${numLabel(scopeUnits())}과 REVIEW`:`${b.name} · ${UL(b)} ${pad(u.n)}${u.t?' '+u.t:''}`;
  $('#us').innerHTML=b.units.map((x,i)=>`<option value="${i}"${i===V.u?' selected':''}>${UL(b)} ${pad(x.n)}${x.t?' '+x.t:''}</option>`).join('');
  $('#bl').classList.toggle('on',V.m==='l');$('#bt').classList.toggle('on',V.m==='t');$('#be').classList.toggle('on',V.m==='e');
  if(V.m==='l'){
@@ -11290,11 +12609,12 @@ function draw(){
   $('#stage').innerHTML=examPageE();
   document.title=`${b.short} ${u.n}과 영영풀이${BANK?' 보기':''}${V.key?' 정답':''}`;
  }else{
-  $('#ctl').innerHTML=book().fmt==='cut'?`<button data-a="shuffle">다시 섞기</button><button class="tg${V.key?' on':''}" data-a="key">정답 보기</button>`:`<button data-a="shuffle">다시 섞기</button><button class="tg${V.key?' on':''}" data-a="key">정답 보기</button><span class="seg"><button data-a="fw:400" class="${V.fw==='400'?'on':''}">보통</button><button data-a="fw:700" class="${V.fw==='700'?'on':''}">굵게</button></span><span class="lb">문항</span><select id="cnt">${cntOpts().map(x=>`<option${x===V.cnt?' selected':''}>${x}</option>`).join('')}</select>`;
+  $('#ctl').innerHTML=book().fmt==='cut'?`<button data-a="shuffle">다시 섞기</button><button class="tg${V.key?' on':''}" data-a="key">정답 보기</button>`:`<button data-a="shuffle">다시 섞기</button><button class="tg${V.key?' on':''}" data-a="key">정답 보기</button><span class="seg"><button data-a="fw:400" class="${V.fw==='400'?'on':''}">보통</button><button data-a="fw:700" class="${V.fw==='700'?'on':''}">굵게</button></span>`;
   $('#stage').innerHTML=examPage();
-  document.title=`${b.short} ${u.n}과 단어 시험지${V.key?' 정답':''}`;
+  document.title=`${exTitle()} 단어 시험지${V.key?' 정답':''}`;
  }
  {let ps=document.getElementById('pgs');if(!ps){ps=document.createElement('style');ps.id='pgs';document.head.appendChild(ps)}ps.textContent=(V.m==='t'&&V.ex&&(V.ex.length>=30||book().fmt==='cut'))?'@media print{@page{size:A4 landscape;margin:0}}':''}
+ rgDraw();
  scale();
 }
 function scale(){
@@ -11369,7 +12689,7 @@ function examPage(){
   const en=q.g==='en'?cell(q.en,0,WE):`<div class="c${V.key?' ans':''}" style="font-size:${fitF(q.en,WE,rp-6,fx,10,1.2)}px">${V.key?esc(q.en):''}</div>`;
   const ko=q.g==='ko'?cell(q.ko,0,WK):`<div class="c${V.key?' ans':''}" style="font-size:${fitF(q.ko,WK,rp-6,fx,10,1.2)}px">${V.key?esc(q.ko):''}</div>`;
   return `<div class="xr"><div>${i+1}</div>${en}${ko}</div>`}).join('');
- return `<div class="page xp" id="pg" style="--fw:${V.fw};--sw:${V.fw==='700'?0:.35}px"><h1 class="xt">${esc(b.short)} ${u.n}과${V.key?'<em>정답</em>':''}</h1>
+ return `<div class="page xp" id="pg" style="--fw:${V.fw};--sw:${V.fw==='700'?0:.35}px"><h1 class="xt">${esc(exTitle())}${V.key?'<em>정답</em>':''}</h1>
  <div class="xhd"><div>반</div><div></div><div>이름</div><div></div><div>점수</div><div class="sc">/ ${n}</div></div>
  <div class="xtb" style="--rh:${rh}mm;--fx:${fx}px"><div class="xr hd"><div></div><div class="c">English</div><div class="c">Korean</div></div>${rows}</div>${examLines(n,rh)}</div>`;
 }
@@ -11385,7 +12705,7 @@ function examPageL(){
   return `<div class="yr" style="left:${x0}mm;top:${y2+hh+j*rh}mm;height:${rh}mm;grid-template-columns:${WN}mm ${WE}mm ${WK}mm"><div style="font-size:${fn}px">${i+1}</div><div class="c${q.g==='ko'&&V.key?' ans':''}" style="font-size:${fitF(q.en,(WE-3)*MM,rp-6,fe,8,1.2)}px">${en}</div><div class="c${q.g==='en'&&V.key?' ans':''}" style="font-size:${fitF(q.ko,(WK-3)*MM,rp-6,fk,8,1.2)}px">${ko}</div></div>`}).join('');
  const hdr=x0=>`<div class="yh" style="left:${x0}mm;top:${y2}mm;height:${hh}mm;grid-template-columns:${WN}mm ${WE}mm ${WK}mm"><div></div><div>English</div><div>Korean</div></div>`;
  const bx=(x0,d,lab,top,fs)=>lab.map((s,i)=>s===null?'':`<div class="yb" style="left:${x0+d[i]}mm;width:${d[i+1]-d[i]}mm;top:${GL.y1}mm;height:${GL.bh}mm;font-size:${fs[i]}px;${i===lab.length-1&&top?'justify-content:center;':''}">${s}</div>`).join('');
- return `<div class="page xp xl" id="pg" style="--fw:${V.fw};--sw:${V.fw==='700'?0:.35}px"><h1 class="xt" style="position:absolute;left:0;right:0;top:4.72mm;height:10.78mm;line-height:10.78mm;font-size:22.2px">${esc(b.short)} ${u.n}과${V.key?'<em>정답</em>':''}</h1>
+ return `<div class="page xp xl" id="pg" style="--fw:${V.fw};--sw:${V.fw==='700'?0:.35}px"><h1 class="xt" style="position:absolute;left:0;right:0;top:4.72mm;height:10.78mm;line-height:10.78mm;font-size:22.2px">${esc(exTitle())}${V.key?'<em>정답</em>':''}</h1>
  ${bx(xs[0],[0,19.9,33.28,65.36,tw],['반','','한/영 이름',''],0,[17.7,17.7,17.7,17.7])}${bx(xs[1],[0,33.28,tw],['점수',`/ ${n}`],1,[24.4,24.4])}
  ${hdr(xs[0])}${hdr(xs[1])}${col(0,nl,xs[0],12.2)}${col(nl,nr,xs[1],12.2)}${examLinesL(nl,nr,rh)}</div>`;
 }
@@ -11405,7 +12725,7 @@ function examPageC(){
  const tb=x0=>ex.map((q,i)=>{
   const given=q.g==='en'?q.en:q.ko,ans=q.g==='en'?q.ko:q.en;
   return `<div class="yr cr" style="left:${x0}mm;top:${y+i*rh}mm;height:${rh}mm;grid-template-columns:${cx[1]}mm ${cx[2]-cx[1]}mm ${tw-cx[2]}mm"><div>${i+1}</div><div>${esc(given)}</div><div class="${V.key?'ans':''}">${V.key?esc(ans):''}</div></div>`}).join('');
- const ti=x0=>`<h1 class="ct" style="left:${x0}mm;top:${y-13.4}mm;font-size:${CT.ts}px">${esc(b.cut||b.short)} VOCA TEST ${u.n}</h1>`;
+ const ti=x0=>`<h1 class="ct" style="left:${x0}mm;top:${y-13.4}mm;font-size:${CT.ts}px">${esc(b.cut||b.short)} VOCA TEST ${exNo()}${scopeUnits().length>1?' REVIEW':''}</h1>`;
  return `<div class="page xp xl cut" id="pg" style="--cf:${CT.cf}px">${ti(xs[0])}${ti(xs[1])}${tb(xs[0])}${tb(xs[1])}${examLinesC()}</div>`;
 }
 
@@ -12314,6 +13634,31 @@ document.addEventListener('keydown',e=>{
 });
 const _stAct5=stAct;
 stAct=function(a){if(a==='game'){ST.menu=false;gmOpen();return}return _stAct5(a)};
+
+<\/script>
+<script>
+/* ===== v6: 학생 개별 학습 (포털 연동) ===== */
+const STU={on:false,asg:null};
+window.addEventListener('message',function(e){const d=e.data;if(!d||d.t!=='ion-student')return;
+ const bi=B.findIndex(b=>b.id===d.book);
+ if(bi<0){try{parent.postMessage({t:'ion-stu-err',msg:'단어장을 찾을 수 없어요'},'*')}catch(_){}return}
+ STU.on=true;STU.asg=d.asg;document.body.classList.add('stu');
+ let ui=B[bi].units.findIndex(u=>u.n===d.unit);if(ui<0)ui=0;
+ openStudy(bi,ui);requestAnimationFrame(function(){requestAnimationFrame(function(){try{parent.postMessage({t:'ion-stu-ready'},'*')}catch(_){}})})});
+function stuHome(){try{parent.postMessage({t:'ion-stu-home'},'*')}catch(_){}}
+(function(){
+ const _sa=stAct;stAct=function(a){if(STU.on&&a==='back'){stuHome();return}return _sa.apply(this,arguments)};
+ const _cs=closeStudy;closeStudy=function(){if(STU.on){stuHome();return}return _cs.apply(this,arguments)};
+ const _qb=xqBegin;xqBegin=function(){QZ._sent=false;return _qb.apply(this,arguments)};
+ const _qd=xqDraw;xqDraw=function(){
+  const r=_qd.apply(this,arguments);
+  if(STU.on&&QZ.phase==='result'&&!QZ._sent){QZ._sent=true;
+   const total=QZ.items.length,ok=QZ.res.filter(x=>x&&x.ok).length;
+   const wrong=QZ.items.filter((it,i)=>!(QZ.res[i]&&QZ.res[i].ok)).map(it=>it.en);
+   try{parent.postMessage({t:'ion-stu-result',kind:QZ.kind==='test'?'test':'quiz',score:ok,total:total,seconds:Math.round((Date.now()-QZ.t0)/1000),detail:{wrong:wrong,mode:QZ.cfg.mode,dir:QZ.cfg.dir}},'*')}catch(_){}
+  }
+  return r};
+})();
 
 <\/script>
 <script>
