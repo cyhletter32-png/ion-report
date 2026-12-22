@@ -4919,9 +4919,27 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     const fr = document.getElementById('studyFrame'), d = e.data;
     if(!fr || e.source !== fr.contentWindow || !d || typeof d !== 'object') return;
     if(d.t === 'ion-ai-hello'){
-      let ok = false;
-      try{ if(!(typeof SP !== 'undefined' && SP.slug)){ const r = await sb.auth.getSession(); ok = !!(r.data && r.data.session); } }catch(_){}
-      try{ e.source.postMessage({t:'ion-ai-cap', ok}, '*'); }catch(_){}
+      let ok = false, grade = false;
+      const stuMode = (typeof SP !== 'undefined' && SP.slug), slug = (stuMode && !SP.local) ? SP.slug : '';
+      try{ if(!stuMode){ const r = await sb.auth.getSession(); ok = !!(r.data && r.data.session); } }catch(_){}
+      grade = ok || !!slug;        // AI 채점: 선생님 또는 (서버 모드의) 학생 링크
+      try{ e.source.postMessage({t:'ion-ai-cap', ok, grade}, '*'); }catch(_){}
+      return;
+    }
+    if(d.t === 'ion-ai-grade'){
+      let out;
+      try{
+        const stuMode = (typeof SP !== 'undefined' && SP.slug), slug = (stuMode && !SP.local) ? SP.slug : '';
+        let teacher = false;
+        try{ if(!stuMode){ const r = await sb.auth.getSession(); teacher = !!(r.data && r.data.session); } }catch(_){}
+        if(!teacher && !slug) throw new Error('AI 채점을 쓸 수 없어요.');
+        const body = Object.assign({}, d.payload, {mode:'grade'}); if(!teacher) body.slug = slug;
+        const r = await sb.functions.invoke('super-action', {body});
+        if(r.error) throw new Error(r.error.message || 'AI 채점 실패');
+        if(r.data && r.data.error) throw new Error(r.data.error);
+        out = {ok:true, data:r.data};
+      }catch(err){ out = {ok:false, error:String(err && err.message || err)}; }
+      try{ e.source.postMessage(Object.assign({t:'ion-ai-result', id:d.id}, out), '*'); }catch(_){}
       return;
     }
     if(d.t === 'ion-ai-extract'){
@@ -4929,7 +4947,7 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
       try{
         const ss = await sb.auth.getSession();
         if(!(ss.data && ss.data.session)) throw new Error('선생님 로그인이 필요합니다.');
-        const r = await sb.functions.invoke('extract-words', {body: d.payload});
+        const r = await sb.functions.invoke('super-action', {body: d.payload});
         if(r.error){
           let m = r.error.message || 'AI 호출에 실패했습니다.';
           try{ const j = await r.error.context.json(); if(j && j.error) m = j.error; }catch(_){}
@@ -14016,15 +14034,15 @@ document.addEventListener('input',e=>{if(e.target.id==='et'||e.target.id==='ep'|
 document.addEventListener('change',async e=>{if(e.target.id==='ef'&&e.target.files[0]&&/\.xlsx$/i.test(e.target.files[0].name)){const f=e.target.files[0];e.target.value='';try{const t=await xlsxToText(f),ta=$('#et');if(!t)throw 0;ta.value=(ta.value?ta.value.replace(/\s*$/,'\n'):'')+t;if(!/^#/m.test(t)&&t.split('\n').length<=40)$('#ep').value=0;const nm=$('#en');if(!nm.value)nm.value=f.name.replace(/\.xlsx$/i,'');edPv()}catch(_){NOTE('엑셀 파일을 읽지 못했습니다. 첫 열에 영어, 둘째 열에 뜻이 있는 .xlsx 파일인지 확인해 주세요.')}return}
 if(e.target.id==='ef'&&e.target.files[0]){const f=e.target.files[0],fr=new FileReader();fr.onload=()=>{const ta=$('#et');ta.value=(ta.value?ta.value.replace(/\s*$/,'\n'):'')+String(fr.result).replace(/^﻿/,'');edPv()};fr.readAsText(f)}});
 /* ===== AI 단어 추출 (선생님 전용, Gemini · Supabase Edge Function) ===== */
-let AIOK=false;const AIP={};let AIN=0;
+let AIOK=false,AIGR=false;const AIP={};let AIN=0;
 function AICAP(){try{if(parent!==window)parent.postMessage({t:'ion-ai-hello'},'*')}catch(_){}}
 addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;
- if(d.t==='ion-ai-cap')AIOK=!!d.ok;
+ if(d.t==='ion-ai-cap'){AIOK=!!d.ok;AIGR=!!d.grade}
  if(d.t==='ion-ai-result'&&AIP[d.id]){const q=AIP[d.id];delete AIP[d.id];d.ok?q.res(d.data):q.rej(new Error(d.error||'AI 호출에 실패했습니다.'))}});
 AICAP();
-function aiCall(payload){return new Promise((res,rej)=>{const id=++AIN;AIP[id]={res,rej};
- try{parent.postMessage({t:'ion-ai-extract',id,payload},'*')}catch(e){delete AIP[id];rej(e);return}
- setTimeout(()=>{if(AIP[id]){delete AIP[id];rej(new Error('응답이 너무 오래 걸려요. 잠시 후 다시 시도해 주세요.'))}},120000)})}
+function aiCall(payload,type,ms){return new Promise((res,rej)=>{const id=++AIN;AIP[id]={res,rej};
+ try{parent.postMessage({t:type||'ion-ai-extract',id,payload},'*')}catch(e){delete AIP[id];rej(e);return}
+ setTimeout(()=>{if(AIP[id]){delete AIP[id];rej(new Error('응답이 너무 오래 걸려요. 잠시 후 다시 시도해 주세요.'))}},ms||120000)})}
 const AIMAX=8*1024*1024;
 function aiB64(buf){let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
 async function aiImg(file){const bm=await createImageBitmap(file),M=1800,r=Math.min(1,M/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(bm.width*r));c.height=Math.max(1,Math.round(bm.height*r));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]}
@@ -14130,6 +14148,31 @@ const xnK=s=>String(s==null?'':s).normalize('NFC').toLowerCase().replace(/[\s​
 const xnE=s=>String(s==null?'':s).normalize('NFC').toLowerCase().replace(/[’‘´`]/g,"'").replace(/\s+/g,' ').replace(/^[\s.!?,]+|[\s.!?,]+$/g,'');
 function xKoAcc(ko){const set=new Set();xsplit(ko).forEach(p=>xvar(p).forEach(v=>{const n=xnK(v);if(n)set.add(n)}));xvar(ko).forEach(v=>{const n=xnK(v);if(n)set.add(n)});return set}
 function xEnAcc(en){const set=new Set();set.add(xnE(en));String(en).split(/\s*[\/;]\s*/).forEach(p=>xvar(p).forEach(v=>{const n=xnE(v);if(n)set.add(n)}));return set}
+/* ---- AI 채점 기준 (exam-lab 과 동일): 영→한 주관식에서 로컬이 오답이면 → 일부 일치(품사 같을 때) → AI O/X 재채점 → 품사 다르면 오답 ---- */
+function xNormG(x){return String(x||'').toLowerCase().replace(/[.,!?;:'"]/g,'').replace(/\s+/g,' ').trim()}
+function xPos(t){
+ t=String(t||'').trim();if(!t)return '';
+ const first=t.split(/[,;·/]/)[0].trim();
+ if(/(하다|되다|시키다|짓다|하기|이다)$/.test(first))return 'v';
+ if(/(흘리다|부르다|먹다|가다|오다|쓰다|보다|주다|받다|사다|팔다|입다|자다|앉다|서다|살다|죽다|웃다|울다|열다|닫다|넣다|빼다|찾다|잃다|만들다|기르다|나르다|끌다|밀다|던지다|잡다|놓다|배우다|가르치다|묻다|답하다)$/.test(first))return 'v';
+ if(/다$/.test(first))return 'v';
+ if(/(한|는|운|던|스러운|로운|적인|없는|있는)$/.test(first))return 'a';
+ return 'n';
+}
+function xPosMatch(c,a){const pc=xPos(c),pa=xPos(a);if(!pc||!pa)return true;return pc===pa}
+function xqLocal(it,val){ /* {ok, ask}: ask=true 면 AI 재채점 대상 */
+ val=String(val==null?'':val).trim();if(!val)return{ok:false,ask:false};
+ if(xqGrade(it,val))return{ok:true,ask:false};
+ if(it.dir!=='ek')return{ok:false,ask:false};
+ const a=xNormG(val),c=xNormG(it.ko);
+ if(a&&c&&(c.indexOf(a)>=0||a.indexOf(c)>=0)&&xPosMatch(it.ko,val))return{ok:true,ask:false};
+ return{ok:false,ask:true};
+}
+async function xqAI(it,val){ /* true = AI 가 같은 뜻으로 인정 (품사 불일치면 false) */
+ if(!AIGR)return false;
+ try{const r=await aiCall({word:it.en||'',correct:it.ko||'',ans:String(val).trim()},'ion-ai-grade',12000);
+  return !!(r&&r.ok===true&&xPosMatch(it.ko,val))}catch(_){return false}
+}
 function xqGrade(it,val){
  val=String(val==null?'':val).trim();if(!val)return false;
  if(it.dir==='ke'){const a=xEnAcc(it.en);if(a.has(xnE(val)))return true;return xnE(val).replace(/\s+/g,'')!==''&&[...a].some(x=>x.replace(/\s+/g,'')===xnE(val).replace(/\s+/g,''))}
@@ -14264,13 +14307,23 @@ function xqAuto(){ /* 정답이면 잠깐 보여주고 자동으로 다음 문�
  clearTimeout(QZ.tm);const i=QZ.i,it=QZ.items[i];
  QZ.tm=setTimeout(()=>{if(QZ.on&&QZ.phase==='q'&&QZ.vi==null&&QZ.i===i&&QZ.fb)xqNext()},it&&it.dir==='ke'?1900:1300);
 }
-function xqRecord(ok,given){
- const it=QZ.items[QZ.i];QZ.res[QZ.i]={ok,given,pk:QZ.pick};xqMark(it,ok);QZ.fb=true;xqDraw();
+function xqRecord(ok,given,ai){
+ const it=QZ.items[QZ.i];QZ.res[QZ.i]={ok,given,pk:QZ.pick,ai:!!ai};xqMark(it,ok);QZ.fb=true;xqDraw();
  if(QZ.kind==='test')return;
  if(ok){if(it.dir==='ke')speak(it.en);xqAuto()}else xqBuzz(); /* 한→영은 맞췄을 때 영어 발음, 틀리면 경고음 */
 }
 function xqPick(idx){if(QZ.fb||QZ.vi!=null)return;const it=QZ.items[QZ.i];if(!it||!it.opts||!it.opts[idx])return;QZ.pick=idx;xqRecord(!!it.opts[idx].ok,it.opts[idx].t)}
-function xqSubmit(val){if(QZ.fb||QZ.vi!=null)return;const it=QZ.items[QZ.i];if(!it)return;xqRecord(xqGrade(it,val),String(val||'').trim())}
+async function xqSubmit(val){
+ if(QZ.fb||QZ.vi!=null||QZ.grading)return;const it=QZ.items[QZ.i];if(!it)return;
+ const given=String(val||'').trim(),L=xqLocal(it,given);
+ if(!L.ask){xqRecord(L.ok,given);return}
+ const items=QZ.items,i=QZ.i;QZ.grading=true;
+ const tm=setTimeout(()=>{const w=$('#qz .xqw');if(w&&!$('#xaig')){const d=document.createElement('div');d.id='xaig';d.className='xfb';d.style.cssText='background:#eef2ff;color:#4338ca';d.innerHTML='<b>AI 채점 중…</b>';w.appendChild(d)}},200);
+ const ok=await xqAI(it,given);
+ clearTimeout(tm);QZ.grading=false;const g=$('#xaig');if(g)g.remove();
+ if(!QZ.on||QZ.items!==items||QZ.i!==i||QZ.fb||QZ.phase!=='q')return;
+ xqRecord(ok,given,ok)
+}
 function xqWrongIdx(){return QZ.items.map((_,i)=>i).filter(i=>!(QZ.res[i]&&QZ.res[i].ok))}
 function xqNext(){
  clearTimeout(QZ.tm);QZ.vi=null;
@@ -14296,10 +14349,20 @@ function xqRetryHTML(){
  const b=B[ST.bi],n=xqWrongIdx().length,r=QZ.round||1;
  return xqHead('단어 퀴즈 · 틀린 문제 다시',esc(b.name))+`<div class="xs"><div class="xqw"><div class="xsum" style="text-align:center;padding:36px 20px;background:#fff;border-radius:18px;box-shadow:0 2px 14px rgba(40,50,90,.08)"><h3 style="margin:0 0 8px;font-size:22px">${r===1?'다 풀었어요':r+'번째 도전 끝'}</h3><p style="margin:0 0 22px;color:#586380;font-size:16px">틀린 문제 <b style="color:#FF5C5C">${n}개</b>만 다시 풀어 볼게요</p><button class="xbtn pri" data-q="loop">다시 풀기 <kbd>Enter</kbd></button></div></div></div>`;
 }
-function xqGradeAll(){
+async function xqGradeAll(){
+ if(QZ.grading)return;
  const un=QZ.ans.filter(v=>!String(v).trim()).length;
  if(un&&!QZ.conf){QZ.conf=true;const g=$('#qz .xgo');if(g)g.textContent=`미작성 ${un}문제 · 그래도 제출`;return}
- QZ.items.forEach((it,i)=>{const ok=xqGrade(it,QZ.ans[i]);QZ.res[i]={ok,given:String(QZ.ans[i]||'').trim()};xqMark(it,ok)});
+ const items=QZ.items,R=items.map((it,i)=>{const v=String(QZ.ans[i]||'').trim(),L=xqLocal(it,v);return{ok:L.ok,given:v,ask:L.ask,ai:false}});
+ const todo=R.map((r,i)=>r.ask?i:-1).filter(i=>i>=0);
+ if(todo.length&&AIGR){
+  QZ.grading=true;let done=0;const btn=$('#qz .xgo');const say=()=>{const b=$('#qz .xgo');if(b){b.disabled=true;b.textContent=`AI 채점 중… (${done}/${todo.length})`}};say();
+  let k=0;const worker=async()=>{while(k<todo.length){const i=todo[k++];const ok=await xqAI(items[i],R[i].given);if(ok){R[i].ok=true;R[i].ai=true}done++;say()}};
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  QZ.grading=false;
+  if(!QZ.on||QZ.items!==items||QZ.phase!=='paper')return;
+ }
+ items.forEach((it,i)=>{QZ.res[i]={ok:R[i].ok,given:R[i].given,ai:R[i].ai};xqMark(it,R[i].ok)});
  QZ.phase='result';QZ.conf=false;xqDraw();
 }
 const xqLabel=it=>it.dir==='ek'?'영어 → 한글':'한글 → 영어';
@@ -14334,7 +14397,7 @@ function xqQuizHTML(){
   ans=`<div style="margin-top:20px"><input class="xin${FB?(r.ok?' ok':' no'):''}" id="xin" type="text" ${ek?'':'lang="en" '}autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${ek?'뜻을 입력하세요':'영어 단어를 입력하세요'}" value="${FB?esc(r.given):''}"${FB?' readonly':''}>`+(FB?'':`<div class="xnext"><button class="xbtn pri" data-q="submit">확인</button></div>`)+`</div>`;
  }
  let fb='';
- if(FB){const cor=ek?it.ko:it.en;fb=`<div class="xfb ${r.ok?'ok':'no'}">${r.ok?XI.chk.replace('<svg','<svg width="20" height="20"')+'정답입니다':XI.x.replace('<svg','<svg width="18" height="18"')+'오답 · 정답:'} ${r.ok?`<em>${esc(cor)}</em>`:`<em>${esc(cor)}</em>`}</div><div class="xnext">${VW?'<button class="xbtn pri" data-q="resume">이어서 풀기 <kbd>Enter</kbd></button>':`<button class="xbtn pri" data-q="next">${QZ.i+1>=n?'결과 보기':'다음 문제'} <kbd>Enter</kbd></button>`}</div>`}
+ if(FB){const cor=ek?it.ko:it.en;fb=`<div class="xfb ${r.ok?'ok':'no'}">${r.ok?XI.chk.replace('<svg','<svg width="20" height="20"')+(r.ai?'같은 뜻으로 인정 · 정답:':'정답입니다'):XI.x.replace('<svg','<svg width="18" height="18"')+'오답 · 정답:'} ${r.ok?`<em>${esc(cor)}</em>`:`<em>${esc(cor)}</em>`}</div><div class="xnext">${VW?'<button class="xbtn pri" data-q="resume">이어서 풀기 <kbd>Enter</kbd></button>':`<button class="xbtn pri" data-q="next">${QZ.i+1>=n?'결과 보기':'다음 문제'} <kbd>Enter</kbd></button>`}</div>`}
  return xqHead('단어 퀴즈 · '+(it.mode==='mc'?'객관식':'주관식'),esc(b.name))+`<div class="xs"><div class="xqw"><div class="xqtop"><span>진행</span><span><b>${K+1}</b> / ${n}</span></div>${xqSegBar(n,K)}
   <div class="xqcard"><span class="dtag ${it.dir}">${xqLabel(it)}</span>${prompt}</div>${ans}${fb}</div></div>`;
 }
@@ -14354,7 +14417,7 @@ function xqResultHTML(){
  const col=pct>=80?'#18AE79':pct>=60?'#4255FF':'#FF5C5C';
  const row=i=>{
   const it=QZ.items[i],r=QZ.res[i]||{ok:false,given:''},e=it.dir==='ek',cor=e?it.ko:it.en;
-  return `<div class="rr ${r.ok?'ok':'no'}"><span class="mk">${r.ok?XI.chk:XI.x}</span><span class="rw${e?' en':''}">${esc(e?it.en:it.ko)}</span><span class="ra">${r.ok?esc(cor):`<b>${esc(cor)}</b>`}</span>${r.ok?'':`<span class="rg">${r.given?`내 답 <s>${esc(r.given)}</s>`:'무응답'}</span>`}<span class="rd ${it.dir}">${e?'영→한':'한→영'}</span></div>`};
+  return `<div class="rr ${r.ok?'ok':'no'}"><span class="mk">${r.ok?XI.chk:XI.x}</span><span class="rw${e?' en':''}">${esc(e?it.en:it.ko)}</span><span class="ra">${r.ok?esc(cor)+(r.ai?` <small style="color:#4255FF;font-weight:600">AI 인정 · 내 답 ${esc(r.given)}</small>`:''):`<b>${esc(cor)}</b>`}</span>${r.ok?'':`<span class="rg">${r.given?`내 답 <s>${esc(r.given)}</s>`:'무응답'}</span>`}<span class="rd ${it.dir}">${e?'영→한':'한→영'}</span></div>`};
  const order=QZ.items.map((_,i)=>i),bad=order.filter(i=>!(QZ.res[i]&&QZ.res[i].ok)),good=order.filter(i=>QZ.res[i]&&QZ.res[i].ok);
  return xqHead(QZ.kind==='test'?'시험 결과':'퀴즈 결과',esc(b.name))+`<div class="xs"><div class="xr2">
   <aside class="xr2s"><div class="xr2r"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="32" fill="none" stroke="#E9ECF6" stroke-width="8"/><circle cx="38" cy="38" r="32" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${pct}</b></div>
