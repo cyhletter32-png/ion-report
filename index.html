@@ -12115,8 +12115,8 @@ h1{margin:6px 0 14px;font-size:40px;letter-spacing:-.02em}
 
 .cut{font-family:Calibri,"Malgun Gothic","맑은 고딕","Noto Sans KR",Arial,sans-serif;font-weight:400;-webkit-text-stroke:0}
 .cut .ct{position:absolute;top:22mm;width:117.05mm;margin:0;text-align:center;font:900 1em/1 "Arial Black",Arial,sans-serif;height:12mm;display:flex;align-items:center;justify-content:center;top:22.4mm}
-.cut .cr>*{align-items:center;justify-content:flex-start;text-align:left;padding:0 1.9mm;font-size:var(--cf,14.67px);line-height:1.25}
-.cut .cr>*:first-child{font-weight:700;justify-content:center;padding:0}
+.cut .cr>*{align-items:center;justify-content:center;text-align:center;padding:0 1.9mm;font-size:var(--cf,14.67px);line-height:1.25}
+.cut .cr>*:first-child{font-weight:500;justify-content:center;padding:0}
 .cut .cr .ans{color:#b3261e}
 
 @media print{
@@ -12298,14 +12298,14 @@ h1{font-size:32.5px;margin:6px 0 12px}
 .xlh{display:flex;align-items:center;gap:14px;padding:16px 28px 8px;flex:none}
 .pg{flex:1;min-width:0}
 .pg .row{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:#6B7A90;margin-bottom:8px}.pg .row b{color:#16233A}
-.xr2{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;width:min(900px,100%);margin:0 auto;padding:20px 0 40px}
-.xr2s{background:#fff;border-radius:16px;padding:22px 16px;text-align:center;align-self:start;position:sticky;top:16px;box-shadow:0 2px 14px rgba(40,50,90,.07)}
+.xr2{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;width:min(1000px,100%);margin:0 auto;padding:28px 0 48px}
+.xr2s{background:#fff;border-radius:16px;padding:28px 20px;text-align:center;align-self:start;position:sticky;top:16px;box-shadow:0 2px 14px rgba(40,50,90,.07)}
 .xr2r{position:relative;width:96px;height:96px;margin:0 auto 10px}.xr2r svg{width:96px;height:96px;transform:rotate(-90deg)}.xr2r b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#2E3856}
 .xr2s h3{margin:0;font-size:18px;color:#2E3856}.xr2s p{margin:4px 0 0;font-size:13px;color:#939BB4}.xr2s p.sub{color:#586380;font-size:12px;margin-top:6px}
-.xr2b{display:flex;flex-direction:column;gap:8px;margin-top:16px}.xr2b .xbtn{width:100%;justify-content:center}
-.xr2c{display:flex;gap:8px;margin-bottom:10px}.xr2c span{background:#fff;border-radius:99px;padding:6px 14px;font-size:13px;color:#586380}.xr2c b{color:#2E3856;font-weight:700;margin-left:2px}.xr2c b.no{color:#FF5C5C}.xr2c b.ok{color:#18AE79}
-.xr2h{font-size:12.5px;color:#939BB4;font-weight:600;margin:14px 2px 6px}
-.rr{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:6px;box-shadow:0 1px 6px rgba(40,50,90,.05)}
+.xr2b{display:flex;flex-direction:column;gap:10px;margin-top:22px}.xr2s{width:auto;min-width:0;box-sizing:border-box;border:0;display:block}.xr2b .xbtn{width:100%;justify-content:center;box-sizing:border-box}
+.xr2c{display:flex;gap:10px;margin-bottom:14px}.xr2c span{background:#fff;border-radius:99px;padding:6px 14px;font-size:13px;color:#586380}.xr2c b{color:#2E3856;font-weight:700;margin-left:2px}.xr2c b.no{color:#FF5C5C}.xr2c b.ok{color:#18AE79}
+.xr2h{font-size:12.5px;color:#939BB4;font-weight:600;margin:20px 2px 10px}
+.rr{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:10px;box-shadow:0 1px 6px rgba(40,50,90,.05)}
 .rr.no{box-shadow:inset 3px 0 0 #FF5C5C,0 1px 6px rgba(40,50,90,.05)}
 .rr .mk{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}.rr.ok .mk{background:#18AE79}.rr.no .mk{background:#FF5C5C}.rr .mk svg{width:13px;height:13px}
 .rr .rw{font-weight:600;color:#2E3856;font-size:15px;min-width:110px}.rr .rw.en{font-family:var(--font-voice,Georgia,serif);font-size:16px}
@@ -13722,11 +13722,13 @@ function examLinesC(){
 }
 function examPageC(){
  CT.n=V.ex.length;CT.rh=CT.n>10?(185-CT.y)/CT.n:(CT.r10||13.41);const b=book(),u=unit(),ex=V.ex,{y,rh,xs,cx,tw}=CT;V.lnf=()=>examLinesC();
+ const fz=t=>/[가-힣]/.test(t)?'calc(var(--cf) * .9)':'calc(var(--cf) * 1.12)';
  const tb=x0=>ex.map((q,i)=>{
   const given=q.g==='en'?q.en:q.ko,ans=q.g==='en'?q.ko:q.en;
-  return `<div class="yr cr" style="left:${x0}mm;top:${y+i*rh}mm;height:${rh}mm;grid-template-columns:${cx[1]}mm ${cx[2]-cx[1]}mm ${tw-cx[2]}mm"><div>${i+1}</div><div>${esc(given)}</div><div class="${V.key?'ans':''}">${V.key?esc(ans):''}</div></div>`}).join('');
+  return `<div class="yr cr" style="left:${x0}mm;top:${y+i*rh}mm;height:${rh}mm;grid-template-columns:${cx[1]}mm ${cx[2]-cx[1]}mm ${tw-cx[2]}mm"><div>${i+1}</div><div style="font-size:${fz(given)}">${esc(given)}</div><div class="${V.key?'ans':''}" style="font-size:${fz(ans)}">${V.key?esc(ans):''}</div></div>`}).join('');
  const ti=x0=>`<h1 class="ct" style="left:${x0}mm;top:${y-13.4}mm;font-size:${CT.ts}px">${esc(b.cut||b.short)} VOCA TEST ${exNo()}${scopeUnits().length>1?' REVIEW':''}</h1>`;
- return `<div class="page xp xl cut" id="pg" style="--cf:${CT.cf}px">${ti(xs[0])}${ti(xs[1])}${tb(xs[0])}${tb(xs[1])}${examLinesC()}</div>`;
+ const cf=Math.min(19,Math.max(CT.cf,rh*MM*.4));
+ return `<div class="page xp xl cut" id="pg" style="--cf:${cf.toFixed(2)}px">${ti(xs[0])}${ti(xs[1])}${tb(xs[0])}${tb(xs[1])}${examLinesC()}</div>`;
 }
 
 
