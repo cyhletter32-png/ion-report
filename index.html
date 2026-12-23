@@ -12316,7 +12316,8 @@ h1{margin:6px 0 14px;font-size:40px;letter-spacing:-.02em}
 .u.bkr{cursor:pointer;border-radius:8px}.u.bkr:hover{background:#f5f7fb}.u.bkr:hover .ui b{color:#2443c9}
 .cmsg{margin-top:28px;color:#9aa0a8;font-size:17px}
 .nv.add{border:1px dashed #b9c2d2;color:#4b5563;justify-content:center;gap:6px;font-size:17px;margin-top:6px}.nv.add:hover{background:#eaeef4}
-.cst{margin:6px 4px 0;text-align:center;font-size:11px;color:#8a94a6}.cst.bad{color:#d14343;font-weight:600}
+.page h1.ct[contenteditable]{outline:none;cursor:text}@media screen{.page h1.ct[contenteditable]:hover{box-shadow:0 0 0 1.5px #c9d4ea;border-radius:4px}.page h1.ct[contenteditable]:focus{box-shadow:0 0 0 2px #7aa2f7;border-radius:4px}}
+.cst{cursor:pointer;margin:6px 4px 0;text-align:center;font-size:11px;color:#8a94a6}.cst.bad{color:#d14343;font-weight:600}
 .bk{display:flex;gap:6px;padding:6px 4px 0}.bk button{flex:1;font:inherit;font-size:13.5px;border:0;background:none;color:#8a93a1;cursor:pointer;padding:6px;border-radius:8px}.bk button:hover{background:#eaeef4;color:#374151}
 .pn{position:relative}.cbt{display:flex;gap:6px;justify-content:flex-end;margin:0 0 22px}
 .cbt button,.edb button.sec{font:inherit;font-size:15px;font-weight:600;padding:8px 16px;border-radius:9px;border:1px solid #cdd5e0;background:#fff;color:#374151;cursor:pointer}.cbt button:hover{background:#f3f5f9}.cbt button.dg{color:#b91c1c}.dlg{position:fixed;inset:0;background:#0f172a66;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}.dlc{background:#fff;border-radius:16px;padding:26px 26px 20px;width:min(420px,100%);box-shadow:0 20px 60px #0004}.dlm{font-size:16px;line-height:1.6;white-space:pre-line;color:#1f2937;margin-bottom:22px}.dlb{display:flex;justify-content:flex-end;gap:8px}.dlb button{font:inherit;font-size:15px;font-weight:600;padding:9px 20px;border-radius:10px;border:1px solid #cdd5e0;background:#fff;color:#374151;cursor:pointer}.dlb .gob2{background:#1f3a5f;color:#fff;border-color:#1f3a5f}.dlb .dgb{background:#b91c1c;color:#fff;border-color:#b91c1c}.cbt button.pr{background:#1f3a5f;color:#fff;border-color:#1f3a5f}.cbt button.pr:hover{background:#2a4a78}
@@ -13478,7 +13479,7 @@ function zipStore(files){
 V.dir=(()=>{try{return localStorage.getItem('ion_dir')||'mix'}catch(_){return 'mix'}})(); /* mix 섞어서 · mean 뜻 시험(영어 보고 뜻 쓰기) · spell 스펠링 시험(뜻 보고 영어 쓰기) */
 const DIRS=[['mix','섞어서','홀수는 영어·짝수는 뜻을 보여 줌'],['mean','뜻 시험','영어를 보고 뜻 쓰기'],['spell','스펠링 시험','뜻을 보고 영어 스펠링 쓰기']];
 const dirSeg=attr=>`<span class="dsg">${DIRS.map(([k,l,t])=>`<button type="button" ${attr}="d:${k}" title="${t}" class="${V.dir===k?'on':''}">${l}</button>`).join('')}</span>`;
-const cutOn=n=>book().fmt==='cut'||(n>0&&n<=10);
+const cutOn=n=>book().fmt==='cut'||(!!book().custom&&n>0&&n<=10);
 function dirList(n,cut){return V.dir==='mean'?Array(n).fill('en'):V.dir==='spell'?Array(n).fill('ko'):cut?shuffle([...Array(n)].map((_,i)=>i<n/2?'en':'ko')):[...Array(n)].map((_,i)=>i%2?'ko':'en')}
 function setDir(d){V.dir=d;try{localStorage.setItem('ion_dir',d)}catch(_){}RV.__dir=d;rvPush();if(V.ex&&V.m==='t'){const g=dirList(V.ex.length,cutOn(V.ex.length));V.ex.forEach((q,i)=>{q.g=g[i]})}draw()}
 V.cntUser=false;V.bm=false;V.set=false;V.rg=null;V.pk=null;V.rgLast=null; /* bm: 단어 묶기 켜짐 ·  rg: 고른 과(index 배열, null이면 현재 과 하나) · pk: 직접 고른 단어 {과index:[단어index…]} */
@@ -13837,13 +13838,24 @@ function examLinesC(){
   for(let k=1;k<n;k++)ls.push([x0,y+k*rh,x0+tw,y+k*rh,'t'])});
  return linesSvg(ls,297,210,LWC);
 }
+/* 시험지 제목: 기본값 + 직접 수정(책별로 저장, 번호 자리는 {n}) */
+const TTK='ion_ttl';
+function ttlMap(){try{return JSON.parse(localStorage.getItem(TTK)||'{}')||{}}catch(_){return{}}}
+function examTitle(b){const t=ttlMap()[b.id],n=exNo();if(t)return t.replace('{n}',n)+(scopeUnits().length>1&&!/\{n\}/.test(t)?'':'');
+ return `${b.cut||b.short} ${b.fmt==='cut'?'VOCA TEST':'TEST'} ${n}${scopeUnits().length>1?' REVIEW':''}`}
+document.addEventListener('input',e=>{const h=e.target.closest&&e.target.closest('h1.ct');if(!h)return;document.querySelectorAll('h1.ct').forEach(o=>{if(o!==h)o.textContent=h.textContent})});
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('h1.ct')&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
+document.addEventListener('focusout',e=>{const h=e.target.closest&&e.target.closest('h1.ct');if(!h)return;
+ const b=book(),n=exNo(),txt=h.textContent.replace(/\s+/g,' ').trim(),m=ttlMap();
+ if(!txt)delete m[b.id];else m[b.id]=txt.endsWith(n)?txt.slice(0,txt.length-n.length)+'{n}':txt;
+ try{localStorage.setItem(TTK,JSON.stringify(m))}catch(_){}try{draw()}catch(_){}});
 function examPageC(){
  CT.n=V.ex.length;CT.rh=CT.n>10?(185-CT.y)/CT.n:(CT.r10||13.41);const b=book(),u=unit(),ex=V.ex,{y,rh,xs,cx,tw}=CT;V.lnf=()=>examLinesC();
  const fz=t=>/[가-힣]/.test(t)?'calc(var(--cf) * .9)':'calc(var(--cf) * 1.12)';
  const tb=x0=>ex.map((q,i)=>{
   const given=q.g==='en'?q.en:q.ko,ans=q.g==='en'?q.ko:q.en;
   return `<div class="yr cr" style="left:${x0}mm;top:${y+i*rh}mm;height:${rh}mm;grid-template-columns:${cx[1]}mm ${cx[2]-cx[1]}mm ${tw-cx[2]}mm"><div>${i+1}</div><div style="font-size:${fz(given)}">${esc(given)}</div><div class="${V.key?'ans':''}" style="font-size:${fz(ans)}">${V.key?esc(ans):''}</div></div>`}).join('');
- const ti=x0=>`<h1 class="ct" style="left:${x0}mm;top:${y-13.4}mm;font-size:${CT.ts}px">${esc(b.cut||b.short)} VOCA TEST ${exNo()}${scopeUnits().length>1?' REVIEW':''}</h1>`;
+ const ti=x0=>`<h1 class="ct" contenteditable="true" spellcheck="false" title="클릭해서 제목 수정" style="left:${x0}mm;top:${y-13.4}mm;font-size:${CT.ts}px">${esc(examTitle(b))}</h1>`;
  const cf=Math.min(19,Math.max(CT.cf,rh*MM*.4));
  return `<div class="page xp xl cut" id="pg" style="--cf:${cf.toFixed(2)}px">${ti(xs[0])}${ti(xs[1])}${tb(xs[0])}${tb(xs[1])}${examLinesC()}</div>`;
 }
@@ -14158,10 +14170,11 @@ function AICAP(){try{if(parent!==window)parent.postMessage({t:'ion-ai-hello'},'*
 /* ---- 내 단어장·카테고리 서버 동기화 (선생님 로그인일 때만): 다른 컴퓨터에서도 보이게 ---- */
 var CLOUD=false,DIRTY=false,cTimer=0,LK='ion_cust_cloud_ts',CSTX=(parent!==window?'서버 확인 중…':'이 컴퓨터에만 저장됨'),CSTB=0,cTry=0;
 function setCst(t,bad){CSTX=t;CSTB=bad?1:0;const e=document.querySelector('.cst');if(e){e.textContent=t;e.className='cst'+(bad?' bad':'')}}
-const cstHtml=()=>`<div class="cst${CSTB?' bad':''}">${CSTX}</div>`;
+const cstHtml=()=>`<div class="cst${CSTB?' bad':''}" title="클릭하면 이 컴퓨터의 단어장을 서버와 합쳐 올립니다">${CSTX}</div>`;
+document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('.cst'))||parent===window)return;try{localStorage.removeItem(LK)}catch(_){}CLOUD=false;DIRTY=false;setCst('서버와 합치는 중…');custHello()});
 function cloudPush(){
  if(parent===window)return;if(!CLOUD){DIRTY=true;custHello();return}clearTimeout(cTimer);
- cTimer=setTimeout(()=>{cTimer=0;const ts=Date.now();try{localStorage.setItem(LK,String(ts))}catch(_){}
+ cTimer=setTimeout(()=>{cTimer=0;const ts=Date.now();try{localStorage.setItem(LK,String(ts));localStorage.setItem('ion_cust_ids',JSON.stringify(CUST.map(b=>b.id)))}catch(_){}
   try{parent.postMessage({t:'ion-cust-save',data:{ts,books:CUST,cats:CATS,ren:REN,hid:HID}},'*')}catch(_){}},900)}
 function custHello(){try{if(parent!==window&&!cTimer)parent.postMessage({t:'ion-cust-hello'},'*')}catch(_){}}
 function custRetry(){if(CLOUD||cTry>=6)return;cTry++;setTimeout(()=>{if(!CLOUD){custHello();custRetry()}},4000)}
@@ -14176,7 +14189,11 @@ function cloudApply(D){
   CUST=D.books.concat(extra);CATS=[...new Set([...(D.cats||[]),...CATS])];REN=Object.assign({},REN,D.ren||{});HID=[...new Set([...(D.hid||[]),...HID])];
   cloudLocal();try{localStorage.setItem(LK,String(T))}catch(_){}
   cloudPush();cloudRefresh();return}
- if(T>last){CUST=D.books;CATS=D.cats||[];REN=D.ren||{};HID=D.hid||[];cloudLocal();try{localStorage.setItem(LK,String(T))}catch(_){}cloudRefresh();return}
+ if(T>last){ /* 서버가 더 최신: 서버 것으로 교체하되, 이 컴퓨터에서 새로 만든(아직 안 올라간) 단어장은 보존 */
+  const ids=new Set(D.books.map(b=>b.id)),was=new Set(LJ('ion_cust_ids',[])),extra=CUST.filter(b=>!ids.has(b.id)&&!was.has(b.id));
+  CUST=D.books.concat(extra);CATS=[...new Set([...(D.cats||[]),...(extra.length?CATS:[])])];REN=D.ren||{};HID=D.hid||[];
+  cloudLocal();try{localStorage.setItem(LK,String(T));localStorage.setItem('ion_cust_ids',JSON.stringify(CUST.map(b=>b.id)))}catch(_){}
+  if(extra.length)cloudPush();cloudRefresh();return}
  if(last>T)cloudPush()}
 function cloudRefresh(){try{reloadAll(CATV?'cat':null)}catch(_){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')custHello()});
