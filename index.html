@@ -4964,12 +4964,17 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     if(d.t === 'ion-cust-hello' || d.t === 'ion-cust-save'){
       let teacher = false;
       try{ if(!(typeof SP !== 'undefined' && SP.slug)){ const r = await sb.auth.getSession(); teacher = !!(r.data && r.data.session); } }catch(_){}
+      // 로그인 직후 서버 동기화 준비(syncEnabled)가 끝날 때까지 최대 20초 기다림
+      if(teacher){ for(let k=0; k<40 && !syncEnabled; k++) await new Promise(r=>setTimeout(r,500)); }
       if(d.t === 'ion-cust-save'){
-        if(teacher && d.data && Array.isArray(d.data.books)) await syncBlob('archiveCust', d.data);
+        let sok = false;
+        if(teacher && syncEnabled && d.data && Array.isArray(d.data.books)) sok = await syncBlob('archiveCust', d.data);
+        try{ e.source.postMessage({t:'ion-cust-ack', ok: !!sok}, '*'); }catch(_){}
         return;
       }
-      let data = null, ok = teacher;
-      if(teacher){
+      let data = null, ok = teacher && syncEnabled;
+      if(!teacher){ try{ e.source.postMessage({t:'ion-cust-load', ok:false, why:'login'}, '*'); }catch(_){} return; }
+      if(ok){
         try{
           const q = await sb.from('app_blobs').select('value').eq('key','archiveCust').maybeSingle();
           if(q.error) throw q.error;
@@ -10146,13 +10151,14 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
 
   // ----- 통째 동기화 (설정성 데이터) -----
   async function syncBlob(key, value){
-    if(!syncEnabled) return;
-    if(TUITION_KEYS.includes(key) && !canViewTuition) return;
+    if(!syncEnabled) return false;
+    if(TUITION_KEYS.includes(key) && !canViewTuition) return false;
     try{
       let {error} = await sb.from('app_blobs').upsert({key, value});
       if(error && isJwtErr(error) && await ensureFreshSession(true)) ({error} = await sb.from('app_blobs').upsert({key, value}));
       if(error) throw error;
-    }catch(e){ console.error('blob sync error:', key, e); toast('서버 저장 실패 ('+key+'): '+(e.message||e)); }
+      return true;
+    }catch(e){ console.error('blob sync error:', key, e); toast('서버 저장 실패 ('+key+'): '+(e.message||e)); return false; }
   }
 
   // 세션 토큰이 만료됐거나 곧 만료되면 먼저 갱신 (JWT expired 오류 방지)
@@ -12310,6 +12316,7 @@ h1{margin:6px 0 14px;font-size:40px;letter-spacing:-.02em}
 .u.bkr{cursor:pointer;border-radius:8px}.u.bkr:hover{background:#f5f7fb}.u.bkr:hover .ui b{color:#2443c9}
 .cmsg{margin-top:28px;color:#9aa0a8;font-size:17px}
 .nv.add{border:1px dashed #b9c2d2;color:#4b5563;justify-content:center;gap:6px;font-size:17px;margin-top:6px}.nv.add:hover{background:#eaeef4}
+.cst{margin:6px 4px 0;text-align:center;font-size:11px;color:#8a94a6}.cst.bad{color:#d14343;font-weight:600}
 .bk{display:flex;gap:6px;padding:6px 4px 0}.bk button{flex:1;font:inherit;font-size:13.5px;border:0;background:none;color:#8a93a1;cursor:pointer;padding:6px;border-radius:8px}.bk button:hover{background:#eaeef4;color:#374151}
 .pn{position:relative}.cbt{display:flex;gap:6px;justify-content:flex-end;margin:0 0 22px}
 .cbt button,.edb button.sec{font:inherit;font-size:15px;font-weight:600;padding:8px 16px;border-radius:9px;border:1px solid #cdd5e0;background:#fff;color:#374151;cursor:pointer}.cbt button:hover{background:#f3f5f9}.cbt button.dg{color:#b91c1c}.dlg{position:fixed;inset:0;background:#0f172a66;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}.dlc{background:#fff;border-radius:16px;padding:26px 26px 20px;width:min(420px,100%);box-shadow:0 20px 60px #0004}.dlm{font-size:16px;line-height:1.6;white-space:pre-line;color:#1f2937;margin-bottom:22px}.dlb{display:flex;justify-content:flex-end;gap:8px}.dlb button{font:inherit;font-size:15px;font-weight:600;padding:9px 20px;border-radius:10px;border:1px solid #cdd5e0;background:#fff;color:#374151;cursor:pointer}.dlb .gob2{background:#1f3a5f;color:#fff;border-color:#1f3a5f}.dlb .dgb{background:#b91c1c;color:#fff;border-color:#b91c1c}.cbt button.pr{background:#1f3a5f;color:#fff;border-color:#1f3a5f}.cbt button.pr:hover{background:#2a4a78}
@@ -12382,7 +12389,7 @@ h1{font-size:32.5px;margin:6px 0 12px}
  #nav{flex-direction:row;overflow-x:auto;flex:none;gap:6px;align-items:center}
  .nvh{flex:none;padding:6px 6px 6px 10px}.nvh small,.nvh .chv{display:none}
  .nv{flex:none;width:auto;white-space:nowrap;padding:8px 12px;background:#F4F6FA}
- .nv.on{background:#E8EEFB}.nv.add,.bk{display:none}
+ .nv.on{background:#E8EEFB}.nv.add,.bk,.cst{display:none}
  main{overflow:visible;border-radius:16px;padding:16px 12px 24px}
  h1{font-size:30px}
 }
@@ -13471,8 +13478,9 @@ function zipStore(files){
 V.dir=(()=>{try{return localStorage.getItem('ion_dir')||'mix'}catch(_){return 'mix'}})(); /* mix 섞어서 · mean 뜻 시험(영어 보고 뜻 쓰기) · spell 스펠링 시험(뜻 보고 영어 쓰기) */
 const DIRS=[['mix','섞어서','홀수는 영어·짝수는 뜻을 보여 줌'],['mean','뜻 시험','영어를 보고 뜻 쓰기'],['spell','스펠링 시험','뜻을 보고 영어 스펠링 쓰기']];
 const dirSeg=attr=>`<span class="dsg">${DIRS.map(([k,l,t])=>`<button type="button" ${attr}="d:${k}" title="${t}" class="${V.dir===k?'on':''}">${l}</button>`).join('')}</span>`;
+const cutOn=n=>book().fmt==='cut'||(n>0&&n<=10);
 function dirList(n,cut){return V.dir==='mean'?Array(n).fill('en'):V.dir==='spell'?Array(n).fill('ko'):cut?shuffle([...Array(n)].map((_,i)=>i<n/2?'en':'ko')):[...Array(n)].map((_,i)=>i%2?'ko':'en')}
-function setDir(d){V.dir=d;try{localStorage.setItem('ion_dir',d)}catch(_){}RV.__dir=d;rvPush();if(V.ex&&V.m==='t'){const g=dirList(V.ex.length,book().fmt==='cut');V.ex.forEach((q,i)=>{q.g=g[i]})}draw()}
+function setDir(d){V.dir=d;try{localStorage.setItem('ion_dir',d)}catch(_){}RV.__dir=d;rvPush();if(V.ex&&V.m==='t'){const g=dirList(V.ex.length,cutOn(V.ex.length));V.ex.forEach((q,i)=>{q.g=g[i]})}draw()}
 V.cntUser=false;V.bm=false;V.set=false;V.rg=null;V.pk=null;V.rgLast=null; /* bm: 단어 묶기 켜짐 ·  rg: 고른 과(index 배열, null이면 현재 과 하나) · pk: 직접 고른 단어 {과index:[단어index…]} */
 const rgUnits=()=>V.rg&&V.rg.length?V.rg:[V.u];
 const pkUnits=()=>V.pk?Object.keys(V.pk).filter(k=>V.pk[k].length).map(Number).sort((x,y)=>x-y):[];
@@ -13507,7 +13515,7 @@ function newExam(){
  const groups=(pu.length?pu.map(i=>V.pk[i].map(j=>b.units[i].words[j])):rgUnits().map(i=>b.units[i].words)).filter(g=>g.length);
  const total=groups.reduce((t,g)=>t+g.length,0),n=Math.min(V.cnt,total,60);
  const w=groups.length===1?shuffle(groups[0].slice()).slice(0,n):shuffle(evenPick(groups,n));
- const g=dirList(w.length,b.fmt==='cut');V.ex=w.map((x,i)=>({en:x[0],ko:x[1],g:g[i]}));
+ const g=dirList(w.length,cutOn(w.length));V.ex=w.map((x,i)=>({en:x[0],ko:x[1],g:g[i]}));
  V.key=false;
 }
 function cntOpts(){
@@ -13574,7 +13582,7 @@ function rvSave(b,o){RV[b.id]=Object.assign(rvGet(b),o);rvPush()}
 addEventListener('message',e=>{
  const d=e.data;if(!d||d.t!=='ion-rv-init'||!d.cfg||typeof d.cfg!=='object')return;
  RV=Object.assign({},RV,d.cfg);
- if(d.cfg.__dir&&d.cfg.__dir!==V.dir){V.dir=d.cfg.__dir;if(V.open&&V.m==='t'){const g=dirList(V.ex.length,book().fmt==='cut');V.ex.forEach((q,i)=>{q.g=g[i]});draw()}}
+ if(d.cfg.__dir&&d.cfg.__dir!==V.dir){V.dir=d.cfg.__dir;if(V.open&&V.m==='t'){const g=dirList(V.ex.length,cutOn(V.ex.length));V.ex.forEach((q,i)=>{q.g=g[i]});draw()}}
 });
 try{if(parent!==window)parent.postMessage({t:'ion-rv-hello'},'*')}catch(_){}
 function rvBundle(b,start,size){const n=b.units.length;start=Math.max(0,Math.min(start,n-1));const out=[];for(let i=start;i<Math.min(n,start+size);i++)out.push(i);return out}
@@ -13718,11 +13726,11 @@ function draw(){
   $('#stage').innerHTML=examPageE();
   document.title=`${b.short} ${u.n}과 영영풀이${BANK?' 보기':''}${V.key?' 정답':''}`;
  }else{
-  $('#ctl').innerHTML=book().fmt==='cut'?`<button data-a="shuffle">다시 섞기</button><button class="tg${V.key?' on':''}" data-a="key">정답 보기</button>`:`<button data-a="shuffle">다시 섞기</button><button class="tg${V.key?' on':''}" data-a="key">정답 보기</button><span class="seg"><button data-a="fw:400" class="${V.fw==='400'?'on':''}">보통</button><button data-a="fw:700" class="${V.fw==='700'?'on':''}">굵게</button></span>`;
+  $('#ctl').innerHTML=cutOn(V.ex?V.ex.length:0)?`<button data-a="shuffle">다시 섞기</button><button class="tg${V.key?' on':''}" data-a="key">정답 보기</button>`:`<button data-a="shuffle">다시 섞기</button><button class="tg${V.key?' on':''}" data-a="key">정답 보기</button><span class="seg"><button data-a="fw:400" class="${V.fw==='400'?'on':''}">보통</button><button data-a="fw:700" class="${V.fw==='700'?'on':''}">굵게</button></span>`;
   $('#stage').innerHTML=examPage();
   document.title=`${exTitle()} 단어 시험지${V.key?' 정답':''}`;
  }
- {let ps=document.getElementById('pgs');if(!ps){ps=document.createElement('style');ps.id='pgs';document.head.appendChild(ps)}ps.textContent=(V.m==='t'&&V.ex&&(V.ex.length>=30||book().fmt==='cut'))?'@media print{@page{size:A4 landscape;margin:0}}':''}
+ {let ps=document.getElementById('pgs');if(!ps){ps=document.createElement('style');ps.id='pgs';document.head.appendChild(ps)}ps.textContent=(V.m==='t'&&V.ex&&(V.ex.length>=30||cutOn(V.ex.length)))?'@media print{@page{size:A4 landscape;margin:0}}':''}
  rgDraw();
  scale();
 }
@@ -13788,7 +13796,7 @@ function examLinesL(nl,nr,rh){
 
 /* 단어 시험지: 엑셀 시험지 양식 (번호 / English / Korean, 홀수=영어 제시, 짝수=뜻 제시) */
 function examPage(){
- if(book().fmt==='cut')return examPageC();
+ if(cutOn(V.ex.length))return examPageC();
  if(V.ex.length>=30)return examPageL();
  const b=book(),u=unit(),ex=V.ex,n=ex.length;V.lnf=null;
  const availMm=297-19.05-11.9-13.76-3.7-6.6-14,rh=Math.min(11.11,availMm/n),rp=rh*MM,fx=Math.min(17.3,rp*.46);V.lnf=()=>examLines(n,rh);
@@ -13866,7 +13874,7 @@ function renderNav(){
   h+=`<div class="nvh${CLS[c]?' cl':''}${CATV===c?' on':''}" data-cat="${esc(c)}"><span>${esc(c)}</span><small>${ix.length}</small><i class="chv" data-cl="${esc(c)}"></i></div>`;
   if(!CLS[c])h+=ix.map(i=>`<button class="nv${S.cur===i&&!CATV?' on':''}" data-k="${i}">${esc(B[i].name)}<small>${B[i].units.length} ${UL(B[i])}</small></button>`).join('');
  });
- h+=`<button class="nv add" data-cb="newcat">＋ 새 카테고리</button>${HID.length?`<button class="nv add" data-cb="rescat">숨긴 카테고리 ${HID.length}개 복원</button>`:''}<div class="bk"><button data-cb="exp">백업 저장</button><button data-cb="imp">백업 불러오기</button></div>`;
+ h+=`<button class="nv add" data-cb="newcat">＋ 새 카테고리</button>${HID.length?`<button class="nv add" data-cb="rescat">숨긴 카테고리 ${HID.length}개 복원</button>`:''}<div class="bk"><button data-cb="exp">백업 저장</button><button data-cb="imp">백업 불러오기</button></div>${cstHtml()}`;
  $('#nav').innerHTML=h;
 }
 function showCat(c){
@@ -14148,16 +14156,20 @@ if(e.target.id==='ef'&&e.target.files[0]){const f=e.target.files[0],fr=new FileR
 let AIOK=false,AIGR=false;const AIP={};let AIN=0;
 function AICAP(){try{if(parent!==window)parent.postMessage({t:'ion-ai-hello'},'*')}catch(_){}}
 /* ---- 내 단어장·카테고리 서버 동기화 (선생님 로그인일 때만): 다른 컴퓨터에서도 보이게 ---- */
-var CLOUD=false,cTimer=0,LK='ion_cust_cloud_ts';
+var CLOUD=false,DIRTY=false,cTimer=0,LK='ion_cust_cloud_ts',CSTX=(parent!==window?'서버 확인 중…':'이 컴퓨터에만 저장됨'),CSTB=0,cTry=0;
+function setCst(t,bad){CSTX=t;CSTB=bad?1:0;const e=document.querySelector('.cst');if(e){e.textContent=t;e.className='cst'+(bad?' bad':'')}}
+const cstHtml=()=>`<div class="cst${CSTB?' bad':''}">${CSTX}</div>`;
 function cloudPush(){
- if(!CLOUD)return;clearTimeout(cTimer);
+ if(parent===window)return;if(!CLOUD){DIRTY=true;custHello();return}clearTimeout(cTimer);
  cTimer=setTimeout(()=>{cTimer=0;const ts=Date.now();try{localStorage.setItem(LK,String(ts))}catch(_){}
   try{parent.postMessage({t:'ion-cust-save',data:{ts,books:CUST,cats:CATS,ren:REN,hid:HID}},'*')}catch(_){}},900)}
 function custHello(){try{if(parent!==window&&!cTimer)parent.postMessage({t:'ion-cust-hello'},'*')}catch(_){}}
+function custRetry(){if(CLOUD||cTry>=6)return;cTry++;setTimeout(()=>{if(!CLOUD){custHello();custRetry()}},4000)}
 function cloudLocal(){try{localStorage.setItem(CK,JSON.stringify(CUST));localStorage.setItem(CK2,JSON.stringify(CATS));localStorage.setItem('ion_cat_ren',JSON.stringify(REN));localStorage.setItem('ion_cat_hid',JSON.stringify(HID))}catch(_){}}
 function cloudApply(D){
  const last=+localStorage.getItem(LK)||0,has=CUST.length||CATS.length||Object.keys(REN).length||HID.length;
- if(!D||!Array.isArray(D.books)){if(has)cloudPush();return}
+ if(DIRTY){DIRTY=false;cloudPush();return}
+ if(!D||!Array.isArray(D.books)){if(has)cloudPush();else setCst('서버와 연결됨');return}
  const T=+D.ts||1;
  if(!last){ /* 이 컴퓨터는 처음 연결: 서버 것 + 이 컴퓨터에만 있던 것을 합침 */
   const ids=new Set(D.books.map(b=>b.id)),extra=CUST.filter(b=>!ids.has(b.id));
@@ -14169,10 +14181,11 @@ function cloudApply(D){
 function cloudRefresh(){try{reloadAll(CATV?'cat':null)}catch(_){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')custHello()});
 addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;
- if(d.t==='ion-cust-load'&&d.ok){CLOUD=true;cloudApply(d.data)}
+ if(d.t==='ion-cust-load'){if(d.ok){CLOUD=true;setCst('서버와 연결됨');cloudApply(d.data)}else setCst(d.why==='login'?'서버 저장 안 됨 · 선생님 로그인이 필요합니다':'서버 연결 실패 · 이 컴퓨터에만 저장됨',1)}
+ if(d.t==='ion-cust-ack'){const t=new Date();setCst(d.ok?'서버에 저장됨 '+t.getHours()+':'+String(t.getMinutes()).padStart(2,'0'):'서버 저장 실패 · 이 컴퓨터에만 저장됨',!d.ok)}
  if(d.t==='ion-ai-cap'){AIOK=!!d.ok;AIGR=!!d.grade}
  if(d.t==='ion-ai-result'&&AIP[d.id]){const q=AIP[d.id];delete AIP[d.id];d.ok?q.res(d.data):q.rej(new Error(d.error||'AI 호출에 실패했습니다.'))}});
-AICAP();custHello();
+AICAP();custHello();custRetry();
 function aiCall(payload,type,ms){return new Promise((res,rej)=>{const id=++AIN;AIP[id]={res,rej};
  try{parent.postMessage({t:type||'ion-ai-extract',id,payload},'*')}catch(e){delete AIP[id];rej(e);return}
  setTimeout(()=>{if(AIP[id]){delete AIP[id];rej(new Error('응답이 너무 오래 걸려요. 잠시 후 다시 시도해 주세요.'))}},ms||120000)})}
