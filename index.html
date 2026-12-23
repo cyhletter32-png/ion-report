@@ -3448,6 +3448,8 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
       <div class="field" style="flex:1;"><label>영어 이름</label><input type="text" id="as_en" placeholder="선택" autocomplete="off"></div>
       <div class="field" style="width:90px;"><label>학년</label><input type="text" id="as_grade" placeholder="예: 초3" autocomplete="off"></div>
     </div>
+    <div class="field"><label>입학일 <span style="font-weight:400;color:var(--muted);font-size:12px;">· 원비수납은 입학일이 속한 달 분부터 나옵니다</span></label>
+      <input type="date" id="as_enroll"></div>
     <button class="btn gold" id="as_saveBtn" style="display:flex;box-sizing:border-box;width:100%;height:42px;margin-top:8px;align-items:center;justify-content:center;">추가</button>
   </div>
 </div>
@@ -3833,7 +3835,19 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     lastEnNamesJson = json;
     syncBlob('studentEnNames', map);
   }
-  function saveStudents(){ localStorage.setItem(LS_STUDENTS, JSON.stringify(students)); syncStudents(); syncEnNames(); }
+  // 입학일(실제 다니기 시작한 날) — 원비수납 목록은 입학일이 속한 달 분부터 나옴(후납). 입학일을 모르는 기존 학생은 비워 두고 모든 달에 표시.
+  // 서버 students 표에는 열이 없어서 별도 항목으로 동기화
+  let lastEnrollJson = null;
+  function syncEnroll(){
+    const map = {};
+    students.forEach(s=>{ if(s.enrollDate) map[s.id] = s.enrollDate; });
+    const json = JSON.stringify(map);
+    if(json === lastEnrollJson) return;
+    lastEnrollJson = json;
+    syncBlob('studentEnrollDate', map);
+  }
+  function todayYMD(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function saveStudents(){ localStorage.setItem(LS_STUDENTS, JSON.stringify(students)); syncStudents(); syncEnNames(); syncEnroll(); }
   function saveReports(){ localStorage.setItem(LS_REPORTS, JSON.stringify(reports)); syncReports(); }
   function saveConsults(){ localStorage.setItem(LS_CONSULTS, JSON.stringify(consults)); syncConsults(); }
   function saveClasses(){ localStorage.setItem(LS_CLASSES, JSON.stringify(classes)); syncBlob('classes', classes); }
@@ -3912,6 +3926,10 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
   let teacherRoster = JSON.parse(localStorage.getItem('ionReport_teacherRoster') || '[]');
   let canViewTuition = false;
   const TUITION_KEYS = ['tuitionRates','tuitionRecords','tuitionDiscounts'];
+  // 퇴원(삭제)한 학생: { 학생id: {name, group, tuitionCategory, siblingDiscount, enrollDate, leftDate} } — 퇴원일이 속한 달 분까지 원비수납 목록에 나옴
+  let tuitionLeavers = {};
+  try{ tuitionLeavers = JSON.parse(localStorage.getItem('ionReport_tuitionLeavers') || '{}') || {}; }catch(e){ tuitionLeavers = {}; }
+  function saveTuitionLeavers(){ try{ localStorage.setItem('ionReport_tuitionLeavers', JSON.stringify(tuitionLeavers)); }catch(e){} syncBlob('tuitionLeavers', tuitionLeavers); }
   function setTuitionAccess(ok){
     canViewTuition = !!ok;
     document.body.classList.toggle('no-tuition', !ok);
@@ -4571,7 +4589,22 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
       btn.addEventListener('click', ()=>{
         const s = students.find(x=>x.id===btn.dataset.student);
         if(!s) return;
-        if(!confirm(`'${s.name}' 학생을 삭제하시겠습니까? 작성된 리포트 기록은 남지만 학생 목록에서는 제거됩니다.`)) return;
+        if(!confirm(`'${s.name}' 학생을 삭제(퇴원)하시겠습니까?\n작성된 리포트 기록과 원비 수납 기록은 남고, 학생 목록에서는 제거됩니다.`)) return;
+        const leftIn = prompt(`'${s.name}' 학생이 마지막으로 학원에 다닌 날(퇴원일)을 입력하세요. (예: 2026-12-20)\n원비수납 목록에는 이 날짜가 속한 달 분까지 나옵니다.`);
+        if(leftIn===null) return;
+        const leftDate = leftIn.trim();
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(leftDate)){ toast('퇴원일 형식이 맞지 않아요. 예: 2026-12-20 (삭제하지 않았어요)'); return; }
+        tuitionLeavers[s.id] = {name:s.name, group:s.group||'', tuitionCategory:s.tuitionCategory||'', siblingDiscount:!!s.siblingDiscount, enrollDate:s.enrollDate||'', leftDate};
+        saveTuitionLeavers();
+        // 원비 수납 기록은 남기고, 이름·반 정보를 기록에 같이 저장해 둠(과거 달 수납 현황·엑셀에서 계속 보이게)
+        let snapped = false;
+        Object.keys(tuitionRecords).forEach(k=>{
+          if(k.split('::')[0]!==s.id) return;
+          const rec = tuitionRecords[k]; if(!rec || typeof rec!=='object') return;
+          rec.snap = {name:s.name, group:s.group||'', tuitionCategory:s.tuitionCategory||'', siblingDiscount:!!s.siblingDiscount};
+          snapped = true;
+        });
+        if(snapped) saveTuitionRecords();
         students = students.filter(x=>x.id!==s.id);
         saveStudents();
         renderRoster();
@@ -4653,7 +4686,7 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     const prev=sel.value;
     sel.innerHTML=names.map(n=>`<option value="${escapeAttr(n)}">${escapeHtml(n)}</option>`).join('');
     if(prev && names.includes(prev)) sel.value=prev;
-    ['as_name','as_en','as_grade'].forEach(id=>document.getElementById(id).value='');
+    ['as_name','as_en','as_grade','as_enroll'].forEach(id=>document.getElementById(id).value='');
     document.getElementById('addStuModalBackdrop').style.display='flex';
     setTimeout(()=>document.getElementById('as_name').focus(),30);
   }
@@ -4662,13 +4695,15 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     const group=document.getElementById('as_class').value;
     const name=document.getElementById('as_name').value.trim();
     if(!name){ toast('이름을 입력하세요.'); return; }
+    const enrollDate = document.getElementById('as_enroll').value;
+    if(!enrollDate){ toast('입학일을 입력하세요.'); return; }
     if(classIsFull(group)){ toast(`정원(${classMax(group)}명)이 가득 찼습니다.`); return; }
-    students.push({id:uid(), name, grade:document.getElementById('as_grade').value.trim(), group, enName:document.getElementById('as_en').value.trim()});
+    students.push({id:uid(), name, grade:document.getElementById('as_grade').value.trim(), group, enName:document.getElementById('as_en').value.trim(), enrollDate});
     saveStudents();
     renderRoster();
     toast(`${name} 학생을 ${group}에 추가했습니다.`);
     // 연속 입력: 모달 유지, 이름만 비움
-    ['as_name','as_en','as_grade'].forEach(id=>document.getElementById(id).value='');
+    ['as_name','as_en','as_grade','as_enroll'].forEach(id=>document.getElementById(id).value='');
     if(classIsFull(group)) closeAddStudentModal(); else document.getElementById('as_name').focus();
   }
   document.getElementById('roster_addStudentBtn').addEventListener('click', openAddStudentModal);
@@ -6018,7 +6053,11 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
       group = prompt('반 이름 (선택, 생략 가능)'+hint) || "";
     }
     if(group.trim() && classIsFull(group.trim())){ toast(`${group.trim()} 반은 정원(${classMax(group.trim())}명)이 가득 찼습니다.`); return; }
-    students.push({id:uid(), name:name.trim(), grade:grade.trim(), group:group.trim(), enName:enName.trim()});
+    let enrollDate = prompt('입학일 (예: 2026-12-22)');
+    if(enrollDate===null) return;
+    enrollDate = (enrollDate||'').trim();
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(enrollDate)){ toast('입학일 형식이 맞지 않아요. 예: 2026-12-22'); return; }
+    students.push({id:uid(), name:name.trim(), grade:grade.trim(), group:group.trim(), enName:enName.trim(), enrollDate});
     saveStudents();
     renderDashboard();
     toast(group.trim() ? `${group.trim()} 반에 학생이 추가되었습니다.` : '학생이 추가되었습니다.');
@@ -6996,9 +7035,9 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     const CATEGORY_LABELS = {elementary:'초등부', middle:'중등부', phonics:'파닉스'};
     const rows = Object.keys(tuitionRecords)
       .map(key=>{ const [studentId, monthVal] = key.split('::'); return {studentId, monthVal}; })
-      .filter(({studentId})=> studentById(studentId));
+      .filter(({studentId})=> tuStudent(studentId));
     rows.sort((a,b)=>{
-      const sa = studentById(a.studentId), sb = studentById(b.studentId);
+      const sa = tuStudent(a.studentId), sb = tuStudent(b.studentId);
       return byGroupThenName(sa,sb, s=>s&&s.group, s=>s&&s.name) || b.monthVal.localeCompare(a.monthVal);
     });
     rows.forEach(({studentId, monthVal})=>{
@@ -9037,6 +9076,23 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     return getStudentAbsenceDatesInMonth(studentId, prevMonthValue(monthVal));
   }
   function tuitionKey(studentId, monthVal){ return studentId+'::'+monthVal; }
+  // 삭제(퇴원)한 학생: 수납 기록에 남겨 둔 이름·반 정보로 원비 화면에서만 사용
+  function tuStudent(id){
+    const live = studentById(id);
+    if(live) return live;
+    const lv = tuitionLeavers[id];
+    if(lv) return {id, name:lv.name, group:lv.group, tuitionCategory:lv.tuitionCategory, siblingDiscount:lv.siblingDiscount, enrollDate:lv.enrollDate||'', leftDate:lv.leftDate, ghost:true};
+    const k = Object.keys(tuitionRecords).find(k=> k.split('::')[0]===id && tuitionRecords[k] && tuitionRecords[k].snap);
+    if(!k) return undefined;
+    const sn = tuitionRecords[k].snap;
+    return {id, name:sn.name, group:sn.group, tuitionCategory:sn.tuitionCategory, siblingDiscount:sn.siblingDiscount, ghost:true};
+  }
+  // 이 달(monthVal) 원비 목록에 나올 학생인가: 입학일이 속한 달 분부터(후납). 입학일을 모르는 기존 학생은 모든 달에 표시. 그 달 기록이 이미 있으면 표시
+  function tuitionListed(s, monthVal){
+    if(!s.enrollDate) return true;
+    if(s.enrollDate.slice(0,7) <= monthVal) return true;
+    return !!tuitionRecords[tuitionKey(s.id, monthVal)];
+  }
   function getTuitionRecord(studentId, monthVal){
     return tuitionRecords[tuitionKey(studentId, monthVal)] || {deductedDates:[], paid:false, method:'', paidDate:'', manualAmount:null, discountIds:[]};
   }
@@ -9070,7 +9126,22 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     const classFilter = document.getElementById('tu_classFilter').value;
     const sortOption = document.getElementById('tu_sortOption').value;
     const tuQ = (document.getElementById('tu_search').value||'').trim().toLowerCase();
-    let list = students.filter(s=> (!classFilter || s.group===classFilter) && (!tuQ || (s.name||'').toLowerCase().includes(tuQ) || (s.enName||'').toLowerCase().includes(tuQ))).slice();
+    const liveIds = new Set(students.map(s=>s.id));
+    const ghosts = [];
+    Object.keys(tuitionLeavers).forEach(id=>{
+      const lv = tuitionLeavers[id];
+      if(liveIds.has(id) || !lv || !lv.leftDate) return;
+      if(lv.leftDate.slice(0,7) < monthVal) return;                         // 퇴원한 달 이후는 안 나옴
+      if(lv.enrollDate && lv.enrollDate.slice(0,7) > monthVal && !tuitionRecords[tuitionKey(id, monthVal)]) return; // 입학 전 달
+      const g = tuStudent(id); if(g) ghosts.push(g);
+    });
+    Object.keys(tuitionRecords).forEach(k=>{
+      const [sid, mv] = k.split('::');
+      if(mv!==monthVal || liveIds.has(sid) || ghosts.some(g=>g.id===sid)) return;
+      const g = tuStudent(sid); if(g) ghosts.push(g);
+    });
+    let list = students.filter(s=> tuitionListed(s, monthVal)).concat(ghosts)
+      .filter(s=> (!classFilter || s.group===classFilter) && (!tuQ || (s.name||'').toLowerCase().includes(tuQ) || (s.enName||'').toLowerCase().includes(tuQ))).slice();
     if(sortOption === 'name'){
       list.sort((a,b)=> a.name.localeCompare(b.name,'ko'));
     } else if(sortOption === 'unpaid'){
@@ -9119,15 +9190,15 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
       const hasDetail = absenceDates.length>0 || appliedDiscounts.length>0;
 
       rows += `<div class="tu-row-group${rec.paid?' is-paid':''}${tuMobOpen.has(s.id)?' mob-open':''}" data-student="${escapeAttr(s.id)}" style="display:contents">
-        <div class="tu-cell tu-row-cell tu-name-cell">${escapeHtml(s.name)}<span class="tu-class-tag">${escapeHtml(s.group||'-')}</span></div>
-        <div class="tu-cell tu-row-cell"><select class="tu-category">
+        <div class="tu-cell tu-row-cell tu-name-cell">${escapeHtml(s.name)}<span class="tu-class-tag">${escapeHtml(s.group||'-')}</span>${s.ghost?`<span class="tu-class-tag" title="학생 명단에서 삭제됨${s.leftDate?' · 퇴원일 '+s.leftDate+' (이름을 더블클릭하면 수정)':''}">퇴원${s.leftDate?' '+Number(s.leftDate.slice(5,7))+'/'+Number(s.leftDate.slice(8,10)):''}</span>`:''}${s.enrollDate?`<span class="tu-class-tag" title="입학일 ${s.enrollDate} (이름을 더블클릭하면 수정)">입학 ${Number(s.enrollDate.slice(5,7))}/${Number(s.enrollDate.slice(8,10))}</span>`:''}</div>
+        <div class="tu-cell tu-row-cell"><select class="tu-category"${s.ghost?' disabled':''}>
           <option value="">미지정</option>
           <option value="elementary" ${category==='elementary'?'selected':''}>초등부</option>
           <option value="middle" ${category==='middle'?'selected':''}>중등부</option>
           <option value="phonics" ${category==='phonics'?'selected':''}>파닉스</option>
         </select></div>
         <div class="tu-cell tu-row-cell"><button class="tu-absence-toggle${hasDetail? ' tu-has-absence':''}"><span>${detailLabelParts.length? detailLabelParts.join(' · ') : '없음'}</span></button></div>
-        <div class="tu-cell tu-row-cell"><label class="tu-sibling-check"><input type="checkbox" class="tu-sibling-toggle" ${s.siblingDiscount?'checked':''}> 형제</label></div>
+        <div class="tu-cell tu-row-cell"><label class="tu-sibling-check"><input type="checkbox" class="tu-sibling-toggle" ${s.siblingDiscount?'checked':''}${s.ghost?' disabled':''}> 형제</label></div>
         <div class="tu-cell tu-row-cell tu-num-cell">${totalDeductionAmt>0? '-'+totalDeductionAmt.toLocaleString() : '-'}</div>
         <div class="tu-cell tu-row-cell${hasManual? ' tu-manual-active':''}" title="${hasManual? '수동으로 수정된 금액 (원래 자동계산: '+autoFinalAmt.toLocaleString()+'원)':'자동 계산 금액'}">
           <div class="tu-final-cell-wrap${hasManual? ' tu-manual-active':''}">
@@ -9212,7 +9283,22 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
         if(tuMobOpen.has(sid)) tuMobOpen.delete(sid); else tuMobOpen.add(sid);
         row.classList.toggle('mob-open', tuMobOpen.has(sid));
       });
-      const s = studentById(sid);
+      const s = tuStudent(sid);
+      if(nameCell && s && s.ghost && tuitionLeavers[sid]) nameCell.addEventListener('dblclick', ()=>{
+        const v = prompt(`${s.name} 퇴원일 (예: 2026-12-20)`, tuitionLeavers[sid].leftDate||'');
+        if(v===null) return;
+        const t = v.trim();
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(t)){ toast('퇴원일 형식이 맞지 않아요. 예: 2026-12-20'); return; }
+        tuitionLeavers[sid].leftDate = t; saveTuitionLeavers(); renderTuitionList();
+      });
+      if(nameCell && s && !s.ghost) nameCell.addEventListener('dblclick', ()=>{
+        const v = prompt(`${s.name} 입학일 (예: 2026-12-22)\n비우면 입학일 정보를 지우고 모든 달 목록에 나옵니다.`, s.enrollDate||'');
+        if(v===null) return;
+        const t = v.trim();
+        if(t && !/^\d{4}-\d{2}-\d{2}$/.test(t)){ toast('입학일 형식이 맞지 않아요. 예: 2026-12-22'); return; }
+        if(t) s.enrollDate = t; else delete s.enrollDate;
+        saveStudents(); renderTuitionList();
+      });
       row.querySelector('.tu-category').addEventListener('change', (e)=>{
         s.tuitionCategory = e.target.value;
         saveStudents();
@@ -9297,7 +9383,7 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     return appliedDiscounts.reduce((sum,d)=> sum + (d.type==='percent' ? Math.round(base*d.value/100) : d.value), 0);
   }
   function computeTuitionBreakdown(studentId, monthVal){
-    const s = studentById(studentId);
+    const s = tuStudent(studentId);
     const rec = getTuitionRecord(studentId, monthVal);
     const absenceDates = getTuitionAbsenceDates(studentId, monthVal);
     const category = (s && s.tuitionCategory) || '';
@@ -10145,12 +10231,17 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
       students.forEach(s=>{ if(blobMap.studentEnNames[s.id]) s.enName = blobMap.studentEnNames[s.id]; });
       lastEnNamesJson = JSON.stringify(blobMap.studentEnNames);
     }
+    if(blobMap.studentEnrollDate){
+      students.forEach(s=>{ if(blobMap.studentEnrollDate[s.id]) s.enrollDate = blobMap.studentEnrollDate[s.id]; });
+      lastEnrollJson = JSON.stringify(blobMap.studentEnrollDate);
+    }
     if(blobMap.academyClosures) academyClosures = blobMap.academyClosures;
     if(blobMap.timetable) timetable = blobMap.timetable;
     if(blobMap.makeupSchedule) makeupSchedule = blobMap.makeupSchedule;
     if(blobMap.vehicleRoster) vehicleRoster = blobMap.vehicleRoster;
     if(blobMap.hwSettings) hwSettings = blobMap.hwSettings;
     if(blobMap.tuitionRates) tuitionRates = blobMap.tuitionRates;
+    if(blobMap.tuitionLeavers && typeof blobMap.tuitionLeavers==='object'){ tuitionLeavers = blobMap.tuitionLeavers; try{ localStorage.setItem('ionReport_tuitionLeavers', JSON.stringify(tuitionLeavers)); }catch(e){} }
     if(blobMap.tuitionRecords){ tuitionRecords = blobMap.tuitionRecords; tuSnap = tuSnapFrom(tuitionRecords); }
     if(blobMap.tuitionDiscounts) tuitionDiscounts = blobMap.tuitionDiscounts;
     if(blobMap.bookOrders) bookOrders = blobMap.bookOrders;
