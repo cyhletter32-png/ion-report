@@ -4961,6 +4961,24 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
       try{ e.source.postMessage({t:'ion-ai-cap', ok, grade}, '*'); }catch(_){}
       return;
     }
+    if(d.t === 'ion-cust-hello' || d.t === 'ion-cust-save'){
+      let teacher = false;
+      try{ if(!(typeof SP !== 'undefined' && SP.slug)){ const r = await sb.auth.getSession(); teacher = !!(r.data && r.data.session); } }catch(_){}
+      if(d.t === 'ion-cust-save'){
+        if(teacher && d.data && Array.isArray(d.data.books)) await syncBlob('archiveCust', d.data);
+        return;
+      }
+      let data = null, ok = teacher;
+      if(teacher){
+        try{
+          const q = await sb.from('app_blobs').select('value').eq('key','archiveCust').maybeSingle();
+          if(q.error) throw q.error;
+          data = q.data ? q.data.value : null;
+        }catch(_){ ok = false; }   // 서버 확인 실패 시 동기화하지 않음(기존 로컬 그대로)
+      }
+      try{ e.source.postMessage({t:'ion-cust-load', ok, data}, '*'); }catch(_){}
+      return;
+    }
     if(d.t === 'ion-ai-grade'){
       let out;
       try{
@@ -13829,12 +13847,12 @@ function examPageC(){
 const GRP=[['멘토조이',/^mj/],['Bricks Vocabulary',/^bricks/],['어휘끝 · 보카클리어',/^eohwikkeut/],['해커스 보카',/^hackers/]];
 const CK2='ion_custom_cats';
 let CATS=(()=>{try{const a=JSON.parse(localStorage.getItem(CK2)||'[]');return Array.isArray(a)?a:[]}catch(_){return[]}})();
-const saveCats=()=>{try{localStorage.setItem(CK2,JSON.stringify(CATS))}catch(_){}};
+const saveCats=()=>{try{localStorage.setItem(CK2,JSON.stringify(CATS))}catch(_){}cloudPush()};
 const CLS=(()=>{try{return JSON.parse(localStorage.getItem('ion_cl2')||'{}')}catch(_){return{}}})();
 const saveCl=()=>{try{localStorage.setItem('ion_cl2',JSON.stringify(CLS))}catch(_){}};
 const LJ=(k,d)=>{try{const a=JSON.parse(localStorage.getItem(k)||'');return a||d}catch(_){return d}};
 let REN=LJ('ion_cat_ren',{}),HID=LJ('ion_cat_hid',[]);
-const saveRH=()=>{try{localStorage.setItem('ion_cat_ren',JSON.stringify(REN));localStorage.setItem('ion_cat_hid',JSON.stringify(HID))}catch(_){}};
+const saveRH=()=>{try{localStorage.setItem('ion_cat_ren',JSON.stringify(REN));localStorage.setItem('ion_cat_hid',JSON.stringify(HID))}catch(_){}cloudPush()};
 const gname=g=>REN[g[0]]||g[0];
 const grpOf=b=>{if(b.custom&&b.cat)return b.cat;const g=GRP.find(x=>x[1].test(b.id));return g?gname(g):'기타'};
 const isCustCat=n=>CATS.includes(n);
@@ -13877,7 +13895,7 @@ function DLG(msg,ok,cancel){return new Promise(res=>{
  setTimeout(()=>o.querySelector('[data-r="1"]').focus(),20);
 })}
 const ASK=(m,ok)=>DLG(m,ok||'삭제',1),NOTE=m=>DLG(m,'확인',0);
-function saveCust(){try{localStorage.setItem(CK,JSON.stringify(CUST))}catch(_){NOTE('저장 공간이 부족하거나 브라우저가 저장을 막았습니다.')}}
+function saveCust(){try{localStorage.setItem(CK,JSON.stringify(CUST))}catch(_){NOTE('저장 공간이 부족하거나 브라우저가 저장을 막았습니다.')}cloudPush()}
 function syncB(){B.length=NB;CUST.forEach(b=>B.push(b))}
 function showBook(k){
  k=Math.max(0,Math.min(B.length-1,k));
@@ -14040,7 +14058,7 @@ const wLine=w=>{const o=[w[0],w[1],w[2]||''];if(w[3]){o.push(w[3]);if(w[4])o.pus
 const ED={id:null};
 function openEd(i,cat){AICAP();
  const b=i==null?null:B[i];ED.id=b?b.id:null;const cur=b?grpOf(b):(cat||allCats()[0]);
- $('#ed').innerHTML=`<div class="edc"><div class="edh">${b?'단어장 편집':'새 단어장 만들기'}<span>내 단어장은 이 컴퓨터의 브라우저에 저장됩니다</span></div><div class="edbd">
+ $('#ed').innerHTML=`<div class="edc"><div class="edh">${b?'단어장 편집':'새 단어장 만들기'}<span>내 단어장은 선생님 로그인 시 서버에 저장돼 다른 컴퓨터에서도 보입니다</span></div><div class="edbd">
   <div class="edr" style="grid-template-columns:2fr 1fr"><label>단어장 이름<input type="text" id="en" placeholder="예: 중2 내신 단어" value="${b?esc(b.name):''}"></label><label>카테고리<select id="ecat" style="font:inherit;font-size:16px;border:1px solid #cdd5e0;border-radius:10px;padding:10px 12px;background:#fff">${allCats().filter(c=>c!=='기타'||cur==='기타').map(c=>`<option value="${esc(c)}"${c===cur?' selected':''}>${esc(c)}</option>`).join('')}</select></label></div>
   <div class="edr" style="grid-template-columns:1fr 1fr 1fr 1fr"><label>단위 이름<input type="text" id="el" value="${b?esc(b.unitLabel||'UNIT'):'UNIT'}" placeholder="UNIT, DAY, LESSON"></label>
   <label>한 단위당 단어 수<input type="number" id="ep" min="0" max="200" value="${b?(b.per!=null?b.per:20):20}"></label>
@@ -14129,10 +14147,32 @@ if(e.target.id==='ef'&&e.target.files[0]){const f=e.target.files[0],fr=new FileR
 /* ===== AI 단어 추출 (선생님 전용, Gemini · Supabase Edge Function) ===== */
 let AIOK=false,AIGR=false;const AIP={};let AIN=0;
 function AICAP(){try{if(parent!==window)parent.postMessage({t:'ion-ai-hello'},'*')}catch(_){}}
+/* ---- 내 단어장·카테고리 서버 동기화 (선생님 로그인일 때만): 다른 컴퓨터에서도 보이게 ---- */
+var CLOUD=false,cTimer=0,LK='ion_cust_cloud_ts';
+function cloudPush(){
+ if(!CLOUD)return;clearTimeout(cTimer);
+ cTimer=setTimeout(()=>{cTimer=0;const ts=Date.now();try{localStorage.setItem(LK,String(ts))}catch(_){}
+  try{parent.postMessage({t:'ion-cust-save',data:{ts,books:CUST,cats:CATS,ren:REN,hid:HID}},'*')}catch(_){}},900)}
+function custHello(){try{if(parent!==window&&!cTimer)parent.postMessage({t:'ion-cust-hello'},'*')}catch(_){}}
+function cloudLocal(){try{localStorage.setItem(CK,JSON.stringify(CUST));localStorage.setItem(CK2,JSON.stringify(CATS));localStorage.setItem('ion_cat_ren',JSON.stringify(REN));localStorage.setItem('ion_cat_hid',JSON.stringify(HID))}catch(_){}}
+function cloudApply(D){
+ const last=+localStorage.getItem(LK)||0,has=CUST.length||CATS.length||Object.keys(REN).length||HID.length;
+ if(!D||!Array.isArray(D.books)){if(has)cloudPush();return}
+ const T=+D.ts||1;
+ if(!last){ /* 이 컴퓨터는 처음 연결: 서버 것 + 이 컴퓨터에만 있던 것을 합침 */
+  const ids=new Set(D.books.map(b=>b.id)),extra=CUST.filter(b=>!ids.has(b.id));
+  CUST=D.books.concat(extra);CATS=[...new Set([...(D.cats||[]),...CATS])];REN=Object.assign({},REN,D.ren||{});HID=[...new Set([...(D.hid||[]),...HID])];
+  cloudLocal();try{localStorage.setItem(LK,String(T))}catch(_){}
+  cloudPush();cloudRefresh();return}
+ if(T>last){CUST=D.books;CATS=D.cats||[];REN=D.ren||{};HID=D.hid||[];cloudLocal();try{localStorage.setItem(LK,String(T))}catch(_){}cloudRefresh();return}
+ if(last>T)cloudPush()}
+function cloudRefresh(){try{reloadAll(CATV?'cat':null)}catch(_){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')custHello()});
 addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;
+ if(d.t==='ion-cust-load'&&d.ok){CLOUD=true;cloudApply(d.data)}
  if(d.t==='ion-ai-cap'){AIOK=!!d.ok;AIGR=!!d.grade}
  if(d.t==='ion-ai-result'&&AIP[d.id]){const q=AIP[d.id];delete AIP[d.id];d.ok?q.res(d.data):q.rej(new Error(d.error||'AI 호출에 실패했습니다.'))}});
-AICAP();
+AICAP();custHello();
 function aiCall(payload,type,ms){return new Promise((res,rej)=>{const id=++AIN;AIP[id]={res,rej};
  try{parent.postMessage({t:type||'ion-ai-extract',id,payload},'*')}catch(e){delete AIP[id];rej(e);return}
  setTimeout(()=>{if(AIP[id]){delete AIP[id];rej(new Error('응답이 너무 오래 걸려요. 잠시 후 다시 시도해 주세요.'))}},ms||120000)})}
