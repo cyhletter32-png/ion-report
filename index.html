@@ -3904,7 +3904,7 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     Object.keys(tuPend).forEach(id=>{
       const s = studentById(id), p = tuPend[id];
       const sug = s ? tuSuggestCat(p.prev, p.next) : '';
-      if(!s || !sug){ delete tuPend[id]; return; }
+      if(!s || !sug || sug === tuCatFor(s, tuNextMonthValue())){ delete tuPend[id]; return; }  // 분류가 달라지지 않는 이동(중등→중등 등)은 제안 안 함
       items.push({s, prev:p.prev, next:p.next, sug});
     });
     try{ localStorage.setItem(LS_TU_PEND, JSON.stringify(tuPend)); }catch(_){}
@@ -3915,11 +3915,11 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     bd.innerHTML = `<div class="modal-card" style="width:560px;"><button class="modal-close" id="tcm_x">✕</button>
       <h3>반 이동 · 원비 분류 변경</h3>
       <div style="font-size:12.5px;color:var(--muted);margin:-6px 0 12px;">파닉스에서 다른 반으로 가면 초등부, 초등 반에서 '중' 반으로 가면 중등부로 제안합니다. 선택한 학생만 아래 <b>시작 월</b>부터 적용되고, 이전 달 원비는 그대로입니다.</div>
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><b style="font-size:13px;">적용 시작 월</b><input type="month" id="tcm_month" value="${tuNextMonthValue()}" style="border:1px solid var(--line);border-radius:8px;padding:6px 8px;"></div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><b style="font-size:13px;white-space:nowrap;">적용 시작 월</b><input type="month" id="tcm_month" value="${tuNextMonthValue()}" style="width:auto;border:1px solid var(--line);border-radius:8px;padding:6px 8px;"></div>
       <div id="tcm_list">${items.map((it,i)=>`<div class="class-list-item" data-i="${i}" style="gap:8px;flex-wrap:nowrap;">
-        <input type="checkbox" class="tcm_ck" checked>
-        <div style="flex:1;min-width:0;"><b>${escapeHtml(it.s.name)}</b> <span style="font-size:12px;color:var(--muted);">${escapeHtml(it.prev||'-')} → ${escapeHtml(it.next||'-')}</span><div class="tcm_cur" style="font-size:11.5px;color:var(--muted);"></div></div>
-        <select class="tcm_cat" style="border:1px solid var(--line);border-radius:8px;padding:5px 6px;">${opt(it.sug)}</select></div>`).join('')}</div>
+        <input type="checkbox" class="tcm_ck" style="flex:none;width:auto;" checked>
+        <div style="flex:1 1 auto;min-width:150px;"><b>${escapeHtml(it.s.name)}</b> <span style="font-size:12px;color:var(--muted);">${escapeHtml(it.prev||'-')} → ${escapeHtml(it.next||'-')}</span><div class="tcm_cur" style="font-size:11.5px;color:var(--muted);"></div></div>
+        <select class="tcm_cat" style="flex:none;width:96px;border:1px solid var(--line);border-radius:8px;padding:5px 6px;">${opt(it.sug)}</select></div>`).join('')}</div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;"><button class="btn" id="tcm_later">나중에</button><button class="btn primary" id="tcm_ok">선택한 학생 적용</button></div></div>`;
     document.body.appendChild(bd);
     const close = ()=>{ bd.remove(); };
