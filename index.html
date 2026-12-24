@@ -3847,7 +3847,116 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     syncBlob('studentEnrollDate', map);
   }
   function todayYMD(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
-  function saveStudents(){ localStorage.setItem(LS_STUDENTS, JSON.stringify(students)); syncStudents(); syncEnNames(); syncEnroll(); }
+  // ----- 원비 분류(초등부/중등부/파닉스)를 달별로 적용: 학생.tuitionCatHist = [{from:'YYYY-MM', cat}] (이전 달은 그대로 유지) -----
+  let lastCatJson = null;
+  function syncCatHist(){
+    const map = {};
+    students.forEach(s=>{ if(s.tuitionCatHist && s.tuitionCatHist.length) map[s.id] = s.tuitionCatHist; });
+    const json = JSON.stringify(map);
+    if(json === lastCatJson) return;
+    lastCatJson = json;
+    syncBlob('studentCatHist', map);
+  }
+  function tuCatFor(s, mv){
+    if(!s) return '';
+    const h = (s.tuitionCatHist||[]).filter(x=>x.from <= mv).sort((a,b)=> a.from<b.from?-1:1);
+    return h.length ? h[h.length-1].cat : (s.tuitionCategory||'');
+  }
+  function tuSetCatFrom(s, mv, cat){
+    if(!cat){ s.tuitionCatHist = (s.tuitionCatHist||[]).filter(x=>x.from < mv); if(!s.tuitionCatHist.length) delete s.tuitionCatHist; if(!s.tuitionCatHist) s.tuitionCategory = ''; return true; }
+    if(tuCatFor(s, mv) === cat) return false;
+    s.tuitionCatHist = (s.tuitionCatHist||[]).filter(x=>x.from !== mv);
+    s.tuitionCatHist.push({from:mv, cat});
+    s.tuitionCatHist.sort((a,b)=> a.from<b.from?-1:1);
+    return true;
+  }
+  // 반 이동 감지 → 원비 분류 변경 제안 (파닉스에서 나가면 무조건 초등부, 초등→'중'으로 시작하는 반이면 중등부)
+  const LS_TU_SEEN = 'ionReport_tuGroupSeen', LS_TU_PEND = 'ionReport_tuCatPending';
+  let tuSeen = null, tuPend = {}, tuPendTimer = 0;
+  try{ tuSeen = JSON.parse(localStorage.getItem(LS_TU_SEEN) || 'null'); }catch(_){ tuSeen = null; }
+  try{ tuPend = JSON.parse(localStorage.getItem(LS_TU_PEND) || '{}') || {}; }catch(_){ tuPend = {}; }
+  function tuQueueGroupChanges(){
+    const first = !tuSeen; if(first) tuSeen = {};
+    let dirty = first;
+    students.forEach(s=>{
+      const g = s.group || '';
+      if(!first && (s.id in tuSeen) && tuSeen[s.id] !== g){
+        const p = tuPend[s.id], prev = p ? p.prev : tuSeen[s.id];
+        if(prev === g) delete tuPend[s.id]; else tuPend[s.id] = {prev, next:g};
+        dirty = true;
+      }
+      if(tuSeen[s.id] !== g){ tuSeen[s.id] = g; dirty = true; }
+    });
+    if(dirty){
+      try{ localStorage.setItem(LS_TU_SEEN, JSON.stringify(tuSeen)); localStorage.setItem(LS_TU_PEND, JSON.stringify(tuPend)); }catch(_){}
+    }
+    clearTimeout(tuPendTimer);
+    if(Object.keys(tuPend).length) tuPendTimer = setTimeout(tuShowCatModal, 2500);
+  }
+  function tuSuggestCat(prev, next){
+    if((prev||'').includes('파닉스') && !(next||'').includes('파닉스')) return 'elementary';
+    return inferTuitionCategory(next) || '';
+  }
+  function tuNextMonthValue(){ const d = new Date(); d.setDate(1); d.setMonth(d.getMonth()+1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+  function tuShowCatModal(){
+    if(!canViewTuition || document.getElementById('tuCatModal')) return;
+    const items = [];
+    Object.keys(tuPend).forEach(id=>{
+      const s = studentById(id), p = tuPend[id];
+      const sug = s ? tuSuggestCat(p.prev, p.next) : '';
+      if(!s || !sug){ delete tuPend[id]; return; }
+      items.push({s, prev:p.prev, next:p.next, sug});
+    });
+    try{ localStorage.setItem(LS_TU_PEND, JSON.stringify(tuPend)); }catch(_){}
+    if(!items.length) return;
+    const L = TUITION_CATEGORY_LABELS;
+    const bd = document.createElement('div'); bd.className = 'modal-backdrop no-print'; bd.id = 'tuCatModal';
+    const opt = v=> ['elementary','middle','phonics'].map(k=>`<option value="${k}"${k===v?' selected':''}>${L[k]}</option>`).join('');
+    bd.innerHTML = `<div class="modal-card" style="width:560px;"><button class="modal-close" id="tcm_x">✕</button>
+      <h3>반 이동 · 원비 분류 변경</h3>
+      <div style="font-size:12.5px;color:var(--muted);margin:-6px 0 12px;">파닉스에서 다른 반으로 가면 초등부, 초등 반에서 '중' 반으로 가면 중등부로 제안합니다. 선택한 학생만 아래 <b>시작 월</b>부터 적용되고, 이전 달 원비는 그대로입니다.</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;"><b style="font-size:13px;">적용 시작 월</b><input type="month" id="tcm_month" value="${tuNextMonthValue()}" style="border:1px solid var(--line);border-radius:8px;padding:6px 8px;"></div>
+      <div id="tcm_list">${items.map((it,i)=>`<div class="class-list-item" data-i="${i}" style="gap:8px;flex-wrap:nowrap;">
+        <input type="checkbox" class="tcm_ck" checked>
+        <div style="flex:1;min-width:0;"><b>${escapeHtml(it.s.name)}</b> <span style="font-size:12px;color:var(--muted);">${escapeHtml(it.prev||'-')} → ${escapeHtml(it.next||'-')}</span><div class="tcm_cur" style="font-size:11.5px;color:var(--muted);"></div></div>
+        <select class="tcm_cat" style="border:1px solid var(--line);border-radius:8px;padding:5px 6px;">${opt(it.sug)}</select></div>`).join('')}</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;"><button class="btn" id="tcm_later">나중에</button><button class="btn primary" id="tcm_ok">선택한 학생 적용</button></div></div>`;
+    document.body.appendChild(bd);
+    const close = ()=>{ bd.remove(); };
+    const refresh = ()=>{
+      const mv = bd.querySelector('#tcm_month').value;
+      bd.querySelectorAll('.class-list-item').forEach(row=>{
+        const it = items[+row.dataset.i], cur = tuCatFor(it.s, mv);
+        row.querySelector('.tcm_cur').textContent = `${mv} 현재 분류: ${L[cur]||'미지정'}`;
+        row.querySelector('.tcm_ck').checked = cur !== row.querySelector('.tcm_cat').value;
+      });
+    };
+    bd.querySelector('#tcm_month').addEventListener('change', refresh);
+    bd.querySelectorAll('.tcm_cat').forEach(el=> el.addEventListener('change', refresh));
+    refresh();
+    bd.querySelector('#tcm_x').onclick = close; bd.querySelector('#tcm_later').onclick = close;
+    bd.querySelector('#tcm_ok').onclick = ()=>{
+      const mv = bd.querySelector('#tcm_month').value;
+      if(!/^\d{4}-\d{2}$/.test(mv)){ toast('적용 시작 월을 선택해 주세요.'); return; }
+      let n = 0;
+      bd.querySelectorAll('.class-list-item').forEach(row=>{
+        const it = items[+row.dataset.i];
+        if(row.querySelector('.tcm_ck').checked){
+          const cat = row.querySelector('.tcm_cat').value;
+          if(!it.s.tuitionCategory && !(it.s.tuitionCatHist||[]).length) it.s.tuitionCategory = inferTuitionCategory(it.prev) || '';
+          if(tuSetCatFrom(it.s, mv, cat)) n++;
+        }
+        delete tuPend[it.s.id];
+      });
+      try{ localStorage.setItem(LS_TU_PEND, JSON.stringify(tuPend)); }catch(_){}
+      saveStudents(); close();
+      toast(n ? `${n}명 원비 분류를 ${mv}부터 적용했어요.` : '바뀐 분류가 없어요.');
+      try{ renderTuitionList(); }catch(_){}
+    };
+  }
+  tuQueueGroupChangesInit();
+  function tuQueueGroupChangesInit(){ if(!tuSeen){ tuSeen = {}; students.forEach(s=>{ tuSeen[s.id] = s.group||''; }); try{ localStorage.setItem(LS_TU_SEEN, JSON.stringify(tuSeen)); }catch(_){} } }
+  function saveStudents(){ localStorage.setItem(LS_STUDENTS, JSON.stringify(students)); syncStudents(); syncEnNames(); syncEnroll(); syncCatHist(); try{ tuQueueGroupChanges(); }catch(e){ console.error(e); } }
   function saveReports(){ localStorage.setItem(LS_REPORTS, JSON.stringify(reports)); syncReports(); }
   function saveConsults(){ localStorage.setItem(LS_CONSULTS, JSON.stringify(consults)); syncConsults(); }
   function saveClasses(){ localStorage.setItem(LS_CLASSES, JSON.stringify(classes)); syncBlob('classes', classes); }
@@ -4594,14 +4703,14 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
         if(leftIn===null) return;
         const leftDate = leftIn.trim();
         if(!/^\d{4}-\d{2}-\d{2}$/.test(leftDate)){ toast('퇴원일 형식이 맞지 않아요. 예: 2026-12-20 (삭제하지 않았어요)'); return; }
-        tuitionLeavers[s.id] = {name:s.name, group:s.group||'', tuitionCategory:s.tuitionCategory||'', siblingDiscount:!!s.siblingDiscount, enrollDate:s.enrollDate||'', leftDate};
+        tuitionLeavers[s.id] = {name:s.name, group:s.group||'', tuitionCategory:s.tuitionCategory||'', tuitionCatHist:s.tuitionCatHist||null, siblingDiscount:!!s.siblingDiscount, enrollDate:s.enrollDate||'', leftDate};
         saveTuitionLeavers();
         // 원비 수납 기록은 남기고, 이름·반 정보를 기록에 같이 저장해 둠(과거 달 수납 현황·엑셀에서 계속 보이게)
         let snapped = false;
         Object.keys(tuitionRecords).forEach(k=>{
           if(k.split('::')[0]!==s.id) return;
           const rec = tuitionRecords[k]; if(!rec || typeof rec!=='object') return;
-          rec.snap = {name:s.name, group:s.group||'', tuitionCategory:s.tuitionCategory||'', siblingDiscount:!!s.siblingDiscount};
+          rec.snap = {name:s.name, group:s.group||'', tuitionCategory:s.tuitionCategory||'', tuitionCatHist:s.tuitionCatHist||null, siblingDiscount:!!s.siblingDiscount};
           snapped = true;
         });
         if(snapped) saveTuitionRecords();
@@ -5650,6 +5759,8 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     clearTimeout(memoSaveTimer);
     memoSaveTimer = setTimeout(()=>{
       localStorage.setItem(LS_MEMO, e.target.value);
+      const mts = Date.now(); try{ localStorage.setItem(LS_MEMO+'Ts', String(mts)); }catch(_){}
+      syncBlob('dashboardMemo', {text: e.target.value, ts: mts});
       const t = new Date().toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit'});
       document.getElementById('memoStatus').textContent = `자동 저장됨 · ${t}`;
     }, 500);
@@ -9104,11 +9215,11 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     const live = studentById(id);
     if(live) return live;
     const lv = tuitionLeavers[id];
-    if(lv) return {id, name:lv.name, group:lv.group, tuitionCategory:lv.tuitionCategory, siblingDiscount:lv.siblingDiscount, enrollDate:lv.enrollDate||'', leftDate:lv.leftDate, ghost:true};
+    if(lv) return {id, name:lv.name, group:lv.group, tuitionCategory:lv.tuitionCategory, tuitionCatHist:lv.tuitionCatHist||undefined, siblingDiscount:lv.siblingDiscount, enrollDate:lv.enrollDate||'', leftDate:lv.leftDate, ghost:true};
     const k = Object.keys(tuitionRecords).find(k=> k.split('::')[0]===id && tuitionRecords[k] && tuitionRecords[k].snap);
     if(!k) return undefined;
     const sn = tuitionRecords[k].snap;
-    return {id, name:sn.name, group:sn.group, tuitionCategory:sn.tuitionCategory, siblingDiscount:sn.siblingDiscount, ghost:true};
+    return {id, name:sn.name, group:sn.group, tuitionCategory:sn.tuitionCategory, tuitionCatHist:sn.tuitionCatHist||undefined, siblingDiscount:sn.siblingDiscount, ghost:true};
   }
   // 이 달(monthVal) 원비 목록에 나올 학생인가: 입학일이 속한 달 분부터(후납). 입학일을 모르는 기존 학생은 모든 달에 표시. 그 달 기록이 이미 있으면 표시
   function tuitionListed(s, monthVal){
@@ -9189,7 +9300,7 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     list.forEach(s=>{
       const rec = getTuitionRecord(s.id, monthVal);
       const absenceDates = getTuitionAbsenceDates(s.id, monthVal);
-      let category = s.tuitionCategory || '';
+      let category = tuCatFor(s, monthVal);
       if(!category){
         const inferred = inferTuitionCategory(s.group);
         if(inferred){ category = inferred; s.tuitionCategory = inferred; anyInferred = true; }
@@ -9323,7 +9434,8 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
         saveStudents(); renderTuitionList();
       });
       row.querySelector('.tu-category').addEventListener('change', (e)=>{
-        s.tuitionCategory = e.target.value;
+        // 이 달부터 적용 (이전 달 분류는 그대로)
+        tuSetCatFrom(s, document.getElementById('tu_month').value || currentMonthValue(), e.target.value);
         saveStudents();
         renderTuitionList();
       });
@@ -9409,7 +9521,7 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     const s = tuStudent(studentId);
     const rec = getTuitionRecord(studentId, monthVal);
     const absenceDates = getTuitionAbsenceDates(studentId, monthVal);
-    const category = (s && s.tuitionCategory) || '';
+    const category = tuCatFor(s, monthVal);
     const base = tuitionRateFor(category);
     const unit = tuitionDeductionUnitFor(category);
     const deductedCount = rec.deductedDates.filter(d=> absenceDates.includes(d)).length;
@@ -10244,6 +10356,19 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     if(blobMap.attLessonNotes) attLessonNotes = blobMap.attLessonNotes;
     if(blobMap.attTimeOverrides) attTimeOverrides = blobMap.attTimeOverrides;
     if(typeof blobMap.hwMsgTemplate === 'string' && blobMap.hwMsgTemplate) hwMsgTemplate = blobMap.hwMsgTemplate;
+    { // 대시보드 메모 서버 동기화 (서버가 더 최신이면 서버 것, 이 컴퓨터에만 있던 메모는 합쳐서 보존)
+      try{
+        const sm = blobMap.dashboardMemo, lt = localStorage.getItem(LS_MEMO) || '', lts = +localStorage.getItem(LS_MEMO+'Ts') || 0;
+        if(sm && typeof sm.text === 'string'){
+          let txt = lt, ts = lts;
+          if(!lts && lt && sm.text && lt !== sm.text){ txt = sm.text + '\n\n---\n' + lt; ts = Date.now(); }
+          else if(!lts || (+sm.ts||0) > lts){ txt = sm.text; ts = +sm.ts || 1; }
+          if(txt !== lt || ts !== lts){ localStorage.setItem(LS_MEMO, txt); localStorage.setItem(LS_MEMO+'Ts', String(ts)); }
+          if(ts !== (+sm.ts||0) || txt !== sm.text) setTimeout(()=>syncBlob('dashboardMemo', {text: txt, ts}), 4000);
+        }else if(lt){ const ts = lts || Date.now(); localStorage.setItem(LS_MEMO+'Ts', String(ts)); setTimeout(()=>syncBlob('dashboardMemo', {text: lt, ts}), 4000); }
+        const me = document.getElementById('dashboardMemo'); if(me && document.activeElement !== me) me.value = localStorage.getItem(LS_MEMO) || '';
+      }catch(_){}
+    }
     if(blobMap.vocBundleCfg && typeof blobMap.vocBundleCfg === 'object'){ vocCfg = blobMap.vocBundleCfg; try{ localStorage.setItem('ionReport_vocBundleCfg', JSON.stringify(vocCfg)); }catch(_){} }
     if(blobMap.hwMsgByClass && typeof blobMap.hwMsgByClass === 'object'){ hwMsgByClass = blobMap.hwMsgByClass; localStorage.setItem('ionReport_hwMsgByClass', JSON.stringify(hwMsgByClass)); }
     if(typeof blobMap.tuitionMsgTemplate === 'string' && blobMap.tuitionMsgTemplate) tuitionMsgTemplate = blobMap.tuitionMsgTemplate;
@@ -10258,6 +10383,10 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     if(blobMap.studentEnrollDate){
       students.forEach(s=>{ if(blobMap.studentEnrollDate[s.id]) s.enrollDate = blobMap.studentEnrollDate[s.id]; });
       lastEnrollJson = JSON.stringify(blobMap.studentEnrollDate);
+    }
+    if(blobMap.studentCatHist){
+      students.forEach(s=>{ if(blobMap.studentCatHist[s.id]) s.tuitionCatHist = blobMap.studentCatHist[s.id]; });
+      lastCatJson = JSON.stringify(blobMap.studentCatHist);
     }
     if(blobMap.academyClosures) academyClosures = blobMap.academyClosures;
     if(blobMap.timetable) timetable = blobMap.timetable;
@@ -10311,7 +10440,7 @@ html.stu-pre body:not(.sp-mode)::after{content:'';position:fixed;inset:0;backgro
     document.getElementById('auth_status').textContent = '';
     // 불러오기에 실패했다면 서버 저장을 켜지 않는다 (오래된 로컬 데이터로 서버를 덮어쓰는 것 방지)
     syncBootDone = true;
-    if(pulled){ syncEnabled = true; if(!pullBlocked.size) showSyncErr(null); setTimeout(()=>{ try{ ptPubHw(); }catch(e){} }, 2500); }
+    if(pulled){ try{ tuQueueGroupChanges(); }catch(_){} syncEnabled = true; if(!pullBlocked.size) showSyncErr(null); setTimeout(()=>{ try{ ptPubHw(); }catch(e){} }, 2500); }
     else { toast('서버에서 데이터를 불러오지 못했습니다'+(lastPullErr&&lastPullErr.message?' ('+lastPullErr.message+')':'')+'. 안전을 위해 저장이 잠시 꺼졌어요. 새로고침해서 다시 시도해주세요.'); }
     if(!pulled){ pullErrText = (lastPullErr&&(lastPullErr.message||lastPullErr.code))||'알 수 없는 오류'; showSyncErr('불러오기', {message:pullErrText}); }
     renderDashboard();
@@ -13848,7 +13977,7 @@ document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('h
 document.addEventListener('focusout',e=>{const h=e.target.closest&&e.target.closest('h1.ct');if(!h)return;
  const b=book(),n=exNo(),txt=h.textContent.replace(/\s+/g,' ').trim(),m=ttlMap();
  if(!txt)delete m[b.id];else m[b.id]=txt.endsWith(n)?txt.slice(0,txt.length-n.length)+'{n}':txt;
- try{localStorage.setItem(TTK,JSON.stringify(m))}catch(_){}try{draw()}catch(_){}});
+ try{localStorage.setItem(TTK,JSON.stringify(m))}catch(_){}cloudPush();try{draw()}catch(_){}});
 function examPageC(){
  CT.n=V.ex.length;CT.rh=CT.n>10?(185-CT.y)/CT.n:(CT.r10||13.41);const b=book(),u=unit(),ex=V.ex,{y,rh,xs,cx,tw}=CT;V.lnf=()=>examLinesC();
  const fz=t=>/[가-힣]/.test(t)?'calc(var(--cf) * .9)':'calc(var(--cf) * 1.12)';
@@ -14175,23 +14304,25 @@ document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('.
 function cloudPush(){
  if(parent===window)return;if(!CLOUD){DIRTY=true;custHello();return}clearTimeout(cTimer);
  cTimer=setTimeout(()=>{cTimer=0;const ts=Date.now();try{localStorage.setItem(LK,String(ts));localStorage.setItem('ion_cust_ids',JSON.stringify(CUST.map(b=>b.id)))}catch(_){}
-  try{parent.postMessage({t:'ion-cust-save',data:{ts,books:CUST,cats:CATS,ren:REN,hid:HID}},'*')}catch(_){}},900)}
+  try{parent.postMessage({t:'ion-cust-save',data:{ts,books:CUST,cats:CATS,ren:REN,hid:HID,ttl:ttlMap()}},'*')}catch(_){}},900)}
 function custHello(){try{if(parent!==window&&!cTimer)parent.postMessage({t:'ion-cust-hello'},'*')}catch(_){}}
 function custRetry(){if(CLOUD||cTry>=6)return;cTry++;setTimeout(()=>{if(!CLOUD){custHello();custRetry()}},4000)}
 function cloudLocal(){try{localStorage.setItem(CK,JSON.stringify(CUST));localStorage.setItem(CK2,JSON.stringify(CATS));localStorage.setItem('ion_cat_ren',JSON.stringify(REN));localStorage.setItem('ion_cat_hid',JSON.stringify(HID))}catch(_){}}
 function cloudApply(D){
- const last=+localStorage.getItem(LK)||0,has=CUST.length||CATS.length||Object.keys(REN).length||HID.length;
+ const last=+localStorage.getItem(LK)||0,has=CUST.length||CATS.length||Object.keys(REN).length||HID.length||Object.keys(ttlMap()).length;
  if(DIRTY){DIRTY=false;cloudPush();return}
  if(!D||!Array.isArray(D.books)){if(has)cloudPush();else setCst('서버와 연결됨');return}
  const T=+D.ts||1;
  if(!last){ /* 이 컴퓨터는 처음 연결: 서버 것 + 이 컴퓨터에만 있던 것을 합침 */
   const ids=new Set(D.books.map(b=>b.id)),extra=CUST.filter(b=>!ids.has(b.id));
   CUST=D.books.concat(extra);CATS=[...new Set([...(D.cats||[]),...CATS])];REN=Object.assign({},REN,D.ren||{});HID=[...new Set([...(D.hid||[]),...HID])];
+  try{localStorage.setItem(TTK,JSON.stringify(Object.assign({},ttlMap(),D.ttl||{})))}catch(_){}
   cloudLocal();try{localStorage.setItem(LK,String(T))}catch(_){}
   cloudPush();cloudRefresh();return}
  if(T>last){ /* 서버가 더 최신: 서버 것으로 교체하되, 이 컴퓨터에서 새로 만든(아직 안 올라간) 단어장은 보존 */
   const ids=new Set(D.books.map(b=>b.id)),was=new Set(LJ('ion_cust_ids',[])),extra=CUST.filter(b=>!ids.has(b.id)&&!was.has(b.id));
   CUST=D.books.concat(extra);CATS=[...new Set([...(D.cats||[]),...(extra.length?CATS:[])])];REN=D.ren||{};HID=D.hid||[];
+  try{localStorage.setItem(TTK,JSON.stringify(D.ttl||{}))}catch(_){}
   cloudLocal();try{localStorage.setItem(LK,String(T));localStorage.setItem('ion_cust_ids',JSON.stringify(CUST.map(b=>b.id)))}catch(_){}
   if(extra.length)cloudPush();cloudRefresh();return}
  if(last>T)cloudPush()}
